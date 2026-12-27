@@ -564,7 +564,7 @@
   position: absolute;
   inset: 0;
   display: none;
-  padding-left: 16px;
+  padding-left: 100px; /* Alineada con la regla de compases */
   overflow-x: auto;
   z-index: 10;
   background: var(--surface);
@@ -1386,4 +1386,25 @@
   .editor-sheet {
     flex: none;
   }
+}
+
+.chord-lane-track {
+  flex: none;
+}
+
+.chord-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+}
+
+.chord-picker-grid .btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+
+#view-editor.is-chord-mode #editor-sheet-toggle {
+  display: none;
 }

@@ -45,6 +45,12 @@ export function setupEventListeners(eng: SongEditor): void {
     applyBpm(eng.currentSong.bpm + 1);
   });
 
+  // La regla de compases acompaña el desplazamiento de la pista de acordes.
+  document.getElementById('editor-chord-lane')?.addEventListener('scroll', (e) => {
+    const header = document.querySelector('.editor-timeline-header');
+    if (header) header.scrollLeft = (e.currentTarget as HTMLElement).scrollLeft;
+  });
+
   document.getElementById('editor-chord-lane')?.addEventListener('click', (e) => {
     if (eng.currentSong.mode !== 'chords') return;
     if ((e.target as HTMLElement).closest('.grid-chord-block')) return;
@@ -56,6 +62,19 @@ export function setupEventListeners(eng: SongEditor): void {
     const maxBeat = eng.currentSong.measures * 4 - 1;
     const clamped = Math.min(beatIndex, maxBeat);
     eng.promptAddChord(Math.floor(clamped / 4) + 1, (clamped % 4) + 1);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.editor-mode-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.mode === 'chords' ? 'chords' : 'notes';
+      if (mode === eng.currentSong.mode) return;
+      eng.stopSequencerPlayback();
+      eng.currentSong.mode = mode;
+      eng.updateToolbarUI();
+      eng.renderGrid();
+      eng.updateStats();
+      eng.saveToStorage();
+    });
   });
 
   document.querySelector('.editor-more')?.addEventListener('click', (e) => {

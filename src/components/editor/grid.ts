@@ -1,4 +1,4 @@
-import { chordColor } from '../../design/colors';
+import { CHORD_COLORS, chordColor } from '../../design/colors';
 import { guitarAudio } from '../../audio/audioEngine';
 import type { EditorNote } from '../../types/editor.types';
 import { STEPS_PER_BEAT, STEPS_PER_MEASURE, STEP_CELL_PX, beatFromStep, lastContentStepIndex, noteDurationSteps, noteStep } from '../../rhythm';
@@ -93,6 +93,8 @@ export function renderChordBlocks(eng: SongEditor): void {
 
   track.replaceChildren();
   const beatWidth = STEP_CELL_PX * STEPS_PER_BEAT;
+  // Sin ancho propio la pista no se desplaza hasta los últimos compases.
+  track.style.width = `${eng.currentSong.measures * 4 * beatWidth}px`;
 
   eng.currentSong.chords.forEach(chord => {
     const startBeatTotal = (chord.measure - 1) * 4 + (chord.beat - 1);
@@ -111,6 +113,7 @@ export function renderChordBlocks(eng: SongEditor): void {
     block.addEventListener('click', (e) => {
       e.stopPropagation();
       guitarAudio.playChord(chord.chord);
+      eng.promptAddChord(chord.measure, chord.beat);
     });
 
     track.appendChild(block);
@@ -207,25 +210,50 @@ export function deleteSelectedNote(eng: SongEditor): void {
 }
 
 export function promptAddChord(eng: SongEditor, measure: number, beat: number): void {
-  const chordOptions = ['Am', 'C', 'G', 'D', 'Em', 'E', 'F', 'Dm'];
-  const chosen = prompt(`Elegí el acorde a colocar en Compás ${measure}, Beat ${beat}:\n(${chordOptions.join(', ')})`, 'Am');
-  if (!chosen) return;
+  const dialog = document.getElementById('chord-picker') as HTMLDialogElement | null;
+  const options = dialog?.querySelector<HTMLElement>('[data-chord-options]');
+  const position = dialog?.querySelector<HTMLElement>('[data-chord-position]');
+  const remove = dialog?.querySelector<HTMLButtonElement>('[data-chord-remove]');
+  if (!dialog || !options || !position || !remove || dialog.open) return;
 
-  const chordClean = chosen.trim();
-  eng.currentSong.chords.push({
-    id: Date.now(),
-    measure,
-    beat,
-    chord: chordClean,
-    duration: 4,
-    color: chordColor(chordClean)
-  });
+  const current = eng.currentSong.chords.find(c => c.measure === measure && c.beat === beat);
+  const place = (name: string | null): void => {
+    eng.currentSong.chords = eng.currentSong.chords.filter(c => c !== current);
+    if (name) {
+      eng.currentSong.chords.push({
+        id: Math.max(0, ...eng.currentSong.chords.map(c => c.id)) + 1,
+        measure,
+        beat,
+        chord: name,
+        duration: current?.duration ?? 4,
+        color: chordColor(name)
+      });
+      guitarAudio.playChord(name);
+    }
+    eng.renderChordBlocks();
+    eng.updateStats();
+    eng.saveToStorage();
+  };
 
-  guitarAudio.playChord(chordClean);
-
-  eng.renderChordBlocks();
-  eng.updateStats();
-  eng.saveToStorage();
+  position.textContent = `Compás ${measure}, pulso ${beat}`;
+  remove.hidden = !current;
+  options.replaceChildren(...Object.keys(CHORD_COLORS).map(name => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn-secondary';
+    button.textContent = name;
+    button.setAttribute('aria-pressed', String(current?.chord === name));
+    button.addEventListener('click', () => {
+      place(name);
+      dialog.close();
+    });
+    return button;
+  }));
+  dialog.returnValue = '';
+  dialog.addEventListener('close', () => {
+    if (dialog.returnValue === 'remove') place(null);
+  }, { once: true });
+  dialog.showModal();
 }
 
 export function clearAllPlacedItems(eng: SongEditor): void {

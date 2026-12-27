@@ -1043,6 +1043,11 @@
             </div>
           </div>
 
+          <div class="editor-mode-toggle" role="group" aria-label="Tipo de canción">
+            <button type="button" class="editor-mode-btn" data-mode="notes">Notas</button>
+            <button type="button" class="editor-mode-btn" data-mode="chords">Acordes</button>
+          </div>
+
           <div class="editor-toolbar-right">
             <div class="editor-input-group">
               <label class="editor-input-label">Plantillas</label>
@@ -1598,6 +1603,18 @@
           </fieldset>
         </div>
         <button class="btn btn-primary btn-block" type="submit">Listo</button>
+      </form>
+    </dialog>
+
+    <dialog class="settings-dialog" id="chord-picker" aria-labelledby="chord-picker-title">
+      <form method="dialog" class="settings-card">
+        <header class="settings-head">
+          <h2 id="chord-picker-title">Acorde</h2>
+          <button class="settings-close" type="submit" aria-label="Cerrar">&times;</button>
+        </header>
+        <p class="settings-hint" data-chord-position></p>
+        <div class="chord-picker-grid" data-chord-options></div>
+        <button class="btn btn-danger" type="submit" value="remove" data-chord-remove>Quitar acorde</button>
       </form>
     </dialog>
 
