@@ -759,9 +759,9 @@
 
 .duration-select-btn {
   flex: 1;
-  border: 1px solid oklch(90% 0.02 240 / 0.16);
-  background: oklch(18% 0.02 240);
-  color: oklch(92% 0.01 240);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
   border-radius: 8px;
   padding: 7px 4px;
   font-size: 12px;
@@ -787,7 +787,7 @@
 .selector-delete-btn {
   background: rgba(231, 76, 60, 0.2);
   border: 1px solid #e74c3c;
-  color: #ff6b6b;
+  color: var(--danger);
   border-radius: 8px;
   padding: 7px 14px;
   font-size: 12px;
@@ -1116,7 +1116,7 @@
   margin: 6px 0 0;
   font-size: 13px;
   line-height: 1.45;
-  color: oklch(78% 0.02 250);
+  color: var(--text-muted);
 }
 
 .extract-close-btn {
@@ -1124,17 +1124,17 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius);
-  background: oklch(100% 0.01 250 / 0.06);
-  border: 1px solid oklch(100% 0.01 250 / 0.1);
+  background: rgba(var(--ink), 0.06);
+  border: 1px solid rgba(var(--ink), 0.1);
   font-size: 20px;
-  color: oklch(85% 0.02 250);
+  color: var(--text-muted);
   cursor: pointer;
   line-height: 1;
 }
 
 .extract-close-btn:hover {
-  color: oklch(97% 0.01 250);
-  background: oklch(100% 0.01 250 / 0.1);
+  color: var(--text);
+  background: rgba(var(--ink), 0.1);
 }
 
 .extract-card-body {
@@ -1151,7 +1151,7 @@
   text-align: left;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
-  background: oklch(18% 0.02 250);
+  background: var(--bg);
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -1184,13 +1184,13 @@
   display: block;
   font-size: 14px;
   font-weight: 650;
-  color: oklch(94% 0.015 250);
+  color: var(--text);
   margin-bottom: 3px;
 }
 
 .extract-drop-text span {
   font-size: 12px;
-  color: oklch(72% 0.02 250);
+  color: var(--text-muted);
 }
 
 .extract-options-grid {
@@ -1210,7 +1210,7 @@
   font-size: 11px;
   font-weight: 650;
   text-transform: uppercase;
-  color: oklch(70% 0.02 250);
+  color: var(--text-muted);
   letter-spacing: 0.06em;
 }
 
@@ -1221,7 +1221,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface-2);
-  color: oklch(95% 0.01 250);
+  color: var(--text);
   padding: 10px 12px;
   font-size: 13px;
   font-family: inherit;
@@ -1238,13 +1238,13 @@
   gap: 8px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: oklch(18% 0.02 250);
+  background: var(--bg);
 }
 
 .extract-progress-bar-bg {
   width: 100%;
   height: 6px;
-  background: oklch(100% 0.01 250 / 0.08);
+  background: rgba(var(--ink), 0.08);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -1257,18 +1257,18 @@
 
 .extract-status-text {
   font-size: 12px;
-  color: oklch(80% 0.04 165);
+  color: var(--text-muted);
   font-weight: 550;
   text-align: left;
   line-height: 1.4;
 }
 
 .extract-status-text.is-error {
-  color: oklch(78% 0.14 25);
+  color: var(--danger);
 }
 
 .extract-progress-wrap.is-error .extract-progress-bar-fill {
-  background: oklch(68% 0.16 25);
+  background: var(--danger);
 }
 
 .extract-card-footer {
@@ -1279,9 +1279,9 @@
 }
 
 .extract-btn-cancel {
-  background: oklch(100% 0.01 250 / 0.07);
-  border: 1px solid oklch(100% 0.01 250 / 0.1);
-  color: oklch(88% 0.02 250);
+  background: rgba(var(--ink), 0.07);
+  border: 1px solid rgba(var(--ink), 0.1);
+  color: var(--text);
   padding: 10px 16px;
   border-radius: var(--radius);
   font-size: 13px;
@@ -1293,7 +1293,7 @@
 }
 
 .extract-btn-cancel:hover {
-  background: oklch(100% 0.01 250 / 0.12);
+  background: rgba(var(--ink), 0.12);
 }
 
 .extract-btn-action {

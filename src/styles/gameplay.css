@@ -84,7 +84,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 8px 14px;
-  color: oklch(96% 0.01 240);
+  color: var(--text);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0;
@@ -93,8 +93,8 @@
 }
 
 .hud-btn:hover {
-  background: oklch(28% 0.02 240 / 0.9);
-  border-color: oklch(92% 0.02 240 / 0.35);
+  background: var(--surface-2);
+  border-color: var(--line-strong);
 }
 
 .hud-btn:active {
@@ -103,7 +103,7 @@
 
 .hud-exit-btn:hover {
   border-color: #f87171;
-  color: #fca5a5;
+  color: var(--danger);
 }
 
 .hud-play-pause-btn {
