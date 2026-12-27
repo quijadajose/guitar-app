@@ -130,7 +130,7 @@ summary:focus-visible {
 #editor-tour-btn {
   display: none;
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: var(--text-md);
   font-weight: 700;
   line-height: 1;
 }
@@ -149,7 +149,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .hub-account p {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-xs);
   line-height: 1.3;
   color: var(--text-muted);
   text-align: right;
@@ -159,7 +159,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   flex: none;
   height: 44px;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text);
   background: var(--surface);
@@ -184,7 +184,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-radius: var(--radius);
   color: var(--text);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
 }
@@ -208,7 +208,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   align-items: center;
   gap: 10px;
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 1.625rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 44px;
@@ -225,7 +225,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .hub-kicker {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -234,7 +234,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 }
 
 .hub-lead {
-  font-size: 16px;
+  font-size: var(--text-md);
   line-height: 1.5;
   color: var(--text-muted);
   margin-bottom: 24px;
@@ -270,7 +270,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-radius: 14px;
   background: var(--pill-bg, var(--line-strong));
   color: var(--pill-fg, var(--text));
-  font: 700 13px/28px var(--font-mono);
+  font: 700 var(--text-xs)/28px var(--font-mono);
 }
 
 .strings b:nth-of-type(1) { left: 8%; top: -2px; width: 12%; }
@@ -461,7 +461,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .menu-card-num {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--text-muted);
@@ -476,7 +476,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 }
 
 .menu-card-desc {
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.35;
   color: var(--text-muted);
 }
@@ -509,7 +509,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -542,7 +542,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 }
 
 .menu-card.is-primary .menu-card-desc {
-  font-size: 18px;
+  font-size: var(--text-lg);
   font-weight: 500;
   color: var(--on-accent);
 }
@@ -556,7 +556,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-radius: 26px;
   background: var(--on-accent);
   color: var(--accent);
-  font-size: 16px;
+  font-size: var(--text-md);
   font-weight: 600;
 }
 
@@ -571,7 +571,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
-  font: 600 14px/1 var(--font-family);
+  font: 600 var(--text-sm)/1 var(--font-family);
   cursor: pointer;
 }
 
@@ -615,7 +615,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   background: var(--surface);
   color: var(--text);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 600;
   padding: 10px 12px;
   border-radius: 12px;
@@ -645,7 +645,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-radius: 12px;
   background: var(--accent);
   color: var(--on-accent);
-  font: 600 16px/1 var(--font-family);
+  font: 600 var(--text-md)/1 var(--font-family);
   cursor: pointer;
 }
 
@@ -674,7 +674,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   padding: 0 16px;
   color: var(--text);
   font-family: inherit;
-  font-size: 16px;
+  font-size: var(--text-md);
   -webkit-user-select: text;
   user-select: text;
 }
@@ -698,7 +698,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-radius: 22px;
   padding: 0 16px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
 }
@@ -729,7 +729,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   background: var(--surface);
   color: var(--text);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   padding: 0 14px;
   border-radius: var(--radius);
@@ -747,7 +747,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .comm-page-info {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -760,7 +760,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 }
 
 .song-picker-group {
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-muted);
   margin: 18px 0 6px;
@@ -783,7 +783,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   background: transparent;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
 }
@@ -810,7 +810,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: var(--text-sm);
   cursor: pointer;
 }
 
@@ -831,7 +831,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--text-muted);
-  font-size: 22px;
+  font-size: var(--text-xl);
   line-height: 1;
   cursor: pointer;
 }
@@ -865,30 +865,23 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .song-picker-item-title {
   display: block;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 600;
 }
 
 .song-picker-item-meta {
   display: block;
   margin-top: 2px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--text-muted);
 }
 
 .song-picker-item-bpm {
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--accent);
-}
-
-.song-picker-empty {
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--text-muted);
-  padding: 20px 4px;
 }
 
 /* --------------------------------------------------------------------------
@@ -930,7 +923,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .settings-head h2 {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: var(--text-2xl);
   font-weight: 800;
 }
 
@@ -941,7 +934,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-radius: var(--radius);
   background: transparent;
   color: var(--text);
-  font-size: 22px;
+  font-size: var(--text-xl);
   cursor: pointer;
 }
 
@@ -957,72 +950,16 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .settings-group legend {
   margin-bottom: 8px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-muted);
-}
-
-.settings-segment {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--bg);
-}
-
-.settings-segment label {
-  position: relative;
-  cursor: pointer;
-}
-
-.settings-segment input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  cursor: pointer;
-}
-
-.settings-segment span {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding: 0 8px;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  font-size: 15px;
-  font-weight: 600;
-  pointer-events: none;
-}
-
-.settings-segment input:checked + span {
-  border-color: var(--accent);
-  background: var(--accent-tint);
-  color: var(--accent);
-}
-
-.settings-segment input:focus-visible + span {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 
 .settings-hint {
   margin-top: 6px;
-  font-size: 13px;
+  font-size: var(--text-xs);
   line-height: 1.4;
   color: var(--text-muted);
-}
-
-.settings-done {
-  min-height: 48px;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--on-accent);
-  font: 700 16px/1 var(--font-family);
-  cursor: pointer;
 }
 
 /* --------------------------------------------------------------------------
@@ -1061,7 +998,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .account-dialog-head h2 {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
@@ -1074,7 +1011,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-radius: var(--radius);
   background: transparent;
   color: var(--text-muted);
-  font-size: 24px;
+  font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -1086,7 +1023,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 }
 
 .account-dialog-lead {
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -1095,7 +1032,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -1108,7 +1045,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-radius: var(--radius);
   background: var(--danger-tint);
   color: var(--danger);
-  font-size: 14px;
+  font-size: var(--text-sm);
   line-height: 1.4;
 }
 
@@ -1237,7 +1174,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text);
 }
@@ -1272,7 +1209,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .sheet-transport span {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -1360,7 +1297,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 }
 
 .hand-legend-modal h4 {
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-muted);
   margin-bottom: 12px;
@@ -1370,7 +1307,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   margin-bottom: 8px;
 }
 
@@ -1421,7 +1358,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 #vs-step-local label {
   display: block;
   margin-top: 16px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -1438,7 +1375,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-radius: 12px;
   margin-bottom: 20px;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .vs-status-box.info {
@@ -1487,7 +1424,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .vs-field-label {
   display: block;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -1528,7 +1465,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   gap: 12px;
   min-height: 44px;
   color: var(--text);
-  font-size: 15px;
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 
@@ -1563,7 +1500,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-radius: 12px;
   color: var(--text);
   font-family: inherit;
-  font-size: 16px;
+  font-size: var(--text-md);
   padding: 0 16px;
   margin-top: 8px;
   -webkit-user-select: text;
@@ -1587,7 +1524,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .vs-code-input {
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -1595,7 +1532,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .vs-code-input::placeholder {
   font-family: var(--font-family);
-  font-size: 16px;
+  font-size: var(--text-md);
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -1609,7 +1546,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border: none;
   font-family: inherit;
   font-weight: 600;
-  font-size: 17px;
+  font-size: 1.0625rem;
   background: var(--accent);
   color: var(--on-accent);
   cursor: pointer;
@@ -1634,7 +1571,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   background: var(--surface-2);
   color: var(--text);
   font-family: inherit;
-  font-size: 16px;
+  font-size: var(--text-md);
   font-weight: 600;
   cursor: pointer;
 }
@@ -1645,7 +1582,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   border-color: var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .vs-btn-secondary:hover,
@@ -1662,7 +1599,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   background: var(--surface-2);
   color: var(--text);
   font-family: inherit;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1696,7 +1633,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .vs-room-hint {
   max-width: 360px;
-  font-size: 16px;
+  font-size: var(--text-md);
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -1745,7 +1682,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .vs-room-col > .hub-kicker {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   text-transform: none;
@@ -1797,12 +1734,12 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 .vs-chat-log:empty::before {
   content: 'Todavía no hay mensajes.';
   margin: auto;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--text-muted);
 }
 
 .vs-chat-line {
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.4;
   color: var(--text);
   word-break: break-word;
@@ -1820,7 +1757,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 .vs-chat-form .vs-input {
   min-height: 48px;
   margin-top: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .vs-players-grid {
@@ -1849,7 +1786,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   background: var(--line-strong);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: var(--text-md);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -1868,13 +1805,13 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 }
 
 .vs-player-info strong {
-  font-size: 16px;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--text);
 }
 
 .vs-player-role {
-  font-size: 13px;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   text-transform: capitalize;
 }
@@ -1884,7 +1821,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 }
 
 .vs-player-status {
-  font-size: 13px;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
@@ -1926,7 +1863,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .hud-vs-rival-badge {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   background: var(--surface-2);
@@ -1941,14 +1878,14 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 }
 
 .vs-rival-name {
-  font-size: 13px;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text);
 }
 
 .vs-score-diff {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
@@ -1962,7 +1899,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .hud-vs-rival-score {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--text);
 }
@@ -1979,7 +1916,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .perf-vs-banner {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: var(--text-xl);
   font-weight: 800;
   margin-bottom: 12px;
 }
@@ -2000,7 +1937,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .perf-vs-badge {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 700;
   background: var(--surface);
   color: var(--text-muted);
@@ -2010,24 +1947,24 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .perf-vs-col strong {
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 1.25rem;
   color: var(--text);
 }
 
 .perf-vs-col small {
-  font-size: 13px;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
 .perf-vs-vs {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--text-muted);
 }
 
 .perf-vs-rematch-status {
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--accent);
   margin-top: 10px;
@@ -2065,7 +2002,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   padding: 0 14px;
   color: var(--text-muted);
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: not-allowed;
 }
@@ -2092,7 +2029,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .rotate-gate-title {
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: 2.25rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--text);
@@ -2100,7 +2037,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 
 .rotate-gate-copy {
   max-width: 26ch;
-  font-size: 16px;
+  font-size: var(--text-md);
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -2175,7 +2112,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   }
 
   .menu-card.is-primary .menu-card-desc {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 
   .menu-card-go {
@@ -2200,11 +2137,11 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   }
 
   .menu-card-title {
-    font-size: 22px;
+    font-size: var(--text-xl);
   }
 
   .menu-card-desc {
-    font-size: 14px;
+    font-size: var(--text-sm);
   }
 }
 
@@ -2224,7 +2161,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
     height: 22px;
     padding-left: 9px;
     border-radius: 11px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     line-height: 22px;
   }
 
@@ -2234,7 +2171,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   .strings b:nth-of-type(n+4) { display: none; }
 
   .song-tab-btn {
-    font-size: 13px;
+    font-size: var(--text-xs);
     padding: 8px 6px;
   }
 
@@ -2270,7 +2207,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   }
 
   .menu-title {
-    font-size: 28px;
+    font-size: var(--text-2xl);
   }
 
   .menu-grid {
@@ -2294,7 +2231,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   }
 
   .menu-card.is-primary .menu-card-title {
-    font-size: 48px;
+    font-size: 3rem;
   }
 
   .menu-card {
@@ -2308,7 +2245,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   }
 
   .menu-card-title {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
 }
 

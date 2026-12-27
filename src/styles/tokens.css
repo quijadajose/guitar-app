@@ -19,6 +19,7 @@
   --accent-tint: #10291f;
   --on-accent: #0a1f17;
   --danger: #ff8a75;
+  --on-danger: #2b0d07;
   --danger-tint: #2b1613;
 
   /* Strings */
@@ -99,6 +100,7 @@
   --accent-tint: #ddf2e9;
   --on-accent: #ffffff;
   --danger: #b4321c;
+  --on-danger: #ffffff;
   --danger-tint: #fbe5e0;
   --string-steel: #7f8494;
   --string-wound: #94672c;

@@ -184,8 +184,8 @@ export function setupEventListeners(eng: SongEditor): void {
   const showPublishStatus = (text: string, ok: boolean): void => {
     if (!publishStatus) return;
     publishStatus.style.display = 'block';
-    publishStatus.style.background = ok ? 'rgba(34, 197, 94, 0.2)' : 'rgba(239, 68, 68, 0.2)';
-    publishStatus.style.color = ok ? '#86efac' : '#fca5a5';
+    publishStatus.style.background = ok ? 'var(--accent-tint)' : 'var(--danger-tint)';
+    publishStatus.style.color = ok ? 'var(--accent)' : 'var(--danger)';
     publishStatus.textContent = text;
   };
 
@@ -249,8 +249,8 @@ export function setupEventListeners(eng: SongEditor): void {
 
       if (publishStatus) {
         publishStatus.style.display = 'block';
-        publishStatus.style.background = 'rgba(59, 130, 246, 0.2)';
-        publishStatus.style.color = '#93c5fd';
+        publishStatus.style.background = 'var(--surface-2)';
+        publishStatus.style.color = 'var(--text)';
         publishStatus.textContent = 'Subiendo partitura a Supabase…';
       }
       publishSubmit.disabled = true;
@@ -266,8 +266,8 @@ export function setupEventListeners(eng: SongEditor): void {
 
       if (res.success) {
         if (publishStatus) {
-          publishStatus.style.background = 'rgba(34, 197, 94, 0.2)';
-          publishStatus.style.color = '#86efac';
+          publishStatus.style.background = 'var(--accent-tint)';
+          publishStatus.style.color = 'var(--accent)';
           publishStatus.textContent = '¡Canción publicada exitosamente en la comunidad!';
         }
         setTimeout(() => {
@@ -275,8 +275,8 @@ export function setupEventListeners(eng: SongEditor): void {
         }, 1500);
       } else {
         if (publishStatus) {
-          publishStatus.style.background = 'rgba(239, 68, 68, 0.2)';
-          publishStatus.style.color = '#fca5a5';
+          publishStatus.style.background = 'var(--danger-tint)';
+          publishStatus.style.color = 'var(--danger)';
           publishStatus.textContent = `Error al publicar: ${res.error || 'Verifica tu conexión'}`;
         }
       }

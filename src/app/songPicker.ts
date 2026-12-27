@@ -1,10 +1,11 @@
 import { songEditor } from '../components/editor';
 import { queueGameplaySong } from '../screens';
-import { clearLibrary, listNotePickerItems, removeLibrarySong } from '../songLibrary';
+import { clearLibrary, listNotePickerItems, removeWithUndo } from '../songLibrary';
 import { soundProbeSong } from '../songs/soundProbe';
 import { communityRecordToSongProject, fetchCommunitySongs, fetchMyLikes, recordSongPlay, setSongLike, type CommunitySongRecord, type DifficultyLevel } from '../services/supabase';
 import { DIFFICULTY_LEVELS } from './helpers';
 import type { GuitarApp } from '../app';
+import { showToast } from './toast';
 
 export function setupSongPickerTabs(eng: GuitarApp): void {
   document.querySelectorAll<HTMLButtonElement>('#play-kind-tabs .song-tab-btn').forEach(btn => {
@@ -90,7 +91,7 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
 
   if (eng.activeSongTab === 'community') {
     const loading = document.createElement('p');
-    loading.className = 'song-picker-empty';
+    loading.className = 'empty';
     loading.textContent = 'Cargando canciones de la comunidad…';
     list.appendChild(loading);
 
@@ -118,7 +119,7 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
 
     if (!res.songs.length) {
       const empty = document.createElement('p');
-      empty.className = 'song-picker-empty';
+      empty.className = 'empty';
       empty.textContent = 'No se encontraron canciones en la comunidad con esos filtros. ¡Sé el primero en publicar una desde el editor!';
       list.appendChild(empty);
       return;
@@ -198,7 +199,7 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
 
     if (!rows.length && emptyText) {
       const empty = document.createElement('p');
-      empty.className = 'song-picker-empty';
+      empty.className = 'empty';
       empty.textContent = emptyText;
       list.appendChild(empty);
       return;
@@ -239,8 +240,14 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
         del.textContent = '×';
         del.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (!window.confirm(`¿Quitar «${item.song.title}» de tus canciones?`)) return;
-          removeLibrarySong(item.id);
+          const undo = removeWithUndo(item.id);
+          showToast(`Quitaste «${item.song.title}»`, {
+            label: 'Deshacer',
+            run: () => {
+              undo();
+              void eng.renderSongPicker();
+            }
+          });
           void eng.renderSongPicker();
         });
         row.appendChild(del);

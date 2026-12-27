@@ -128,8 +128,8 @@
           <p class="editor-clear-confirm-text">Tu cuenta se elimina en 14 días si no volvés a iniciar sesión. Si entrás antes, se puede restaurar.</p>
         </div>
         <div class="extract-card-footer">
-          <button class="extract-btn-cancel" type="button" data-delete-cancel>Cancelar</button>
-          <button class="editor-clear-confirm-action" type="button" data-delete-confirm>Sí, borrar</button>
+          <button class="btn btn-secondary" type="button" data-delete-cancel>Cancelar</button>
+          <button class="btn btn-danger" type="button" data-delete-confirm>Sí, borrar</button>
         </div>
       </div>
     </dialog>
@@ -1273,8 +1273,8 @@
               <p class="editor-clear-confirm-text">Se van a borrar todas las notas y acordes colocados. Esta acción no se puede deshacer.</p>
             </div>
             <div class="extract-card-footer">
-              <button class="extract-btn-cancel" id="editor-clear-confirm-cancel" type="button">Cancelar</button>
-              <button class="editor-clear-confirm-action" id="editor-clear-confirm-ok" type="button">Sí, limpiar todo</button>
+              <button class="btn btn-secondary" id="editor-clear-confirm-cancel" type="button">Cancelar</button>
+              <button class="btn btn-danger" id="editor-clear-confirm-ok" type="button">Sí, limpiar todo</button>
             </div>
           </div>
         </div>
@@ -1338,8 +1338,8 @@
             </div>
 
             <div class="extract-card-footer">
-              <button class="extract-btn-cancel" id="extract-btn-cancel" type="button">Cancelar</button>
-              <button class="extract-btn-action" id="extract-btn-confirm" type="button" disabled>
+              <button class="btn btn-secondary" id="extract-btn-cancel" type="button">Cancelar</button>
+              <button class="btn btn-primary" id="extract-btn-confirm" type="button" disabled>
                 Procesar
               </button>
             </div>
@@ -1567,7 +1567,7 @@
         <div class="settings-body">
           <fieldset class="settings-group">
             <legend>Tema</legend>
-            <div class="settings-segment">
+            <div class="segmented">
               <label><input type="radio" name="theme" value="system"><span>Sistema</span></label>
               <label><input type="radio" name="theme" value="dark"><span>Oscuro</span></label>
               <label><input type="radio" name="theme" value="light"><span>Claro</span></label>
@@ -1575,7 +1575,7 @@
           </fieldset>
           <fieldset class="settings-group">
             <legend>Vista al tocar</legend>
-            <div class="settings-segment">
+            <div class="segmented">
               <label><input type="radio" name="view" value="fretboard"><span>Mástil</span></label>
               <label><input type="radio" name="view" value="sheet"><span>Partitura</span></label>
             </div>
@@ -1583,7 +1583,7 @@
           </fieldset>
           <fieldset class="settings-group">
             <legend>Modo al empezar</legend>
-            <div class="settings-segment">
+            <div class="segmented">
               <label><input type="radio" name="session" value="practice"><span>Práctica</span></label>
               <label><input type="radio" name="session" value="performance"><span>Interpretar</span></label>
             </div>
@@ -1591,15 +1591,20 @@
           </fieldset>
           <fieldset class="settings-group">
             <legend>Nombre de las notas</legend>
-            <div class="settings-segment">
+            <div class="segmented">
               <label><input type="radio" name="naming" value="solfege"><span>Do Re Mi</span></label>
               <label><input type="radio" name="naming" value="letters"><span>C D E</span></label>
             </div>
           </fieldset>
         </div>
-        <button class="settings-done" type="submit">Listo</button>
+        <button class="btn btn-primary btn-block" type="submit">Listo</button>
       </form>
     </dialog>
+
+    <div class="toast" id="toast" role="status" hidden>
+      <span data-toast-text></span>
+      <button class="btn btn-ghost" type="button" data-toast-action></button>
+    </div>
 
     <p class="turn-chip" id="turn-chip" role="status" hidden></p>
 
@@ -1616,45 +1621,45 @@
 
     <!-- Modal de Publicación en la Comunidad (Supabase) -->
     <div class="modal-overlay" id="community-publish-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="comm-publish-title">
-      <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-card publish-card">
         <div class="modal-header">
-          <h3 id="comm-publish-title" style="margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 800;">Publicar en la comunidad</h3>
-          <button type="button" id="comm-publish-close" class="modal-close-btn">&times;</button>
+          <h3 id="comm-publish-title" class="publish-title">Publicar en la comunidad</h3>
+          <button type="button" id="comm-publish-close" class="modal-close-btn" aria-label="Cerrar">&times;</button>
         </div>
-        <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px; padding: 18px 0;">
+        <div class="modal-body publish-body">
           <div id="comm-account-gate" hidden>
-            <p style="margin: 0 0 10px; font-size: 13px; color: var(--danger);">Tenés que crear una cuenta para cargar una canción.</p>
-            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text-muted);">Email</label>
-            <input type="email" id="comm-account-email" class="vs-input" autocomplete="email" style="width: 100%; box-sizing: border-box; margin-bottom: 8px;">
-            <div style="display: flex; gap: 8px;">
-              <button type="button" id="comm-account-passkey" class="vs-btn-primary" data-supabase hidden>Entrar con passkey</button>
-              <button type="button" id="comm-account-magic" class="vs-btn-ghost" data-multiplayer hidden>Enviar enlace al email</button>
+            <p class="publish-warning">Tenés que crear una cuenta para cargar una canción.</p>
+            <label class="field-label">Email</label>
+            <input type="email" id="comm-account-email" class="vs-input field-input" autocomplete="email">
+            <div class="publish-actions">
+              <button type="button" id="comm-account-passkey" class="btn btn-primary" data-supabase hidden>Entrar con passkey</button>
+              <button type="button" id="comm-account-magic" class="btn btn-secondary" data-multiplayer hidden>Enviar enlace al email</button>
             </div>
           </div>
-          <div id="comm-publish-fields" style="display: flex; flex-direction: column; gap: 14px;">
+          <div id="comm-publish-fields" class="publish-fields">
             <div>
-              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text-muted);">Tu Nombre o Apodo:</label>
-              <input type="text" id="comm-creator-name" class="vs-input" maxlength="30" placeholder="Ej: JimmyPage_99" style="width: 100%; box-sizing: border-box;">
+              <label class="field-label">Tu Nombre o Apodo:</label>
+              <input type="text" id="comm-creator-name" class="vs-input field-input" maxlength="30" placeholder="Ej: JimmyPage_99">
             </div>
             <div>
-              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text-muted);">Dificultad estimada:</label>
-              <select id="comm-song-difficulty" class="vs-input" style="width: 100%; box-sizing: border-box; ">
+              <label class="field-label">Dificultad estimada:</label>
+              <select id="comm-song-difficulty" class="vs-input field-input">
                 <option value="easy">Fácil</option>
                 <option value="medium" selected>Media</option>
                 <option value="hard">Difícil</option>
                 <option value="expert">Experto</option>
               </select>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <input type="checkbox" id="comm-song-is-public" checked style="width: 18px; height: 18px; cursor: pointer;">
-              <label for="comm-song-is-public" style="font-size: 13px; color: var(--text-muted); cursor: pointer;">Hacer pública en el catálogo global de canciones</label>
+            <div class="field-check">
+              <input type="checkbox" id="comm-song-is-public" checked>
+              <label for="comm-song-is-public">Hacer pública en el catálogo global de canciones</label>
             </div>
           </div>
-          <div id="comm-publish-status" style="font-size: 13px; display: none; padding: 8px 12px; border-radius: 8px;"></div>
+          <div id="comm-publish-status" class="publish-status" style="display: none;"></div>
         </div>
-        <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px;">
-          <button type="button" id="comm-publish-cancel" class="vs-btn-ghost">Cancelar</button>
-          <button type="button" id="comm-publish-submit" class="vs-btn-primary">Publicar Canción</button>
+        <div class="modal-footer publish-footer">
+          <button type="button" id="comm-publish-cancel" class="btn btn-secondary">Cancelar</button>
+          <button type="button" id="comm-publish-submit" class="btn btn-primary">Publicar Canción</button>
         </div>
       </div>
     </div>

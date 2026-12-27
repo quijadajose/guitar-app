@@ -4,6 +4,7 @@ import './styles/player-gate.css';
 import './styles/tuner.css';
 import './styles/gameplay.css';
 import './styles/editor.css';
+import './styles/components.css';
 import './templates';
 import { guitarApp } from './app';
 import { initTheme } from './theme';
