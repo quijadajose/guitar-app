@@ -29,6 +29,7 @@ export function armLocalEngine(eng: VersusLobby): void {
   gameplayEngine.isVersusActive = false;
   gameplayEngine.isFaceOffMode = false;
   gameplayEngine.isLocalHotseat = true;
+  gameplayEngine.setSessionMode('performance');
   gameplayEngine.localPassHandoff = false;
   gameplayEngine.attackStreak = 0;
   gameplayEngine.updateAttackHUD();

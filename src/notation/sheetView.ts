@@ -2,6 +2,7 @@ import { AlphaTabApi } from '@coderline/alphatab';
 import { gameplayEngine } from '../components/gameplay';
 import type { SongProject } from '../types/editor.types';
 import { songToAlphaTex } from './songToAlphaTex';
+import { isLightTheme } from '../theme';
 
 const STRING_COLORS: Record<number, string> = {
   1: '#f39c12',
@@ -13,6 +14,27 @@ const STRING_COLORS: Record<number, string> = {
 };
 
 let api: AlphaTabApi | null = null;
+let sheetSong: SongProject | null = null;
+let previewSong: SongProject | null = null;
+
+function sheetResources(tabSize: number) {
+  const light = isLightTheme();
+  const ink = light ? '#17181d' : '#f4f7f2';
+  return {
+    staffLineColor: light ? 'rgba(23,24,29,0.35)' : 'rgba(255,255,255,0.28)',
+    barSeparatorColor: ink,
+    barNumberColor: light ? '#0b5c43' : '#d5efe4',
+    scoreInfoColor: ink,
+    mainGlyphColor: ink,
+    tablatureFont: `700 ${tabSize}px Instrument Sans, sans-serif`
+  };
+}
+
+// alphaTab pinta con colores fijos: al cambiar el tema hay que volver a dibujar.
+window.addEventListener('theme-change', () => {
+  if (sheetSong && document.getElementById('view-notes')?.classList.contains('is-sheet')) renderSheet(sheetSong);
+  if (previewSong) renderEditorSheet(previewSong);
+});
 
 const NOTE_HEAD = 1;
 const TAB_FRET = 4;
@@ -55,6 +77,7 @@ function paintNotes(score: {
 }
 
 export function renderSheet(song: SongProject): void {
+  sheetSong = song;
   const host = document.getElementById('sheet-host');
   if (!host) return;
   host.replaceChildren();
@@ -78,14 +101,7 @@ export function renderSheet(song: SongProject): void {
       scale: window.innerWidth < 900 || window.innerHeight < 700 ? 0.8 : 1.15,
       stretchForce: 1,
       staveProfile: 'ScoreTab',
-      resources: {
-        staffLineColor: 'rgba(255,255,255,0.28)',
-        barSeparatorColor: '#f4f7f2',
-        barNumberColor: '#d5efe4',
-        scoreInfoColor: '#f4f7f2',
-        mainGlyphColor: '#f4f7f2',
-        tablatureFont: '700 16px Instrument Sans, sans-serif'
-      }
+      resources: sheetResources(16)
     }
   });
   api.scoreLoaded.on((score) => paintNotes(score as never));
@@ -263,6 +279,7 @@ export function scheduleEditorSheet(song: SongProject): void {
 }
 
 export function renderEditorSheet(song: SongProject): void {
+  previewSong = song;
   const panel = document.getElementById('editor-sheet');
   const host = document.getElementById('editor-sheet-host');
   if (!panel || !host || !panel.classList.contains('is-open')) return;
@@ -287,14 +304,7 @@ export function renderEditorSheet(song: SongProject): void {
       scale: 0.85,
       stretchForce: 1,
       staveProfile: 'ScoreTab',
-      resources: {
-        staffLineColor: 'rgba(255,255,255,0.28)',
-        barSeparatorColor: '#f4f7f2',
-        barNumberColor: '#d5efe4',
-        scoreInfoColor: '#f4f7f2',
-        mainGlyphColor: '#f4f7f2',
-        tablatureFont: '700 15px Instrument Sans, sans-serif'
-      }
+      resources: sheetResources(15)
     }
   });
   previewApi.scoreLoaded.on((score) => paintNotes(score as never));
@@ -376,6 +386,7 @@ export function followEditorSheet(stepIndex: number): void {
 }
 
 export function clearSheet(): void {
+  sheetSong = null;
   sheetBeats = [];
   lastCursorBeat = null;
   gameplayEngine.sheetClock = null;

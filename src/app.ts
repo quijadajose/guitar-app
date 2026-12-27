@@ -17,7 +17,7 @@ import { animateStringVibration, attachMicForScreen, detachAllMicListeners, fill
 import { bindTunerDebugPanel, drawTunerDebug, startTunerDebug, stopTunerDebug } from './app/tunerDebug';
 import { renderSongPicker, setupSongPickerTabs } from './app/songPicker';
 import { setupNavigation } from './app/navigation';
-import { setupAccount, setupNotationSettings } from './app/settings';
+import { setupAccount, setupSettings } from './app/settings';
 import { resizeCanvases, setupGameplay, startGameplayMicrophone, stopGameplayMicrophone } from './app/gameplaySetup';
 import { setupHotkeys } from './app/hotkeys';
 import { checkHash, joinRoomWhenReady, refreshBackends } from './app/routing';
@@ -117,7 +117,7 @@ export class GuitarApp {
 
     songEditor.init();
     gameplayEngine.setupScrubbingListeners();
-    this.setupNotationSettings();
+    this.setupSettings();
     this.setupAccount();
     bindPlayerGate();
     pitchLab.bind();
@@ -252,7 +252,14 @@ export class GuitarApp {
 
   setupAccount(): void { return setupAccount(); }
 
-  setupNotationSettings(): void { return setupNotationSettings(); }
+  setupSettings(): void { return setupSettings(this); }
+
+  /** Vuelve a montar la vista de notas tras cambiar entre mástil y partitura. */
+  public reloadNotesView(): void {
+    if (this.currentScreenId !== 'notes') return;
+    this.screens.notes?.classList.remove('view-active');
+    this.switchScreen('notes');
+  }
 
   setupNavigation(): void { return setupNavigation(this); }
 

@@ -1,3 +1,4 @@
+import { readSessionMode } from '../app/sessionPreference';
 import { guitarAudio } from '../audio/audioEngine';
 import { CHORD_RULES, NOTE_RULES, Scoreboard } from '../game/scoring';
 import { chordMatchesChroma } from '../audio/chords';
@@ -405,7 +406,7 @@ export class GameplayEngine {
 
     this.renderTimelineMarkers();
     this.updateUI();
-    this.setSessionMode('performance');
+    this.setSessionMode(readSessionMode());
     this.renderFrame();
     this.updatePlayPauseIcons();
   }
@@ -484,7 +485,7 @@ export class GameplayEngine {
 
     this.renderTimelineMarkers();
     this.updateUI();
-    this.setSessionMode('performance');
+    this.setSessionMode(readSessionMode());
     this.renderFrame();
   }
 

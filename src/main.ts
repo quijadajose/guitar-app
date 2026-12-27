@@ -5,6 +5,9 @@ import './styles/gameplay.css';
 import './styles/editor.css';
 import './templates';
 import { guitarApp } from './app';
+import { initTheme } from './theme';
+
+initTheme();
 
 function isApiFullscreen(): boolean {
   const webkit = (document as Document & { webkitFullscreenElement?: Element }).webkitFullscreenElement;

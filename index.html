@@ -102,6 +102,9 @@
   <main class="app-container" id="guitar-app">
     <div class="app-chrome">
       <button class="btn-fullscreen" id="editor-tour-btn" type="button" aria-label="Guía" title="Recorrido de cómo usar el editor">?</button>
+      <button class="btn-fullscreen" type="button" data-open-settings aria-label="Ajustes" title="Ajustes" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      </button>
       <button class="btn-fullscreen" id="btn-fullscreen" type="button" aria-label="Pantalla completa">
         <svg class="fs-icon fs-enter" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>
@@ -207,12 +210,12 @@
               </span>
               <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-            <button class="menu-card" type="button" data-tetra-open="config">
+            <button class="menu-card" type="button" data-open-settings aria-haspopup="dialog">
               <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
               <span class="menu-card-copy">
                 <span class="menu-card-num">04</span>
-                <span class="menu-card-title">Config</span>
-                <span class="menu-card-desc">Cómo se ve la lección</span>
+                <span class="menu-card-title">Ajustes</span>
+                <span class="menu-card-desc">Tema, vista, modo y notas</span>
               </span>
               <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
@@ -289,23 +292,6 @@
           </nav>
         </div>
 
-        <div class="menu-panel is-sub" data-tetra-panel="config" hidden>
-          <button class="menu-back" type="button" data-tetra-open="root"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button>
-          <header>
-            <p class="hub-kicker">Config</p>
-            <h1 class="menu-title">Ajustes</h1>
-          </header>
-          <nav class="menu-list" aria-label="Config">
-            <button class="menu-card" type="button" id="btn-notation-settings">
-              <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
-              <span class="menu-card-copy">
-                <span class="menu-card-title">Vista al tocar</span>
-                <span class="menu-card-desc">Mástil o partitura</span>
-              </span>
-              <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </nav>
-        </div>
       </section>
 
       <section class="screen-view view-hidden" id="view-songs" aria-label="Elegir canción">
@@ -1572,45 +1558,46 @@
       <p class="gameplay-countdown-number" id="gameplay-countdown-number">3</p>
     </div>
 
-    <dialog class="notation-settings" id="notation-settings">
-      <form method="dialog">
-        <div data-cfg-panel="home">
-          <button type="button" class="cfg-back" data-cfg-close>Volver</button>
-          <header class="cfg-head">
-            <h2>Config</h2>
-            <p>Vale para las lecciones de notas. Los acordes siguen en el mástil.</p>
-          </header>
-          <button type="button" class="cfg-row" data-cfg-open="view">
-            <span>Vista al tocar</span>
-            <strong data-cfg-value="view">Mástil</strong>
-          </button>
-          <button type="button" class="cfg-row" data-cfg-open="naming">
-            <span>Nombre de las notas</span>
-            <strong data-cfg-value="naming">Europea</strong>
-          </button>
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="settings-card">
+        <header class="settings-head">
+          <h2 id="settings-title">Ajustes</h2>
+          <button class="settings-close" type="submit" aria-label="Cerrar">&times;</button>
+        </header>
+        <div class="settings-body">
+          <fieldset class="settings-group">
+            <legend>Tema</legend>
+            <div class="settings-segment">
+              <label><input type="radio" name="theme" value="system"><span>Sistema</span></label>
+              <label><input type="radio" name="theme" value="dark"><span>Oscuro</span></label>
+              <label><input type="radio" name="theme" value="light"><span>Claro</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend>Vista al tocar</legend>
+            <div class="settings-segment">
+              <label><input type="radio" name="view" value="fretboard"><span>Mástil</span></label>
+              <label><input type="radio" name="view" value="sheet"><span>Partitura</span></label>
+            </div>
+            <p class="settings-hint">La partitura vale para las lecciones de notas. Los acordes siguen en el mástil.</p>
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend>Modo al empezar</legend>
+            <div class="settings-segment">
+              <label><input type="radio" name="session" value="practice"><span>Práctica</span></label>
+              <label><input type="radio" name="session" value="performance"><span>Interpretar</span></label>
+            </div>
+            <p class="settings-hint">Práctica permite bucle y velocidad. Interpretar puntúa un solo intento.</p>
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend>Nombre de las notas</legend>
+            <div class="settings-segment">
+              <label><input type="radio" name="naming" value="solfege"><span>Do Re Mi</span></label>
+              <label><input type="radio" name="naming" value="letters"><span>C D E</span></label>
+            </div>
+          </fieldset>
         </div>
-        <div data-cfg-panel="view" hidden>
-          <button type="button" class="cfg-back" data-cfg-open="home">Volver</button>
-          <button type="button" class="cfg-option" data-set-view="fretboard">
-            <strong>Mástil</strong>
-            <span>Las notas avanzan por las cuerdas. El micrófono puntúa.</span>
-          </button>
-          <button type="button" class="cfg-option" data-set-view="sheet">
-            <strong>Partitura</strong>
-            <span>Pentagrama y tablatura de la misma lección.</span>
-          </button>
-        </div>
-        <div data-cfg-panel="naming" hidden>
-          <button type="button" class="cfg-back" data-cfg-open="home">Volver</button>
-          <button type="button" class="cfg-option" data-set-naming="solfege">
-            <strong>Europea</strong>
-            <span>Do, Re, Mi. En las cuerdas: Mi, Si, Sol, Re, La, Mi.</span>
-          </button>
-          <button type="button" class="cfg-option" data-set-naming="letters">
-            <strong>Americana</strong>
-            <span>C, D, E. En las cuerdas: E, B, G, D, A, E.</span>
-          </button>
-        </div>
+        <button class="settings-done" type="submit">Listo</button>
       </form>
     </dialog>
 

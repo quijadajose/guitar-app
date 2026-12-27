@@ -46,8 +46,34 @@
 
   --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
+  /* Trazos y velos translúcidos: se invierten en el tema claro */
+  --ink: 255, 255, 255;
+  --overlay: 13, 14, 18;
+
   color-scheme: dark;
   scrollbar-color: var(--line-strong) transparent;
+}
+
+:root[data-theme="light"] {
+  --bg: #f6f4ef;
+  --bg-practice: #eef1f6;
+  --surface: #ffffff;
+  --surface-2: #edeae3;
+  --line: #dbd7cd;
+  --line-strong: #aaa598;
+  --text: #17181d;
+  --text-muted: #52576a;
+  --accent: #0b7a57;
+  --accent-hover: #096449;
+  --accent-tint: #ddf2e9;
+  --on-accent: #ffffff;
+  --danger: #b4321c;
+  --danger-tint: #fbe5e0;
+  --string-steel: #7f8494;
+  --string-wound: #94672c;
+  --ink: 23, 24, 29;
+  --overlay: 246, 244, 239;
+  color-scheme: light;
 }
 
 * {
@@ -940,124 +966,137 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 }
 
 /* --------------------------------------------------------------------------
-   Config dialog (notation settings)
+   Settings dialog (global)
    -------------------------------------------------------------------------- */
-.notation-settings {
+.settings-dialog {
   position: fixed;
   inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  margin: 0;
-  border: 0;
-  padding: 16px var(--gutter) 32px;
-  background: var(--bg);
+  width: min(480px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(var(--app-h, 100dvh) - 32px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
   color: var(--text);
   font-family: var(--font-family);
 }
 
-.notation-settings form {
-  width: min(720px, 100%);
-  margin: 0 auto;
+.settings-dialog::backdrop {
+  background: rgba(5, 6, 8, 0.6);
 }
 
-.notation-settings [hidden] {
-  display: none !important;
-}
-
-.cfg-back {
-  display: inline-flex;
-  align-items: center;
-  height: 44px;
-  margin-bottom: 24px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-  font: 600 14px/1 var(--font-family);
-  cursor: pointer;
-}
-
-.cfg-head h2 {
-  font-family: var(--font-display);
-  font-size: clamp(32px, 4.5vw, 56px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.cfg-head p {
-  margin: 12px 0 20px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
-.cfg-row,
-.cfg-option {
+.settings-card {
   display: flex;
-  width: 100%;
-  min-height: 64px;
-  margin-top: 8px;
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 600;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
 }
 
-.cfg-row {
+.settings-head {
+  display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+}
+
+.settings-head h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.settings-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.settings-body {
+  display: grid;
   gap: 16px;
 }
 
-.cfg-row strong {
-  font-family: var(--font-mono);
+.settings-group {
+  border: 0;
+  min-width: 0;
+}
+
+.settings-group legend {
+  margin-bottom: 8px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.settings-segment {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.settings-segment label {
+  position: relative;
+  cursor: pointer;
+}
+
+.settings-segment input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.settings-segment span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.settings-segment input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent-tint);
   color: var(--accent);
 }
 
-.cfg-option {
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
+.settings-segment input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-.cfg-option strong {
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.cfg-option span {
-  font-size: 14px;
-  font-weight: 400;
+.settings-hint {
+  margin-top: 6px;
+  font-size: 13px;
   line-height: 1.4;
   color: var(--text-muted);
 }
 
-.cfg-row:hover,
-.cfg-option:hover {
-  border-color: var(--line-strong);
-  background: var(--surface-2);
-}
-
-.cfg-option.is-on {
-  background: var(--accent-tint);
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
-}
-
-.cfg-option.is-on strong {
-  color: var(--accent);
+.settings-done {
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 16px/1 var(--font-family);
+  cursor: pointer;
 }
 
 /* --------------------------------------------------------------------------
@@ -1076,8 +1115,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   color: var(--text);
 }
 
-.account-dialog::backdrop,
-.notation-settings::backdrop {
+.account-dialog::backdrop {
   background: rgba(5, 6, 8, 0.72);
 }
 

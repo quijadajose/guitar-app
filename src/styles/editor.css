@@ -61,7 +61,7 @@
   border-radius: var(--radius);
   height: 44px;
   box-sizing: border-box;
-  color: #ffffff;
+  color: var(--text);
   padding: 6px 12px;
   font-family: var(--font-display);
   font-size: 16px;
@@ -81,13 +81,13 @@
   background: rgba(0, 0, 0, 0.4);
   border-radius: 20px;
   padding: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(var(--ink), 0.1);
 }
 
 .editor-mode-btn {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(var(--ink), 0.7);
   font-size: 12px;
   font-weight: 700;
   padding: 6px 14px;
@@ -144,7 +144,7 @@
   width: 90px;
   height: 4px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(var(--ink), 0.25);
   outline: none;
 }
 
@@ -249,7 +249,7 @@
   border-radius: var(--radius);
   height: 44px;
   box-sizing: border-box;
-  color: #ffffff;
+  color: var(--text);
   padding: 6px 10px;
   font-family: inherit;
   font-size: 12px;
@@ -260,7 +260,7 @@
 
 .editor-preset-select option {
   background: var(--surface);
-  color: #ffffff;
+  color: var(--text);
 }
 
 /* --------------------------------------------------------------------------
@@ -329,7 +329,7 @@
 .editor-timeline-header {
   height: 38px;
   background: var(--surface-2);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(var(--ink), 0.12);
   display: flex;
   align-items: center;
   padding-left: 100px; /* Offset for string labels column */
@@ -351,8 +351,8 @@
   padding-left: 10px;
   font-size: 12px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.02);
+  color: rgba(var(--ink), 0.85);
+  background: rgba(var(--ink), 0.02);
   box-sizing: border-box;
   font-family: var(--font-mono);
 }
@@ -372,7 +372,7 @@
   position: sticky;
   left: 0;
   background: var(--surface-2);
-  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  border-right: 1px solid rgba(var(--ink), 0.15);
   z-index: 20;
   display: flex;
   flex-direction: column;
@@ -385,10 +385,10 @@
   align-items: center;
   padding: 0 12px;
   gap: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(var(--ink), 0.06);
   font-size: 12px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(var(--ink), 0.8);
 }
 
 .string-legend-cell .string-dot {
@@ -410,7 +410,7 @@
 .matrix-string-row {
   flex: 1;
   display: flex;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(var(--ink), 0.06);
   position: relative;
 }
 
@@ -423,7 +423,7 @@
   top: 50%;
   transform: translateY(-50%);
   height: 2px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(var(--ink), 0.12);
   pointer-events: none;
   z-index: 1;
 }
@@ -432,7 +432,7 @@
 .matrix-beat-cell {
   width: 24px;
   height: 52px;
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  border-right: 1px solid rgba(var(--ink), 0.05);
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -445,7 +445,7 @@
 }
 
 .matrix-beat-cell.beat-start {
-  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 1px solid rgba(var(--ink), 0.14);
 }
 
 .matrix-beat-cell:hover {
@@ -565,7 +565,7 @@
   padding: 8px;
   border-radius: var(--radius);
   background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(var(--ink), 0.14);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -626,7 +626,7 @@
   justify-content: space-between;
   padding: 12px 6px 0 6px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(var(--ink), 0.7);
 }
 
 .editor-hint {
@@ -642,7 +642,7 @@
 
 .editor-stat-badge {
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text);
   font-family: var(--font-mono);
 }
 
@@ -678,7 +678,7 @@
 .selector-close-btn {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--ink), 0.6);
   font-size: 18px;
   cursor: pointer;
 }
@@ -697,10 +697,10 @@
 }
 
 .fret-select-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(var(--ink), 0.08);
+  border: 1px solid rgba(var(--ink), 0.15);
   border-radius: 8px;
-  color: #ffffff;
+  color: var(--text);
   padding: 8px 0;
   font-size: 14px;
   font-weight: 700;
@@ -746,8 +746,8 @@
 }
 
 .finger-select-btn.active {
-  border-color: #ffffff;
-  box-shadow: 0 0 10px #ffffff;
+  border-color: var(--text);
+  box-shadow: 0 0 10px var(--text);
   transform: scale(1.15);
 }
 
@@ -900,7 +900,7 @@
 .inspector-badge {
   font-size: 11px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--ink), 0.6);
   text-transform: uppercase;
   letter-spacing: 0.4px;
   white-space: nowrap;
