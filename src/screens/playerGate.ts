@@ -34,6 +34,8 @@ export function bindPlayerGate(): void {
     register.hidden = step !== 'register';
     root.hidden = false;
     document.body.classList.add('player-gate-open');
+    // Lo que queda detrás de la portada no se puede enfocar ni leer.
+    document.getElementById('guitar-app')?.setAttribute('inert', '');
     if (step === 'welcome') nameInput.focus();
     if (step === 'register') emailInput.focus();
   };
@@ -43,6 +45,7 @@ export function bindPlayerGate(): void {
     paintBadge(player);
     root.hidden = true;
     document.body.classList.remove('player-gate-open');
+    document.getElementById('guitar-app')?.removeAttribute('inert');
     window.dispatchEvent(new CustomEvent('player-ready'));
   };
 

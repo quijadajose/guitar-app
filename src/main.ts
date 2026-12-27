@@ -1,3 +1,4 @@
+import { syncPressedState } from './a11y';
 import './styles/tokens.css';
 import './styles/main.css';
 import './styles/player-gate.css';
@@ -50,6 +51,7 @@ window.visualViewport?.addEventListener('resize', syncAppHeight);
 
 document.addEventListener('DOMContentLoaded', () => {
   guitarApp.init();
+  syncPressedState();
   const button = document.getElementById('btn-fullscreen');
   button?.addEventListener('click', (event) => {
     event.stopPropagation();

@@ -1,3 +1,4 @@
+import { focusHeading } from './a11y';
 import { guitarAudio } from './audio/audioEngine';
 import { startEditorTour } from './editorTour';
 import { songEditor } from './components/editor';
@@ -149,6 +150,7 @@ export class GuitarApp {
 
     const fromId = this.currentScreenId;
     const alreadyVisible = fromId === targetId && this.screens[targetId]?.classList.contains('view-active');
+    const changed = fromId !== targetId;
     const queued = targetId === 'notes' || targetId === 'chords' ? takeQueuedGameplaySong() : null;
 
     if (alreadyVisible && !queued) {
@@ -238,6 +240,11 @@ export class GuitarApp {
       guitarAudio.playClickSound();
     } catch {
       // ignore
+    }
+
+    const view = this.screens[targetId];
+    if (changed && view && !document.querySelector('dialog[open]') && !document.body.classList.contains('player-gate-open')) {
+      focusHeading(view);
     }
 
     this.detachAllMicListeners();

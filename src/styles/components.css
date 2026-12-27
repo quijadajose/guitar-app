@@ -213,3 +213,103 @@
   justify-content: flex-end;
   gap: 10px;
 }
+
+/* Diálogos a pantalla completa: la clase da el aspecto, <dialog> el foco y Esc */
+dialog.audio-extract-modal-overlay,
+dialog.performance-modal-overlay,
+dialog.modal-overlay {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: var(--text);
+}
+
+dialog.audio-extract-modal-overlay:not([open]),
+dialog.performance-modal-overlay:not([open]),
+dialog.modal-overlay:not([open]),
+dialog.note-selector-modal:not([open]) {
+  display: none;
+}
+
+dialog.audio-extract-modal-overlay[open],
+dialog.performance-modal-overlay[open],
+dialog.modal-overlay[open],
+dialog.note-selector-modal[open] {
+  display: flex;
+}
+
+dialog.note-selector-modal {
+  right: auto;
+  bottom: auto;
+  max-height: calc(100dvh - 16px);
+  margin: 0;
+  overflow-y: auto;
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: transparent;
+}
+
+.settings-dialog::backdrop {
+  background: rgba(5, 6, 8, 0.6);
+}
+
+[tabindex="-1"]:focus-visible:is(h1, h2, section, div.menu-panel) {
+  outline: none;
+}
+
+[role="button"]:focus-visible,
+[role="slider"]:focus-visible,
+.editor-chord-lane:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.editor-chord-lane:focus-visible .chord-lane-track::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: var(--cursor-left, 0px);
+  width: 96px;
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+}
+
+button.grid-chord-block {
+  border: 0;
+}
+
+/* Objetivos táctiles de 44 px */
+@media (pointer: coarse) {
+  .speed-step-btn,
+  .selector-close-btn,
+  .fret-select-btn,
+  .finger-select-btn,
+  .duration-select-btn,
+  .extract-close-btn,
+  .modal-close-btn,
+  .player-menu-close,
+  .song-picker-delete-btn,
+  .song-picker-like,
+  .diff-chip,
+  .editor-bpm-step,
+  .editor-mode-btn,
+  .hud-loop-toggle-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+.vs-input,
+.field-input,
+.extract-select,
+.editor-text-input,
+.editor-preset-select,
+.player-field input {
+  border-color: var(--line-control);
+}

@@ -308,12 +308,12 @@
             <p class="hub-lead">Lecciones oficiales, tus creaciones locales y canciones de la comunidad.</p>
           </header>
 
-          <div class="song-picker-tabs" id="play-kind-tabs" role="tablist" aria-label="Tipo de lección">
+          <div class="song-picker-tabs" id="play-kind-tabs" role="group" aria-label="Tipo de lección">
             <button type="button" class="song-tab-btn active" data-kind="notes">Cuerdas</button>
             <button type="button" class="song-tab-btn" data-kind="chords">Acordes</button>
           </div>
 
-          <div class="song-picker-tabs" id="song-category-tabs" role="tablist">
+          <div class="song-picker-tabs" id="song-category-tabs" role="group">
             <button type="button" class="song-tab-btn active" data-tab="lessons">Lecciones</button>
             <button type="button" class="song-tab-btn" data-tab="yours">Tus Canciones</button>
             <button type="button" class="song-tab-btn" data-tab="community" data-supabase>Comunidad</button>
@@ -356,7 +356,7 @@
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
             <span>Menú</span>
           </button>
-          <div id="vs-status-msg" class="vs-status-box" hidden></div>
+          <div id="vs-status-msg" aria-live="polite" class="vs-status-box" hidden></div>
 
           <div id="vs-room-creation">
             <div id="vs-step-how" class="menu-list">
@@ -390,12 +390,12 @@
                   <p class="hub-lead">Elegí el modo y la canción. Se turnan en el mismo aparato.</p>
                 </header>
 
-                <div class="song-picker-tabs" role="tablist" aria-label="Modo de duelo">
+                <div class="song-picker-tabs" role="group" aria-label="Modo de duelo">
                   <button type="button" class="song-tab-btn active" data-local-mode="classic">Clásico</button>
                   <button type="button" class="song-tab-btn" data-local-mode="sudden_death">Muerte súbita</button>
                   <button type="button" class="song-tab-btn" data-local-mode="face_off">Ataques</button>
                 </div>
-                <div class="song-picker-tabs" role="tablist" aria-label="Canción">
+                <div class="song-picker-tabs" role="group" aria-label="Canción">
                   <button type="button" class="song-tab-btn active" data-local-song="sultans_swing">Melodía</button>
                   <button type="button" class="song-tab-btn" data-local-song="fur_elise">Für Elise</button>
                   <button type="button" class="song-tab-btn" data-local-song="chords_progression">Acordes</button>
@@ -419,13 +419,13 @@
                 <div class="vs-online-grid">
                   <aside class="vs-panel vs-filters">
                     <span class="vs-field-label">Modo</span>
-                    <div class="song-picker-tabs" role="tablist" aria-label="Modo de duelo">
+                    <div class="song-picker-tabs" role="group" aria-label="Modo de duelo">
                       <button type="button" class="song-tab-btn active" data-mode="classic">Clásico</button>
                       <button type="button" class="song-tab-btn" data-mode="sudden_death">Muerte súbita</button>
                       <button type="button" class="song-tab-btn" data-mode="face_off">Ataques</button>
                     </div>
                     <span class="vs-field-label">Canción</span>
-                    <div class="song-picker-tabs" role="tablist" aria-label="Canción">
+                    <div class="song-picker-tabs" role="group" aria-label="Canción">
                       <button type="button" class="song-tab-btn active" data-song="sultans_swing">Melodía</button>
                       <button type="button" class="song-tab-btn" data-song="fur_elise">Für Elise</button>
                       <button type="button" class="song-tab-btn" data-song="chords_progression">Acordes</button>
@@ -475,12 +475,12 @@
 
             <section class="vs-room-col vs-room-config">
               <p class="hub-kicker">Partida</p>
-              <div class="song-picker-tabs" role="tablist" aria-label="Modo de la sala">
+              <div class="song-picker-tabs" role="group" aria-label="Modo de la sala">
                 <button type="button" class="song-tab-btn" data-room-mode="classic">Clásico</button>
                 <button type="button" class="song-tab-btn" data-room-mode="sudden_death">Muerte súbita</button>
                 <button type="button" class="song-tab-btn" data-room-mode="face_off">Ataques</button>
               </div>
-              <div class="song-picker-tabs" role="tablist" aria-label="Canción de la sala">
+              <div class="song-picker-tabs" role="group" aria-label="Canción de la sala">
                 <button type="button" class="song-tab-btn" data-room-song="sultans_swing">Melodía</button>
                 <button type="button" class="song-tab-btn" data-room-song="fur_elise">Für Elise</button>
                 <button type="button" class="song-tab-btn" data-room-song="chords_progression">Acordes</button>
@@ -537,7 +537,7 @@
 
         <div class="tuner-stage">
           <div class="tuner-complete-title" id="tuner-complete-title">¡Listo, está afinado!</div>
-          <div class="tuner-prompt-text" id="tuner-prompt-text">Activá el micrófono para comenzar</div>
+          <div class="tuner-prompt-text" id="tuner-prompt-text" aria-live="polite">Activá el micrófono para comenzar</div>
           <div class="tuner-pitch-label" id="tuner-pitch-label"></div>
 
           <div class="tuner-meter">
@@ -570,7 +570,7 @@
             <div class="tuner-meter-scale" aria-hidden="true"><span>grave</span><span>afinada</span><span>agudo</span></div>
           </div>
 
-          <div class="tuner-cents-label" id="tuner-cents-label">En espera de sonido...</div>
+          <div class="tuner-cents-label" id="tuner-cents-label" aria-live="polite">En espera de sonido...</div>
 
           <div class="tuner-pegs">
             <div class="tuner-note-slot">
@@ -758,7 +758,7 @@
         </svg>
       </button>
 
-      <div class="timeline-track-area" title="Clic: ir a ese punto. Arrastrá los paréntesis ( ) para repetir un tramo. Doble clic: quitar bucle.">
+      <div class="timeline-track-area" role="slider" tabindex="0" aria-label="Posición en la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Flechas: avanzar o retroceder. [ y ]: marcar el tramo en bucle. Clic: ir a ese punto. Arrastrá los paréntesis ( ) para repetir un tramo. Doble clic: quitar bucle.">
         <div class="timeline-progress-green progress-fill"></div>
         <div class="timeline-playhead"></div>
         <div class="timeline-loop-region" hidden>
@@ -769,7 +769,7 @@
       </div>
     </div>
 
-    <div class="finger-legend-icon" title="Ver código de colores de dedos">
+    <div class="finger-legend-icon" role="button" tabindex="0" aria-label="Ver código de colores de dedos" title="Ver código de colores de dedos">
       <div data-mount="tpl-gameplay-glove" data-variant="{{variant}}"></div>
     </div>
   </footer>
@@ -821,7 +821,7 @@
           </div>
 
           <!-- Center: Mode Switcher (Práctica vs Interpretar) -->
-          <div class="hud-mode-pill" role="tablist" aria-label="Modo de ejecución">
+          <div class="hud-mode-pill" role="group" aria-label="Modo de ejecución">
             <button class="mode-tab-btn mode-btn-practice" data-session-mode="practice" title="Bucle y velocidad regulable">
               <span>Práctica</span>
             </button>
@@ -936,7 +936,7 @@
           </div>
 
           <!-- Center: Mode Switcher (Práctica vs Interpretar) -->
-          <div class="hud-mode-pill" role="tablist" aria-label="Modo de ejecución">
+          <div class="hud-mode-pill" role="group" aria-label="Modo de ejecución">
             <button class="mode-tab-btn mode-btn-practice" data-session-mode="practice" title="Bucle y velocidad regulable">
               <span>Práctica</span>
             </button>
@@ -1189,13 +1189,13 @@
             </div>
 
             <!-- Beat Matrix Grid -->
-            <div class="editor-matrix-grid" id="editor-matrix-grid">
+            <div class="editor-matrix-grid" id="editor-matrix-grid" role="group" aria-label="Grilla de notas. Flechas para moverse, 0 a 9 para el traste, Suprimir para borrar, Enter para más opciones">
               <!-- Rendered via JS -->
               <div class="editor-playhead-line" id="editor-playhead-line" style="display: none;"></div>
             </div>
 
             <!-- Chord Lane (Shown in Chord Mode) -->
-            <div class="editor-chord-lane" id="editor-chord-lane">
+            <div class="editor-chord-lane" id="editor-chord-lane" tabindex="0" role="group" aria-label="Pista de acordes">
               <div class="chord-lane-track" id="chord-lane-track"></div>
             </div>
           </div>
@@ -1219,10 +1219,10 @@
         </footer>
 
         <!-- Note Selector Popover Modal -->
-        <div class="note-selector-modal" id="note-selector-modal">
+        <dialog class="note-selector-modal" id="note-selector-modal" aria-label="Configurar nota">
           <div class="selector-header">
             <span>Configurar Nota</span>
-            <button class="selector-close-btn" id="selector-close-btn">&times;</button>
+            <button class="selector-close-btn" id="selector-close-btn" type="button" aria-label="Cerrar">&times;</button>
           </div>
 
           <div class="editor-input-group">
@@ -1266,9 +1266,9 @@
             <button class="selector-delete-btn" id="selector-delete-btn">Eliminar</button>
             <button class="selector-apply-btn" id="selector-apply-btn">Colocar Nota</button>
           </div>
-        </div>
+        </dialog>
 
-        <div class="audio-extract-modal-overlay" id="editor-clear-confirm-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="editor-clear-confirm-title">
+        <dialog class="audio-extract-modal-overlay" id="editor-clear-confirm-modal" aria-labelledby="editor-clear-confirm-title">
           <div class="audio-extract-card editor-clear-confirm-card">
             <div class="extract-card-header">
               <h3 class="extract-card-title" id="editor-clear-confirm-title">¿Vaciar la pista?</h3>
@@ -1278,14 +1278,14 @@
               <p class="editor-clear-confirm-text">Se van a borrar todas las notas y acordes colocados. Esta acción no se puede deshacer.</p>
             </div>
             <div class="extract-card-footer">
-              <button class="btn btn-secondary" id="editor-clear-confirm-cancel" type="button">Cancelar</button>
+              <button class="btn btn-secondary" id="editor-clear-confirm-cancel" type="button" autofocus>Cancelar</button>
               <button class="btn btn-danger" id="editor-clear-confirm-ok" type="button">Sí, limpiar todo</button>
             </div>
           </div>
-        </div>
+        </dialog>
 
         <!-- Audio/Video Extraction Modal -->
-        <div class="audio-extract-modal-overlay" id="audio-extract-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="extract-card-title">
+        <dialog class="audio-extract-modal-overlay" id="audio-extract-modal" aria-labelledby="extract-card-title">
           <div class="audio-extract-card">
             <div class="extract-card-header">
               <div class="extract-header-title-wrap">
@@ -1296,7 +1296,7 @@
             </div>
 
             <div class="extract-card-body">
-              <div class="extract-dropzone" id="extract-dropzone">
+              <div class="extract-dropzone" id="extract-dropzone" role="button" tabindex="0" autofocus>
                 <span class="extract-drop-icon-wrap" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1349,7 +1349,7 @@
               </button>
             </div>
           </div>
-        </div>
+        </dialog>
 
       </section>
 
@@ -1381,7 +1381,7 @@
     </aside>
 
     <!-- Modal de Calificación 3 Estrellas (Modo Interpretación) -->
-    <div class="performance-modal-overlay" id="performance-results-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="perf-song-title">
+    <dialog class="performance-modal-overlay" id="performance-results-modal" closedby="none" aria-labelledby="perf-song-title">
       <div class="performance-modal-card">
         <div class="performance-modal-ambient-glow"></div>
         
@@ -1493,7 +1493,7 @@
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <div class="tuner-mic-overlay hidden" id="tuner-mic-overlay">
       <div class="tuner-mic-modal">
@@ -1637,7 +1637,7 @@
     </div>
 
     <!-- Modal de Publicación en la Comunidad (Supabase) -->
-    <div class="modal-overlay" id="community-publish-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="comm-publish-title">
+    <dialog class="modal-overlay" id="community-publish-modal" aria-labelledby="comm-publish-title">
       <div class="modal-card publish-card">
         <div class="modal-header">
           <h3 id="comm-publish-title" class="publish-title">Publicar en la comunidad</h3>
@@ -1679,7 +1679,7 @@
           <button type="button" id="comm-publish-submit" class="btn btn-primary">Publicar Canción</button>
         </div>
       </div>
-    </div>
+    </dialog>
 
   <template id="tpl-tuner-pitch-label">
     <strong data-slot="name"></strong>

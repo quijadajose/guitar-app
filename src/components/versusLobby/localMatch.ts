@@ -101,8 +101,8 @@ export function onLocalTurnDone(eng: VersusLobby, score: number, accuracy: numbe
 export function continueLocal(eng: VersusLobby): void {
   const names = eng.localNames;
   if (!names) return;
-  const modal = document.getElementById('performance-results-modal');
-  if (modal) modal.style.display = 'none';
+  const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
+  modal?.close();
   if (gameplayEngine.localPassHandoff) {
     eng.localTurn = 1;
     gameplayEngine.localPassHandoff = false;

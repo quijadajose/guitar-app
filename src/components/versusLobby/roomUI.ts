@@ -153,8 +153,8 @@ export function handleGameStarting(eng: VersusLobby, startAtEpochMs: number, _co
   }
 
   // Cerrar modal de resultados si venimos de una revancha
-  const modal = document.getElementById('performance-results-modal');
-  if (modal) modal.style.display = 'none';
+  const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
+  modal?.close();
   const rematchBtn = document.getElementById('perf-btn-rematch') as HTMLButtonElement | null;
   if (rematchBtn) {
     rematchBtn.disabled = false;

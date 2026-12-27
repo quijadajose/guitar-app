@@ -1,3 +1,4 @@
+import { focusHeading } from '../a11y';
 import { gameplayEngine } from '../components/gameplay';
 import type { GuitarApp } from '../app';
 
@@ -92,6 +93,7 @@ export function setupNavigation(eng: GuitarApp): void {
   const openTetra = (id: string): void => {
     tetraPanels.forEach(panel => {
       panel.hidden = panel.dataset.tetraPanel !== id;
+      if (!panel.hidden) focusHeading(panel);
     });
   };
   document.querySelectorAll<HTMLButtonElement>('[data-tetra-open]').forEach(btn => {

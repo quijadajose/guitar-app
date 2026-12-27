@@ -676,7 +676,9 @@ export class GameplayEngine {
       || document.getElementById('view-chords')?.classList.contains('view-active');
     if (pauseOverlay) {
       const show = onGameplay && !this.isPlaying && this.wasPlayingThisSession && !this.isCountingDown;
+      const appearing = show && pauseOverlay.hidden;
       pauseOverlay.hidden = !show;
+      if (appearing && !document.querySelector('dialog[open]')) document.getElementById('pause-resume-btn')?.focus();
     }
 
     const playBtns = document.querySelectorAll('.play-pause-btn');
@@ -780,7 +782,7 @@ export class GameplayEngine {
     const pauseOverlay = document.getElementById('gameplay-pause-overlay');
     if (pauseOverlay) pauseOverlay.hidden = true;
 
-    const modal = document.getElementById('performance-results-modal');
+    const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
     if (!modal) return;
 
     const titleEl = document.getElementById('perf-song-title');
@@ -866,7 +868,8 @@ export class GameplayEngine {
       this.onMatchFinished(Math.round(this.score), this.maxCombo, accuracy, hits, effectiveTotal);
     }
 
-    modal.style.display = 'flex';
+    if (!modal.open) modal.showModal();
+    document.getElementById('perf-btn-retry')?.focus();
   }
 
   formatProbeLog(): string {
@@ -1266,6 +1269,7 @@ export class GameplayEngine {
   /** Resets duel state and returns the screen the player came from. */
   public leaveGameplay(): string {
     const fromDuel = this.isLocalHotseat || this.isVersusActive;
+    (document.getElementById('performance-results-modal') as HTMLDialogElement | null)?.close();
     this.isLocalHotseat = false;
     this.isVersusActive = false;
     document.getElementById('turn-chip')?.setAttribute('hidden', '');
@@ -1291,8 +1295,8 @@ export class GameplayEngine {
   }
 
   public restartPerformance(): void {
-    const modal = document.getElementById('performance-results-modal');
-    if (modal) modal.style.display = 'none';
+    const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
+    modal?.close();
 
     this.probeLog = [];
     this.probeLoggedIds.clear();
@@ -1311,8 +1315,8 @@ export class GameplayEngine {
   }
 
   public switchToPracticeFromModal(): void {
-    const modal = document.getElementById('performance-results-modal');
-    if (modal) modal.style.display = 'none';
+    const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
+    modal?.close();
 
     this.setSessionMode('practice');
     this.isLooping = false;

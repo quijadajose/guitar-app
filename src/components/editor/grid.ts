@@ -53,9 +53,13 @@ export function renderGrid(eng: SongEditor): void {
       cell.dataset.measure = measure.toString();
       cell.dataset.beat = beatInMeasure.toString();
       cell.dataset.step = step.toString();
+      cell.setAttribute('role', 'button');
+      cell.tabIndex = stringNum === 1 && s === 1 ? 0 : -1;
       cell.title = `Cuerda ${stringNum} · Compás ${measure} · pulso ${beatInMeasure}.${((step - 1) % 4) + 1}`;
 
       const existingNote = notesByCell.get(`${stringNum}|${measure}|${step}`);
+
+      cell.setAttribute('aria-label', `${cell.title}${existingNote ? `, traste ${existingNote.fret}, dedo ${existingNote.finger}` : ', vacía'}`);
 
       if (existingNote) {
         const chip = document.createElement('div');
@@ -102,7 +106,8 @@ export function renderChordBlocks(eng: SongEditor): void {
     const durationBeats = (chord as unknown as { durationBeats?: number }).durationBeats || chord.duration || 4;
     const widthPx = durationBeats * beatWidth;
 
-    const block = document.createElement('div');
+    const block = document.createElement('button');
+    block.type = 'button';
     block.className = 'grid-chord-block';
     block.style.left = `${leftPx}px`;
     block.style.width = `${widthPx - 6}px`;
@@ -132,7 +137,7 @@ export function handleCellClick(eng: SongEditor, cell: HTMLElement, stringNum: n
     return;
   }
 
-  const modal = document.getElementById('note-selector-modal');
+  const modal = document.getElementById('note-selector-modal') as HTMLDialogElement | null;
   if (!modal) return;
 
   const rect = cell.getBoundingClientRect();
@@ -160,7 +165,8 @@ export function handleCellClick(eng: SongEditor, cell: HTMLElement, stringNum: n
     btn.classList.toggle('active', parseInt(btn.dataset.duration || '0') === eng.selectedNoteDuration);
   });
 
-  modal.classList.add('visible');
+  if (!modal.open) modal.showModal();
+  modal.querySelector<HTMLElement>('.fret-select-btn.active')?.focus();
 }
 
 export function applySelectedNote(eng: SongEditor): void {
@@ -185,12 +191,14 @@ export function applySelectedNote(eng: SongEditor): void {
 
   guitarAudio.playString(string, eng.selectedFret);
 
-  const modal = document.getElementById('note-selector-modal');
-  if (modal) modal.classList.remove('visible');
+  const modal = document.getElementById('note-selector-modal') as HTMLDialogElement | null;
+  const wasOpen = modal?.open;
 
   eng.renderGrid();
   eng.updateStats();
   eng.saveToStorage();
+  // Cerrar después de redibujar: el foco vuelve a la celda nueva.
+  if (wasOpen) modal?.close();
 }
 
 export function deleteSelectedNote(eng: SongEditor): void {
@@ -201,12 +209,14 @@ export function deleteSelectedNote(eng: SongEditor): void {
     n => !(n.string === string && n.measure === measure && noteStep(n) === step)
   );
 
-  const modal = document.getElementById('note-selector-modal');
-  if (modal) modal.classList.remove('visible');
+  const modal = document.getElementById('note-selector-modal') as HTMLDialogElement | null;
+  const wasOpen = modal?.open;
 
   eng.renderGrid();
   eng.updateStats();
   eng.saveToStorage();
+  // Cerrar después de redibujar: el foco vuelve a la celda nueva.
+  if (wasOpen) modal?.close();
 }
 
 export function promptAddChord(eng: SongEditor, measure: number, beat: number): void {

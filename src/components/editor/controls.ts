@@ -1,3 +1,5 @@
+import { closeOnBackdrop } from '../../a11y';
+import { focusCell, setupGridKeyboard } from './gridKeyboard';
 import { guitarAudio } from '../../audio/audioEngine';
 import { STEPS_PER_BEAT, STEP_CELL_PX } from '../../rhythm';
 import { startEditorTour } from '../../editorTour';
@@ -64,6 +66,7 @@ export function setupEventListeners(eng: SongEditor): void {
     eng.promptAddChord(Math.floor(clamped / 4) + 1, (clamped % 4) + 1);
   });
 
+  setupGridKeyboard(eng);
   document.querySelectorAll<HTMLButtonElement>('.editor-mode-btn').forEach(button => {
     button.addEventListener('click', () => {
       const mode = button.dataset.mode === 'chords' ? 'chords' : 'notes';
@@ -90,12 +93,12 @@ export function setupEventListeners(eng: SongEditor): void {
   }
 
   const clearBtn = document.getElementById('editor-clear-all-btn');
-  const clearModal = document.getElementById('editor-clear-confirm-modal');
+  const clearModal = document.getElementById('editor-clear-confirm-modal') as HTMLDialogElement | null;
   const hideClearModal = (): void => {
-    if (clearModal) clearModal.style.display = 'none';
+    clearModal?.close();
   };
   const showClearModal = (): void => {
-    if (clearModal) clearModal.style.display = 'flex';
+    if (clearModal && !clearModal.open) clearModal.showModal();
   };
 
   if (clearBtn) {
@@ -109,11 +112,7 @@ export function setupEventListeners(eng: SongEditor): void {
     eng.clearAllPlacedItems();
     hideClearModal();
   });
-  if (clearModal) {
-    clearModal.addEventListener('click', (e) => {
-      if (e.target === clearModal) hideClearModal();
-    });
-  }
+  if (clearModal) closeOnBackdrop(clearModal);
 
   document.getElementById('editor-tour-btn')?.addEventListener('click', () => {
     startEditorTour(true);
@@ -182,19 +181,22 @@ export function setupEventListeners(eng: SongEditor): void {
   }
 
   const publishBtn = document.getElementById('editor-publish-btn');
-  const publishModal = document.getElementById('community-publish-modal');
+  const publishModal = document.getElementById('community-publish-modal') as HTMLDialogElement | null;
   const publishClose = document.getElementById('comm-publish-close');
   const publishCancel = document.getElementById('comm-publish-cancel');
   const publishSubmit = document.getElementById('comm-publish-submit') as HTMLButtonElement | null;
   const publishStatus = document.getElementById('comm-publish-status');
 
   const hidePublishModal = (): void => {
-    if (publishModal) publishModal.style.display = 'none';
+    publishModal?.close();
+  };
+  // Esc también lo cierra: el estado se limpia al cerrar, venga de donde venga.
+  publishModal?.addEventListener('close', () => {
     if (publishStatus) {
       publishStatus.style.display = 'none';
       publishStatus.textContent = '';
     }
-  };
+  });
 
   const accountGate = document.getElementById('comm-account-gate');
   const publishFields = document.getElementById('comm-publish-fields');
@@ -219,7 +221,7 @@ export function setupEventListeners(eng: SongEditor): void {
 
   if (publishBtn && publishModal) {
     publishBtn.addEventListener('click', () => {
-      publishModal.style.display = 'flex';
+      publishModal.showModal();
       void refreshAccountGate();
     });
   }
@@ -250,11 +252,7 @@ export function setupEventListeners(eng: SongEditor): void {
 
   if (publishClose) publishClose.addEventListener('click', hidePublishModal);
   if (publishCancel) publishCancel.addEventListener('click', hidePublishModal);
-  if (publishModal) {
-    publishModal.addEventListener('click', (e) => {
-      if (e.target === publishModal) hidePublishModal();
-    });
-  }
+  if (publishModal) closeOnBackdrop(publishModal);
 
   if (publishSubmit) {
     publishSubmit.addEventListener('click', async () => {
@@ -309,10 +307,13 @@ export function setupEventListeners(eng: SongEditor): void {
 
 export function setupPopoverEvents(eng: SongEditor): void {
   const closeBtn = document.getElementById('selector-close-btn');
-  const modal = document.getElementById('note-selector-modal');
-  if (closeBtn && modal) {
-    closeBtn.addEventListener('click', () => {
-      modal.classList.remove('visible');
+  const modal = document.getElementById('note-selector-modal') as HTMLDialogElement | null;
+  if (modal) {
+    closeBtn?.addEventListener('click', () => modal.close());
+    closeOnBackdrop(modal);
+    modal.addEventListener('close', () => {
+      const cell = eng.selectedCell;
+      if (cell) focusCell(cell.string, cell.measure, cell.step);
     });
   }
 

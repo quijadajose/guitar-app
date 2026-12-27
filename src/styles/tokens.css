@@ -8,6 +8,8 @@
   --surface-2: #1e212b;
   --line: #2b2f3b;
   --line-strong: #3a3f4e;
+  /* Borde de campos: 3:1 contra el fondo */
+  --line-control: #5f6675;
 
   /* Text */
   --text: #f4f1ea;
@@ -99,6 +101,7 @@
   --surface-2: #edeae3;
   --line: #dbd7cd;
   --line-strong: #aaa598;
+  --line-control: #807b6f;
   --text: #17181d;
   --text-muted: #52576a;
   --accent: #0b7a57;
