@@ -635,24 +635,24 @@
             <stop offset="100%" stop-color="#7a828d"/>
           </linearGradient>
           <linearGradient id="tip-index-{{variant}}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#f59e0b"/>
-            <stop offset="60%" stop-color="#d97706"/>
-            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            <stop offset="0%" style="stop-color: var(--finger-1)"/>
+            <stop offset="60%" style="stop-color: var(--finger-1-deep)"/>
+            <stop offset="100%" style="stop-color: var(--finger-1)" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="tip-middle-{{variant}}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#00d2ff"/>
-            <stop offset="60%" stop-color="#0284c7"/>
-            <stop offset="100%" stop-color="#00d2ff" stop-opacity="0"/>
+            <stop offset="0%" style="stop-color: var(--finger-2)"/>
+            <stop offset="60%" style="stop-color: var(--finger-2-deep)"/>
+            <stop offset="100%" style="stop-color: var(--finger-2)" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="tip-ring-{{variant}}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#e024c3"/>
-            <stop offset="60%" stop-color="#930ea3"/>
-            <stop offset="100%" stop-color="#e024c3" stop-opacity="0"/>
+            <stop offset="0%" style="stop-color: var(--finger-3)"/>
+            <stop offset="60%" style="stop-color: var(--finger-3-deep)"/>
+            <stop offset="100%" style="stop-color: var(--finger-3)" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="tip-pinky-{{variant}}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#8e44ad"/>
-            <stop offset="60%" stop-color="#6c3483"/>
-            <stop offset="100%" stop-color="#8e44ad" stop-opacity="0"/>
+            <stop offset="0%" style="stop-color: var(--finger-4)"/>
+            <stop offset="60%" style="stop-color: var(--finger-4-deep)"/>
+            <stop offset="100%" style="stop-color: var(--finger-4)" stop-opacity="0"/>
           </linearGradient>
           <radialGradient id="palm-shadow-{{variant}}" cx="50%" cy="65%" r="45%">
             <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
@@ -973,9 +973,9 @@
                 <line x1="18" y1="70" x2="140" y2="70" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
                 <line x1="18" y1="78" x2="140" y2="78" stroke="#883333" stroke-width="1.5"/>
 
-                <circle class="hud-finger-dot" cx="33" cy="28" r="4.5" fill="#f39c12"/>
-                <circle class="hud-finger-dot" cx="63" cy="56" r="4.5" fill="#00d2ff"/>
-                <circle class="hud-finger-dot" cx="63" cy="42" r="4.5" fill="#e024c3"/>
+                <circle class="hud-finger-dot" cx="33" cy="28" r="4.5" style="fill: var(--finger-1)"/>
+                <circle class="hud-finger-dot" cx="63" cy="56" r="4.5" style="fill: var(--finger-2)"/>
+                <circle class="hud-finger-dot" cx="63" cy="42" r="4.5" style="fill: var(--finger-3)"/>
               </svg>
             </div>
           </div>
@@ -1244,11 +1244,11 @@
           <div class="editor-input-group">
             <span class="selector-section-title">Dedo / Código de Color</span>
             <div class="finger-buttons-row">
-              <button class="finger-select-btn" data-finger="0" style="background: var(--finger-0);" title="0 - Al aire (Gris)">0</button>
-              <button class="finger-select-btn active" data-finger="1" style="background: var(--finger-1);" title="1 - Índice (Naranja)">1</button>
-              <button class="finger-select-btn" data-finger="2" style="background: var(--finger-2);" title="2 - Medio (Celeste)">2</button>
-              <button class="finger-select-btn" data-finger="3" style="background: var(--finger-3);" title="3 - Anular (Magenta)">3</button>
-              <button class="finger-select-btn" data-finger="4" style="background: var(--finger-4);" title="4 - Meñique (Violeta)">4</button>
+              <button class="finger-select-btn" data-finger="0" style="background: var(--finger-0); color: var(--on-finger-0);" title="0 - Al aire (Gris)">0</button>
+              <button class="finger-select-btn active" data-finger="1" style="background: var(--finger-1); color: var(--on-finger-1);" title="1 - Índice (Ámbar)">1</button>
+              <button class="finger-select-btn" data-finger="2" style="background: var(--finger-2); color: var(--on-finger-2);" title="2 - Medio (Azul)">2</button>
+              <button class="finger-select-btn" data-finger="3" style="background: var(--finger-3); color: var(--on-finger-3);" title="3 - Anular (Rosa)">3</button>
+              <button class="finger-select-btn" data-finger="4" style="background: var(--finger-4); color: var(--on-finger-4);" title="4 - Meñique (Violeta)">4</button>
             </div>
           </div>
 
@@ -1364,15 +1364,15 @@
       </div>
       <div class="finger-item">
         <span class="finger-color-circle" style="background: var(--finger-1);"></span>
-        <span>Dedo 1 - Índice (Naranja)</span>
+        <span>Dedo 1 - Índice (Ámbar)</span>
       </div>
       <div class="finger-item">
         <span class="finger-color-circle" style="background: var(--finger-2);"></span>
-        <span>Dedo 2 - Medio (Celeste)</span>
+        <span>Dedo 2 - Medio (Azul)</span>
       </div>
       <div class="finger-item">
         <span class="finger-color-circle" style="background: var(--finger-3);"></span>
-        <span>Dedo 3 - Anular (Magenta)</span>
+        <span>Dedo 3 - Anular (Rosa)</span>
       </div>
       <div class="finger-item">
         <span class="finger-color-circle" style="background: var(--finger-4);"></span>

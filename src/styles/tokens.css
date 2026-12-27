@@ -36,17 +36,23 @@
   --radius-lg: 20px;
   --gutter: clamp(20px, 4vw, 56px);
 
-  /* Dedos: la única fuente. El -deep cierra los degradados. */
-  --finger-0: #6c757d;
-  --finger-0-deep: #5a626a;
-  --finger-1: #f39c12;
-  --finger-1-deep: #e67e22;
-  --finger-2: #00d2ff;
-  --finger-2-deep: #0099cc;
-  --finger-3: #e024c3;
-  --finger-3-deep: #b8149e;
-  --finger-4: #8e44ad;
-  --finger-4-deep: #6c3483;
+  /* Dedos: la única fuente. Paleta comprobada para daltonismo; --on-finger es el
+     color del texto encima y --finger-N-deep cierra los degradados. */
+  --finger-0: #8a91a3;
+  --finger-0-deep: #7b8294;
+  --on-finger-0: #0d0e12;
+  --finger-1: #d08f00;
+  --finger-1-deep: #bd8200;
+  --on-finger-1: #0d0e12;
+  --finger-2: #1b9ee0;
+  --finger-2-deep: #178ecb;
+  --on-finger-2: #0d0e12;
+  --finger-3: #d4499c;
+  --finger-3-deep: #c8418f;
+  --on-finger-3: #0d0e12;
+  --finger-4: #7a5cd6;
+  --finger-4-deep: #6a4cc4;
+  --on-finger-4: #ffffff;
 
   /* Cuerdas en la partitura */
   --sheet-string-1: #f39c12;

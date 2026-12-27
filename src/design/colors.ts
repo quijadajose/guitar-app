@@ -5,6 +5,11 @@ export function fingerColor(finger: number): string {
   return `var(--finger-${sanitizeFinger(finger)})`;
 }
 
+/** Color del texto que va encima del color de dedo. */
+export function onFingerColor(finger: number): string {
+  return `var(--on-finger-${sanitizeFinger(finger)})`;
+}
+
 export function fingerGradient(finger: number): string {
   const value = sanitizeFinger(finger);
   return `linear-gradient(180deg, var(--finger-${value}) 0%, var(--finger-${value}-deep) 100%)`;

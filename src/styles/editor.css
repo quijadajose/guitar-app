@@ -78,7 +78,7 @@
 /* Mode Switcher Toggle */
 .editor-mode-toggle {
   display: flex;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--bg);
   border-radius: 20px;
   padding: 3px;
   border: 1px solid rgba(var(--ink), 0.1);
@@ -499,11 +499,11 @@
 }
 
 /* Finger-coded note chips */
-.chip-finger-0 { background: var(--finger-0); } /* Grey Open */
-.chip-finger-1 { background: var(--finger-1); } /* Orange Index */
-.chip-finger-2 { background: var(--finger-2); } /* Cyan Middle */
-.chip-finger-3 { background: var(--finger-3); } /* Magenta Ring */
-.chip-finger-4 { background: var(--finger-4); } /* Purple Pinky */
+.chip-finger-0 { background: var(--finger-0); color: var(--on-finger-0); } /* Grey Open */
+.chip-finger-1 { background: var(--finger-1); color: var(--on-finger-1); } /* Orange Index */
+.chip-finger-2 { background: var(--finger-2); color: var(--on-finger-2); } /* Cyan Middle */
+.chip-finger-3 { background: var(--finger-3); color: var(--on-finger-3); } /* Magenta Ring */
+.chip-finger-4 { background: var(--finger-4); color: var(--on-finger-4); } /* Purple Pinky */
 
 /* --------------------------------------------------------------------------
    Chord Lane (When in Chord Mode)

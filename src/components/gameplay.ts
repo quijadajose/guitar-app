@@ -1,4 +1,4 @@
-import { fingerColor, fingerGradient } from '../design/colors';
+import { fingerColor, fingerGradient, onFingerColor } from '../design/colors';
 import { readSessionMode } from '../app/sessionPreference';
 import { guitarAudio } from '../audio/audioEngine';
 import { CHORD_RULES, NOTE_RULES, Scoreboard } from '../game/scoring';
@@ -511,6 +511,7 @@ export class GameplayEngine {
         capsule.appendChild(badge);
       }
       capsule.style.background = fingerGradient(note.finger);
+      capsule.style.color = onFingerColor(note.finger);
       capsule.style.width = `${Math.max(36, note.hold * this.scrollSpeed)}px`;
       capsule.style.left = '0px';
       capsule.style.top = '0px';
