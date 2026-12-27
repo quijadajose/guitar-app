@@ -488,6 +488,7 @@
 
 /* Note Chip on Grid */
 .grid-note-chip {
+  position: relative;
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -1398,5 +1399,47 @@
 
   .editor-hint {
     display: none;
+  }
+}
+
+/* Teléfono horizontal: la grilla mantiene las seis cuerdas y la vista se desplaza */
+@media (orientation: landscape) and (max-height: 560px) {
+  /* El desplazamiento empieza debajo de los botones fijos para que no tapen la grilla */
+  #view-editor {
+    top: 60px !important;
+    height: calc(100% - 60px) !important;
+    padding-top: 0;
+    overflow-y: auto;
+  }
+
+  .editor-toolbar {
+    flex: none;
+  }
+
+  .editor-toolbar label,
+  .editor-bpm-slider {
+    display: none;
+  }
+
+  .editor-sequencer-wrapper {
+    flex: none;
+    height: 262px;
+  }
+
+  .editor-timeline-header {
+    height: 28px;
+    flex: none;
+  }
+
+  .string-legend-cell {
+    min-height: 0;
+    padding: 0 8px;
+    gap: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .editor-sheet {
+    flex: none;
   }
 }
