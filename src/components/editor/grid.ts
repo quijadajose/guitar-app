@@ -60,6 +60,12 @@ export function renderGrid(eng: SongEditor): void {
         const chip = document.createElement('div');
         chip.className = fingerChipClass(existingNote.finger);
         chip.textContent = existingNote.fret.toString();
+        if (existingNote.finger) {
+          const badge = document.createElement('span');
+          badge.className = 'note-finger';
+          badge.textContent = String(existingNote.finger);
+          chip.appendChild(badge);
+        }
         chip.title = `Traste ${existingNote.fret} · ${noteDurationSteps(existingNote)}/16`;
         chip.style.width = `${Math.max(STEP_CELL_PX - 4, noteDurationSteps(existingNote) * STEP_CELL_PX - 4)}px`;
         chip.style.zIndex = '2';
@@ -201,7 +207,7 @@ export function deleteSelectedNote(eng: SongEditor): void {
 
 export function promptAddChord(eng: SongEditor, measure: number, beat: number): void {
   const chordOptions = ['Am', 'C', 'G', 'D', 'Em', 'E', 'F', 'Dm'];
-  const chosen = prompt(`Elige el acorde a colocar en Compás ${measure}, Beat ${beat}:\n(${chordOptions.join(', ')})`, 'Am');
+  const chosen = prompt(`Elegí el acorde a colocar en Compás ${measure}, Beat ${beat}:\n(${chordOptions.join(', ')})`, 'Am');
   if (!chosen) return;
 
   const chordClean = chosen.trim();

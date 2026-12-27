@@ -124,7 +124,7 @@ export function resetTunerActiveState(eng: GuitarApp): void {
 
   const tunerPromptText = document.getElementById('tuner-prompt-text');
   if (tunerPromptText && eng.tunedStrings.size < 6) {
-    tunerPromptText.textContent = 'Toca una cuerda para afinar';
+    tunerPromptText.textContent = 'Tocá una cuerda para afinar';
   }
 
   const tunerCentsLabel = document.getElementById('tuner-cents-label');
@@ -243,7 +243,7 @@ export async function startTunerMicrophone(eng: GuitarApp): Promise<boolean> {
     if (micOverlay) micOverlay.classList.add('hidden');
     const tunerPromptText = document.getElementById('tuner-prompt-text');
     if (tunerPromptText && eng.tunedStrings.size < 6) {
-      tunerPromptText.textContent = 'Toca una cuerda para afinar';
+      tunerPromptText.textContent = 'Tocá una cuerda para afinar';
     }
     return true;
   }

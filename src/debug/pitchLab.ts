@@ -86,6 +86,10 @@ class PitchLab {
   private diag: Record<string, unknown>[] = [];
 
   public bind(): void {
+    // Herramienta de diagnóstico: solo con ?debug en la dirección.
+    if (new URLSearchParams(window.location.search).has('debug')) {
+      document.getElementById('btn-pitch-lab')?.removeAttribute('hidden');
+    }
     document.getElementById('btn-pitch-lab')?.addEventListener('click', () => void this.open());
   }
 

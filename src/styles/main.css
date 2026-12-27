@@ -2385,3 +2385,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
     font-size: 20px;
   }
 }
+
+.menu-card[hidden] {
+  display: none !important;
+}

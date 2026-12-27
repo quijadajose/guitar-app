@@ -9,18 +9,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="/manifest.webmanifest">
   <title>App de guitarra</title>
-  <meta name="description" content="App de guitarra: afina, practica acordes, toca lecciones y crea las tuyas para exportar.">
+  <meta name="description" content="App de guitarra: afiná, practicá acordes, tocá lecciones y creá las tuyas para exportar.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="App de guitarra">
   <meta property="og:title" content="App de guitarra">
-  <meta property="og:description" content="Afina, practica acordes, toca lecciones y crea las tuyas.">
+  <meta property="og:description" content="Afiná, practicá acordes, tocá lecciones y creá las tuyas.">
   <meta property="og:url" content="https://quijadajose.github.io/guitar-app/">
   <meta property="og:image" content="https://quijadajose.github.io/guitar-app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="App de guitarra">
-  <meta name="twitter:description" content="Afina, practica acordes, toca lecciones y crea las tuyas.">
+  <meta name="twitter:description" content="Afiná, practicá acordes, tocá lecciones y creá las tuyas.">
   <meta name="twitter:image" content="https://quijadajose.github.io/guitar-app/og.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -238,7 +238,7 @@
               </span>
               <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-            <button class="menu-card" type="button" id="btn-pitch-lab">
+            <button class="menu-card" type="button" id="btn-pitch-lab" hidden>
               <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l3-8 4 16 3-8h5"/></svg></span>
               <span class="menu-card-copy">
                 <span class="menu-card-title">Modo debug</span>
@@ -537,7 +537,7 @@
 
         <div class="tuner-stage">
           <div class="tuner-complete-title" id="tuner-complete-title">¡Listo, está afinado!</div>
-          <div class="tuner-prompt-text" id="tuner-prompt-text">Activa el micrófono para comenzar</div>
+          <div class="tuner-prompt-text" id="tuner-prompt-text">Activá el micrófono para comenzar</div>
           <div class="tuner-pitch-label" id="tuner-pitch-label"></div>
 
           <div class="tuner-meter">
@@ -577,37 +577,37 @@
               <div class="tuner-peg-check" id="tuner-check-6" title="Cuerda 6 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="6" aria-label="Cuerda 6, Mi grave">E</button>
+              <button class="tuner-peg-badge" data-peg="6" aria-label="Cuerda 6, Mi grave"><span data-string-name="6">Mi</span></button>
             </div>
             <div class="tuner-note-slot">
               <div class="tuner-peg-check" id="tuner-check-5" title="Cuerda 5 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="5" aria-label="Cuerda 5, La">A</button>
+              <button class="tuner-peg-badge" data-peg="5" aria-label="Cuerda 5, La"><span data-string-name="5">La</span></button>
             </div>
             <div class="tuner-note-slot">
               <div class="tuner-peg-check" id="tuner-check-4" title="Cuerda 4 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="4" aria-label="Cuerda 4, Re">D</button>
+              <button class="tuner-peg-badge" data-peg="4" aria-label="Cuerda 4, Re"><span data-string-name="4">Re</span></button>
             </div>
             <div class="tuner-note-slot">
               <div class="tuner-peg-check" id="tuner-check-3" title="Cuerda 3 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="3" aria-label="Cuerda 3, Sol">G</button>
+              <button class="tuner-peg-badge" data-peg="3" aria-label="Cuerda 3, Sol"><span data-string-name="3">Sol</span></button>
             </div>
             <div class="tuner-note-slot">
               <div class="tuner-peg-check" id="tuner-check-2" title="Cuerda 2 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="2" aria-label="Cuerda 2, Si">B</button>
+              <button class="tuner-peg-badge" data-peg="2" aria-label="Cuerda 2, Si"><span data-string-name="2">Si</span></button>
             </div>
             <div class="tuner-note-slot">
               <div class="tuner-peg-check" id="tuner-check-1" title="Cuerda 1 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="1" aria-label="Cuerda 1, Mi agudo">E</button>
+              <button class="tuner-peg-badge" data-peg="1" aria-label="Cuerda 1, Mi agudo"><span data-string-name="1">Mi</span></button>
             </div>
           </div>
 
@@ -640,19 +640,19 @@
             <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="tip-middle-{{variant}}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#d916bb"/>
-            <stop offset="60%" stop-color="#930ea3"/>
-            <stop offset="100%" stop-color="#d916bb" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#00d2ff"/>
+            <stop offset="60%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#00d2ff" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="tip-ring-{{variant}}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#00c8f5"/>
-            <stop offset="60%" stop-color="#0284c7"/>
-            <stop offset="100%" stop-color="#00c8f5" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#e024c3"/>
+            <stop offset="60%" stop-color="#930ea3"/>
+            <stop offset="100%" stop-color="#e024c3" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="tip-pinky-{{variant}}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#f87157"/>
-            <stop offset="60%" stop-color="#dc2626"/>
-            <stop offset="100%" stop-color="#f87157" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#8e44ad"/>
+            <stop offset="60%" stop-color="#6c3483"/>
+            <stop offset="100%" stop-color="#8e44ad" stop-opacity="0"/>
           </linearGradient>
           <radialGradient id="palm-shadow-{{variant}}" cx="50%" cy="65%" r="45%">
             <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
@@ -758,7 +758,7 @@
         </svg>
       </button>
 
-      <div class="timeline-track-area" title="Clic: ir a ese punto. Arrastra los paréntesis ( ) para repetir un tramo. Doble clic: quitar bucle.">
+      <div class="timeline-track-area" title="Clic: ir a ese punto. Arrastrá los paréntesis ( ) para repetir un tramo. Doble clic: quitar bucle.">
         <div class="timeline-progress-green progress-fill"></div>
         <div class="timeline-playhead"></div>
         <div class="timeline-loop-region" hidden>
@@ -854,7 +854,7 @@
 
             <!-- Botón de Ataque / Trampas para Face-Off (Visible al cargar poder) -->
             <div class="hud-vs-attack-box" id="hud-vs-attack-box" hidden>
-              <button type="button" class="vs-attack-trigger-btn" id="vs-attack-trigger-btn" title="¡Lanza un ataque al rival! (Espacio o clic)" disabled>
+              <button type="button" class="vs-attack-trigger-btn" id="vs-attack-trigger-btn" title="¡Lanzá un ataque al rival! (Espacio o clic)" disabled>
                 <svg class="attack-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>
                 <span class="attack-label" id="vs-attack-btn-label">Cargando 0/10</span>
               </button>
@@ -1175,12 +1175,12 @@
           <div class="editor-grid-scroll-area">
             <!-- Strings Legend Column (Left) -->
             <div class="editor-strings-legend">
-              <div class="string-legend-cell"><span class="string-dot steel"></span> 1ª Mi (E4)</div>
-              <div class="string-legend-cell"><span class="string-dot steel"></span> 2ª Si (B3)</div>
-              <div class="string-legend-cell"><span class="string-dot steel"></span> 3ª Sol (G3)</div>
-              <div class="string-legend-cell"><span class="string-dot bronze"></span> 4ª Re (D3)</div>
-              <div class="string-legend-cell"><span class="string-dot bronze"></span> 5ª La (A2)</div>
-              <div class="string-legend-cell"><span class="string-dot bronze"></span> 6ª Mi (E2)</div>
+              <div class="string-legend-cell"><span class="string-dot steel"></span> 1ª <span data-string-name="1">Mi</span> (E4)</div>
+              <div class="string-legend-cell"><span class="string-dot steel"></span> 2ª <span data-string-name="2">Si</span> (B3)</div>
+              <div class="string-legend-cell"><span class="string-dot steel"></span> 3ª <span data-string-name="3">Sol</span> (G3)</div>
+              <div class="string-legend-cell"><span class="string-dot bronze"></span> 4ª <span data-string-name="4">Re</span> (D3)</div>
+              <div class="string-legend-cell"><span class="string-dot bronze"></span> 5ª <span data-string-name="5">La</span> (A2)</div>
+              <div class="string-legend-cell"><span class="string-dot bronze"></span> 6ª <span data-string-name="6">Mi</span> (E2)</div>
             </div>
 
             <!-- Beat Matrix Grid -->
@@ -1203,7 +1203,7 @@
         <!-- Editor Bottom Stats Bar -->
         <footer class="editor-bottom-bar">
           <div class="editor-hint">
-            <span>Haz clic en un pulso (cada celda es una semicorchea). En la nota elegí 1/16, 1/8, 1/4 o 1/2. Notas en la misma columna = a la vez.</span>
+            <span>Hacé clic en un pulso (cada celda es una semicorchea). En la nota elegí 1/16, 1/8, 1/4 o 1/2. Notas en la misma columna = a la vez.</span>
           </div>
 
           <div class="editor-stats-info">
@@ -1371,7 +1371,7 @@
       </div>
       <div class="finger-item">
         <span class="finger-color-circle" style="background: #8e44ad;"></span>
-        <span>Dedo 4 - Meñique (Azul/Violeta)</span>
+        <span>Dedo 4 - Meñique (Violeta)</span>
       </div>
     </aside>
 
@@ -1513,7 +1513,7 @@
 
     <div class="gameplay-calib-overlay" id="gameplay-calib-overlay" hidden>
       <p class="calib-step-counter" id="calib-counter"></p>
-      <h2 class="calib-title" id="calib-title">Toca los acordes antes de comenzar la canción</h2>
+      <h2 class="calib-title" id="calib-title">Tocá los acordes antes de comenzar la canción</h2>
       <div class="calib-body">
         <div class="calib-mic-meter" aria-hidden="true">
           <div class="calib-mic-dots" id="calib-mic-dots">
@@ -1600,6 +1600,8 @@
         <button class="settings-done" type="submit">Listo</button>
       </form>
     </dialog>
+
+    <p class="turn-chip" id="turn-chip" role="status" hidden></p>
 
     <div class="gameplay-pause-overlay" id="gameplay-pause-overlay" hidden>
       <div class="gameplay-pause-card">

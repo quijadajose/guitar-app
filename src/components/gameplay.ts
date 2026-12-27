@@ -509,6 +509,14 @@ export class GameplayEngine {
       capsule.dataset.string = note.string.toString();
       capsule.dataset.fret = note.fret.toString();
       capsule.textContent = note.label;
+      const finger = sanitizeFinger(note.finger);
+      if (finger > 0) {
+        const badge = document.createElement('span');
+        badge.className = 'note-finger';
+        badge.textContent = String(finger);
+        badge.title = `Dedo ${finger}`;
+        capsule.appendChild(badge);
+      }
       const fill = fingerColors[sanitizeFinger(note.finger)];
       if (fill) {
         capsule.style.background = fill;
@@ -754,7 +762,7 @@ export class GameplayEngine {
     const accuracy = Math.round((hits / effectiveTotal) * 100);
 
     let stars = 0;
-    let verdict = 'SIGUE PRACTICANDO';
+    let verdict = 'SEGUÍ PRACTICANDO';
     let badgeText = 'INTÉNTALO DE NUEVO';
 
     if (accuracy >= 90) {
@@ -771,7 +779,7 @@ export class GameplayEngine {
       badgeText = '1 estrella · Bueno';
     } else {
       stars = 0;
-      verdict = 'PRACTICA MÁS DESPACIO PARA MEJORAR';
+      verdict = 'PRACTICÁ MÁS DESPACIO PARA MEJORAR';
       badgeText = 'SIN ESTRELLAS';
     }
 
@@ -999,7 +1007,7 @@ export class GameplayEngine {
       note.el.classList.add('miss-flash');
     }
 
-    this.spawnScoreParticle('MISS', true);
+    this.spawnScoreParticle('FALLASTE', true);
     this.markTimelineResult('n', note.id, 'miss');
     this.updateUI();
   }
@@ -1208,7 +1216,7 @@ export class GameplayEngine {
       chord.el.classList.add('miss-flash');
     }
 
-    this.spawnScoreParticle('MISS', true);
+    this.spawnScoreParticle('FALLASTE', true);
     this.markTimelineResult('c', chord.id, 'miss');
     this.updateUI();
   }
@@ -1269,6 +1277,7 @@ export class GameplayEngine {
     const fromDuel = this.isLocalHotseat || this.isVersusActive;
     this.isLocalHotseat = false;
     this.isVersusActive = false;
+    document.getElementById('turn-chip')?.setAttribute('hidden', '');
     this.localPassHandoff = false;
     this.onLocalRetry = null;
     const practice = document.getElementById('perf-btn-practice');

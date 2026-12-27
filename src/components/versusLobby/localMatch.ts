@@ -22,7 +22,7 @@ export function startLocalMatch(eng: VersusLobby): void {
   eng.armLocalEngine();
   const screen = eng.selectedSongId === 'chords_progression' ? 'chords' : 'notes';
   goToScreen(screen);
-  eng.setStatus(`Turno de ${first}. Cuando termine, pasa el aparato.`);
+  eng.setStatus(`Turno de ${first}. Cuando termine, pasá el aparato.`);
 }
 
 export function armLocalEngine(eng: VersusLobby): void {
@@ -40,6 +40,11 @@ export function armLocalEngine(eng: VersusLobby): void {
   gameplayEngine.onMatchFinished = (score, _combo, accuracy) => {
     eng.onLocalTurnDone(score, accuracy);
   };
+  const chip = document.getElementById('turn-chip');
+  if (chip && eng.localNames) {
+    chip.textContent = `Turno de ${eng.localNames[eng.localTurn]}`;
+    chip.hidden = false;
+  }
   gameplayEngine.onLocalRetry = () => {
     eng.continueLocal();
   };

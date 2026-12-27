@@ -174,6 +174,7 @@ export function handleGameStarting(eng: VersusLobby, startAtEpochMs: number, _co
   gameplayEngine.isLocalHotseat = false;
   gameplayEngine.localPassHandoff = false;
   gameplayEngine.onLocalRetry = null;
+  document.getElementById('turn-chip')?.setAttribute('hidden', '');
   gameplayEngine.setSessionMode('performance');
   gameplayEngine.isFaceOffMode = eng.selectedMode === 'face_off';
   gameplayEngine.attackStreak = 0;

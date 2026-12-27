@@ -201,7 +201,7 @@ export class SongEditor {
     document.getElementById('view-editor')?.classList.toggle('is-chord-mode', chords);
     const hint = document.querySelector('.editor-hint span');
     if (hint && !chords) {
-      hint.textContent = 'Haz clic en un pulso (cada celda es una semicorchea). En la nota elegí 1/16, 1/8, 1/4 o 1/2. Notas en la misma columna = a la vez.';
+      hint.textContent = 'Hacé clic en un pulso (cada celda es una semicorchea). En la nota elegí 1/16, 1/8, 1/4 o 1/2. Notas en la misma columna = a la vez.';
     }
   }
 

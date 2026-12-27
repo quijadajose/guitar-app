@@ -239,6 +239,7 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
         del.textContent = '×';
         del.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (!window.confirm(`¿Quitar «${item.song.title}» de tus canciones?`)) return;
           removeLibrarySong(item.id);
           void eng.renderSongPicker();
         });
@@ -250,7 +251,7 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
   };
 
   if (eng.activeSongTab === 'lessons') {
-    addGroup('Lecciones', lessons);
+    addGroup('Lecciones', lessons, 'Todavía no hay lecciones de acordes.');
   } else if (eng.activeSongTab === 'yours') {
     addGroup('Tus canciones', yours, 'Todavía no hay nada del editor. Guardá una melodía ahí y aparece acá.', true);
   }
