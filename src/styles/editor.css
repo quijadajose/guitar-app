@@ -514,11 +514,11 @@
 }
 
 /* Finger-coded note chips */
-.chip-finger-0 { background: #6c757d; } /* Grey Open */
-.chip-finger-1 { background: #f39c12; } /* Orange Index */
-.chip-finger-2 { background: #00d2ff; } /* Cyan Middle */
-.chip-finger-3 { background: #e024c3; } /* Magenta Ring */
-.chip-finger-4 { background: #8e44ad; } /* Purple Pinky */
+.chip-finger-0 { background: var(--finger-0); } /* Grey Open */
+.chip-finger-1 { background: var(--finger-1); } /* Orange Index */
+.chip-finger-2 { background: var(--finger-2); } /* Cyan Middle */
+.chip-finger-3 { background: var(--finger-3); } /* Magenta Ring */
+.chip-finger-4 { background: var(--finger-4); } /* Purple Pinky */
 
 /* --------------------------------------------------------------------------
    Chord Lane (When in Chord Mode)

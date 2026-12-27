@@ -1,3 +1,4 @@
+import { chordColor } from '../../design/colors';
 import { guitarAudio } from '../../audio/audioEngine';
 import type { EditorNote } from '../../types/editor.types';
 import { STEPS_PER_BEAT, STEPS_PER_MEASURE, STEP_CELL_PX, beatFromStep, lastContentStepIndex, noteDurationSteps, noteStep } from '../../rhythm';
@@ -211,24 +212,13 @@ export function promptAddChord(eng: SongEditor, measure: number, beat: number): 
   if (!chosen) return;
 
   const chordClean = chosen.trim();
-  const colors: Record<string, string> = {
-    'Am': '#ea5b57',
-    'C': '#27ae60',
-    'G': '#f39c12',
-    'D': '#3498db',
-    'Em': '#aa22e6',
-    'E': '#e67e22',
-    'F': '#e74c3c',
-    'Dm': '#9b59b6'
-  };
-
   eng.currentSong.chords.push({
     id: Date.now(),
     measure,
     beat,
     chord: chordClean,
     duration: 4,
-    color: colors[chordClean] || '#ea5b57'
+    color: chordColor(chordClean)
   });
 
   guitarAudio.playChord(chordClean);

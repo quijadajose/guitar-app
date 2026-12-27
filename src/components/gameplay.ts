@@ -1,3 +1,4 @@
+import { fingerColor, fingerGradient } from '../design/colors';
 import { readSessionMode } from '../app/sessionPreference';
 import { guitarAudio } from '../audio/audioEngine';
 import { CHORD_RULES, NOTE_RULES, Scoreboard } from '../game/scoring';
@@ -176,58 +177,58 @@ export class GameplayEngine {
   public readonly chordDiagrams: Record<string, { dots: ChordDiagramDot[] }> = {
     'Am': {
       dots: [
-        { cx: 33, cy: 28, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 56, color: '#00d2ff', finger: 2 },
-        { cx: 63, cy: 42, color: '#e024c3', finger: 3 }
+        { cx: 33, cy: 28, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 56, color: fingerColor(2), finger: 2 },
+        { cx: 63, cy: 42, color: fingerColor(3), finger: 3 }
       ]
     },
     'C': {
       dots: [
-        { cx: 33, cy: 28, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 56, color: '#00d2ff', finger: 2 },
-        { cx: 93, cy: 70, color: '#e024c3', finger: 3 }
+        { cx: 33, cy: 28, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 56, color: fingerColor(2), finger: 2 },
+        { cx: 93, cy: 70, color: fingerColor(3), finger: 3 }
       ]
     },
     'Em': {
       dots: [
-        { cx: 63, cy: 70, color: '#00d2ff', finger: 2 },
-        { cx: 63, cy: 56, color: '#e024c3', finger: 3 }
+        { cx: 63, cy: 70, color: fingerColor(2), finger: 2 },
+        { cx: 63, cy: 56, color: fingerColor(3), finger: 3 }
       ]
     },
     'G': {
       dots: [
-        { cx: 63, cy: 70, color: '#00d2ff', finger: 2 },
-        { cx: 93, cy: 78, color: '#e024c3', finger: 3 },
-        { cx: 93, cy: 14, color: '#f39c12', finger: 1 }
+        { cx: 63, cy: 70, color: fingerColor(2), finger: 2 },
+        { cx: 93, cy: 78, color: fingerColor(3), finger: 3 },
+        { cx: 93, cy: 14, color: fingerColor(1), finger: 1 }
       ]
     },
     'D': {
       dots: [
-        { cx: 63, cy: 42, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 14, color: '#00d2ff', finger: 2 },
-        { cx: 93, cy: 28, color: '#e024c3', finger: 3 }
+        { cx: 63, cy: 42, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 14, color: fingerColor(2), finger: 2 },
+        { cx: 93, cy: 28, color: fingerColor(3), finger: 3 }
       ]
     },
     'Dm': {
       dots: [
-        { cx: 33, cy: 14, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 42, color: '#00d2ff', finger: 2 },
-        { cx: 93, cy: 28, color: '#e024c3', finger: 3 }
+        { cx: 33, cy: 14, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 42, color: fingerColor(2), finger: 2 },
+        { cx: 93, cy: 28, color: fingerColor(3), finger: 3 }
       ]
     },
     'F': {
       dots: [
-        { cx: 33, cy: 14, color: '#f39c12', finger: 1 },
-        { cx: 33, cy: 28, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 42, color: '#00d2ff', finger: 2 },
-        { cx: 93, cy: 56, color: '#e024c3', finger: 3 }
+        { cx: 33, cy: 14, color: fingerColor(1), finger: 1 },
+        { cx: 33, cy: 28, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 42, color: fingerColor(2), finger: 2 },
+        { cx: 93, cy: 56, color: fingerColor(3), finger: 3 }
       ]
     },
     'E': {
       dots: [
-        { cx: 33, cy: 42, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 70, color: '#00d2ff', finger: 2 },
-        { cx: 63, cy: 56, color: '#e024c3', finger: 3 }
+        { cx: 33, cy: 42, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 70, color: fingerColor(2), finger: 2 },
+        { cx: 63, cy: 56, color: fingerColor(3), finger: 3 }
       ]
     }
   };
@@ -495,14 +496,6 @@ export class GameplayEngine {
 
     container.querySelectorAll('.game-note-capsule').forEach(el => el.remove());
 
-    const fingerColors: Record<number, string> = {
-      0: 'linear-gradient(180deg, #8a929e 0%, #6e7683 100%)',
-      1: 'linear-gradient(180deg, #f5a623 0%, #e67e22 100%)',
-      2: 'linear-gradient(180deg, #00d2ff 0%, #0099cc 100%)',
-      3: 'linear-gradient(180deg, #e024c3 0%, #b8149e 100%)',
-      4: 'linear-gradient(180deg, #8e44ad 0%, #6c3483 100%)'
-    };
-
     this.notesTrack.forEach(note => {
       const capsule = document.createElement('div');
       capsule.className = `game-note-capsule ${fingerCapsuleClass(note.finger)}`;
@@ -517,10 +510,7 @@ export class GameplayEngine {
         badge.title = `Dedo ${finger}`;
         capsule.appendChild(badge);
       }
-      const fill = fingerColors[sanitizeFinger(note.finger)];
-      if (fill) {
-        capsule.style.background = fill;
-      }
+      capsule.style.background = fingerGradient(note.finger);
       capsule.style.width = `${Math.max(36, note.hold * this.scrollSpeed)}px`;
       capsule.style.left = '0px';
       capsule.style.top = '0px';

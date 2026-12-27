@@ -1,3 +1,4 @@
+import { chordColor } from '../design/colors';
 import type { EditorChord, EditorNote, SongProject } from '../types/editor.types';
 import { beatFromStep, STEPS_PER_BEAT, STEPS_PER_MEASURE } from '../rhythm';
 import { SONG_LIMITS } from '../songSafety';
@@ -128,11 +129,6 @@ export class AudioNoteExtractor {
     const occupiedSlots = new Set<string>();
     const occupiedChordSlots = new Set<string>();
     const idBase = Date.now();
-    const chordColors: Record<string, string> = {
-      Am: '#ea5b57', C: '#27ae60', Em: '#e67e22', G: '#aa22e6',
-      D: '#3498db', Dm: '#9b59b6', F: '#1abc9c', E: '#f39c12'
-    };
-
     let prevTab: { string: number; fret: number } | null = null;
 
     const groups = this.groupSimultaneous(candidates, 0.045);
@@ -161,7 +157,7 @@ export class AudioNoteExtractor {
             beat: beatFromStep(step),
             chord: chordName,
             duration: Math.max(1, Math.round(duration / STEPS_PER_BEAT) || 1),
-            color: chordColors[chordName] ?? '#ea5b57'
+            color: chordColor(chordName)
           });
         }
       }

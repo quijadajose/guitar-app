@@ -252,7 +252,7 @@ export class SessionCalibrator {
       circle.setAttribute('cx', String(d.cx));
       circle.setAttribute('cy', String(d.cy));
       circle.setAttribute('r', '7');
-      circle.setAttribute('fill', d.color);
+      circle.style.fill = d.color;
       this.svgEl.appendChild(circle);
     }
   }

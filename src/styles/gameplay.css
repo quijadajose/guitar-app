@@ -665,13 +665,13 @@
 
 /* Active Orange Note */
 .note-capsule-orange {
-  background: linear-gradient(180deg, #f5a623 0%, #e67e22 100%);
+  background: linear-gradient(180deg, var(--finger-1) 0%, var(--finger-1-deep) 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 /* Upcoming Grey Note */
 .note-capsule-grey {
-  background: linear-gradient(180deg, #8a929e 0%, #6e7683 100%);
+  background: linear-gradient(180deg, var(--finger-0) 0%, var(--finger-0-deep) 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 

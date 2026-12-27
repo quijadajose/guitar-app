@@ -886,12 +886,12 @@
 
         <div class="sheet-stage" id="sheet-stage">
           <ul class="sheet-string-legend" aria-label="Color de cada cuerda">
-            <li><i style="background:#f39c12"></i>1 <span data-string-name="1">Mi</span></li>
-            <li><i style="background:#00b4d8"></i>2 <span data-string-name="2">Si</span></li>
-            <li><i style="background:#d81b60"></i>3 <span data-string-name="3">Sol</span></li>
-            <li><i style="background:#8e44ad"></i>4 <span data-string-name="4">Re</span></li>
-            <li><i style="background:#12a36a"></i>5 <span data-string-name="5">La</span></li>
-            <li><i style="background:#e07a3d"></i>6 <span data-string-name="6">Mi</span></li>
+            <li><i style="background:var(--sheet-string-1)"></i>1 <span data-string-name="1">Mi</span></li>
+            <li><i style="background:var(--sheet-string-2)"></i>2 <span data-string-name="2">Si</span></li>
+            <li><i style="background:var(--sheet-string-3)"></i>3 <span data-string-name="3">Sol</span></li>
+            <li><i style="background:var(--sheet-string-4)"></i>4 <span data-string-name="4">Re</span></li>
+            <li><i style="background:var(--sheet-string-5)"></i>5 <span data-string-name="5">La</span></li>
+            <li><i style="background:var(--sheet-string-6)"></i>6 <span data-string-name="6">Mi</span></li>
           </ul>
           <div id="sheet-host"></div>
           <div class="sheet-transport">
@@ -1239,11 +1239,11 @@
           <div class="editor-input-group">
             <span class="selector-section-title">Dedo / Código de Color</span>
             <div class="finger-buttons-row">
-              <button class="finger-select-btn" data-finger="0" style="background: #6c757d;" title="0 - Al aire (Gris)">0</button>
-              <button class="finger-select-btn active" data-finger="1" style="background: #f39c12;" title="1 - Índice (Naranja)">1</button>
-              <button class="finger-select-btn" data-finger="2" style="background: #00d2ff;" title="2 - Medio (Celeste)">2</button>
-              <button class="finger-select-btn" data-finger="3" style="background: #e024c3;" title="3 - Anular (Magenta)">3</button>
-              <button class="finger-select-btn" data-finger="4" style="background: #8e44ad;" title="4 - Meñique (Violeta)">4</button>
+              <button class="finger-select-btn" data-finger="0" style="background: var(--finger-0);" title="0 - Al aire (Gris)">0</button>
+              <button class="finger-select-btn active" data-finger="1" style="background: var(--finger-1);" title="1 - Índice (Naranja)">1</button>
+              <button class="finger-select-btn" data-finger="2" style="background: var(--finger-2);" title="2 - Medio (Celeste)">2</button>
+              <button class="finger-select-btn" data-finger="3" style="background: var(--finger-3);" title="3 - Anular (Magenta)">3</button>
+              <button class="finger-select-btn" data-finger="4" style="background: var(--finger-4);" title="4 - Meñique (Violeta)">4</button>
             </div>
           </div>
 
@@ -1358,19 +1358,19 @@
         <span>Pulgar (Apoyo detrás del mástil)</span>
       </div>
       <div class="finger-item">
-        <span class="finger-color-circle" style="background: #f39c12;"></span>
+        <span class="finger-color-circle" style="background: var(--finger-1);"></span>
         <span>Dedo 1 - Índice (Naranja)</span>
       </div>
       <div class="finger-item">
-        <span class="finger-color-circle" style="background: #00d2ff;"></span>
+        <span class="finger-color-circle" style="background: var(--finger-2);"></span>
         <span>Dedo 2 - Medio (Celeste)</span>
       </div>
       <div class="finger-item">
-        <span class="finger-color-circle" style="background: #e024c3;"></span>
+        <span class="finger-color-circle" style="background: var(--finger-3);"></span>
         <span>Dedo 3 - Anular (Magenta)</span>
       </div>
       <div class="finger-item">
-        <span class="finger-color-circle" style="background: #8e44ad;"></span>
+        <span class="finger-color-circle" style="background: var(--finger-4);"></span>
         <span>Dedo 4 - Meñique (Violeta)</span>
       </div>
     </aside>

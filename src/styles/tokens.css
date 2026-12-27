@@ -1,0 +1,108 @@
+/* Tokens de diseño: colores, tipografía, espaciado y tamaños. */
+
+:root {
+  /* Surfaces */
+  --bg: #0d0e12;
+  --bg-practice: #0e1424;
+  --surface: #16181f;
+  --surface-2: #1e212b;
+  --line: #2b2f3b;
+  --line-strong: #3a3f4e;
+
+  /* Text */
+  --text: #f4f1ea;
+  --text-muted: #a3a7b5;
+
+  /* Accent (primary action, selection, "listo / afinada") */
+  --accent: #35d9a6;
+  --accent-hover: #5be3b9;
+  --accent-tint: #10291f;
+  --on-accent: #0a1f17;
+  --danger: #ff8a75;
+  --danger-tint: #2b1613;
+
+  /* Strings */
+  --string-steel: #c9ccd6;
+  --string-wound: #b8894a;
+
+  /* Type */
+  --font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-display: 'Bricolage Grotesque', var(--font-family);
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  /* Shape */
+  --radius: 10px;
+  --radius-lg: 20px;
+  --gutter: clamp(20px, 4vw, 56px);
+
+  /* Dedos: la única fuente. El -deep cierra los degradados. */
+  --finger-0: #6c757d;
+  --finger-0-deep: #5a626a;
+  --finger-1: #f39c12;
+  --finger-1-deep: #e67e22;
+  --finger-2: #00d2ff;
+  --finger-2-deep: #0099cc;
+  --finger-3: #e024c3;
+  --finger-3-deep: #b8149e;
+  --finger-4: #8e44ad;
+  --finger-4-deep: #6c3483;
+
+  /* Cuerdas en la partitura */
+  --sheet-string-1: #f39c12;
+  --sheet-string-2: #00b4d8;
+  --sheet-string-3: #d81b60;
+  --sheet-string-4: #8e44ad;
+  --sheet-string-5: #12a36a;
+  --sheet-string-6: #e07a3d;
+
+  /* Espaciado */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Tipografía: 13 px es el mínimo legible */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  /* Controles */
+  --control-h: 44px;
+  --control-h-lg: 48px;
+
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Trazos y velos translúcidos: se invierten en el tema claro */
+  --ink: 255, 255, 255;
+  --overlay: 13, 14, 18;
+
+  color-scheme: dark;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+:root[data-theme="light"] {
+  --bg: #f6f4ef;
+  --bg-practice: #eef1f6;
+  --surface: #ffffff;
+  --surface-2: #edeae3;
+  --line: #dbd7cd;
+  --line-strong: #aaa598;
+  --text: #17181d;
+  --text-muted: #52576a;
+  --accent: #0b7a57;
+  --accent-hover: #096449;
+  --accent-tint: #ddf2e9;
+  --on-accent: #ffffff;
+  --danger: #b4321c;
+  --danger-tint: #fbe5e0;
+  --string-steel: #7f8494;
+  --string-wound: #94672c;
+  --ink: 23, 24, 29;
+  --overlay: 246, 244, 239;
+  color-scheme: light;
+}

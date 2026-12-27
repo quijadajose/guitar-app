@@ -4,14 +4,10 @@ import type { SongProject } from '../types/editor.types';
 import { songToAlphaTex } from './songToAlphaTex';
 import { isLightTheme } from '../theme';
 
-const STRING_COLORS: Record<number, string> = {
-  1: '#f39c12',
-  2: '#00b4d8',
-  3: '#d81b60',
-  4: '#8e44ad',
-  5: '#12a36a',
-  6: '#e07a3d'
-};
+/** alphaTab necesita el color resuelto, no una variable CSS. */
+function stringColor(string: number): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(`--sheet-string-${string}`).trim();
+}
 
 let api: AlphaTabApi | null = null;
 let sheetSong: SongProject | null = null;
@@ -62,7 +58,7 @@ function paintNotes(score: {
         for (const voice of bar.voices) {
           for (const beat of voice.beats) {
             for (const note of beat.notes) {
-              const hex = STRING_COLORS[note.string];
+              const hex = stringColor(note.string);
               if (!hex) continue;
               if (!note.style) note.style = { colors: new Map() };
               const color = sheetColor(hex);
