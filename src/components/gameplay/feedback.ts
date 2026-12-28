@@ -1,3 +1,5 @@
+import { chordDiagram } from '../chordDiagram';
+import { chordFingering } from '../../game/chordShapes';
 import type { GameplayEngine } from '../gameplay';
 
 export function triggerMultiplierPopup(eng: GameplayEngine): void {
@@ -41,36 +43,20 @@ export function spawnScoreParticle(eng: GameplayEngine, text: string, isMiss: bo
   }, 850);
 }
 
+function paintGuide(selector: string, name: string): void {
+  const figure = document.querySelector<HTMLElement>(selector);
+  if (!figure) return;
+  figure.hidden = !name;
+  if (!name) return;
+  figure.querySelector('[data-chord-name]')!.textContent = name;
+  figure.querySelector('[data-chord-info]')!.textContent = chordFingering(name);
+  figure.querySelector('[data-chord-shape]')!.replaceChildren(chordDiagram(name));
+}
+
+/** Diagrama grande del acorde actual y del que viene después (el siguiente distinto). */
 export function updateHudChordCard(eng: GameplayEngine, chordName: string): void {
   eng.currentActiveChordName = chordName;
-
-  const titleEl = document.querySelector('.hud-chord-card-title');
-  if (titleEl) {
-    titleEl.textContent = chordName;
-  }
-
-  const cardEl = document.querySelector('.hud-chord-card');
-  if (cardEl) {
-    cardEl.setAttribute('title', `Acorde actual: ${chordName}`);
-    cardEl.classList.add('pulse');
-    setTimeout(() => cardEl.classList.remove('pulse'), 250);
-  }
-
-  const svgEl = document.querySelector('.hud-chord-mini-svg');
-  if (svgEl) {
-    svgEl.querySelectorAll('.hud-finger-dot').forEach(dot => dot.remove());
-
-    const diagram = eng.chordDiagrams[chordName] || eng.chordDiagrams['Am'];
-    if (diagram && diagram.dots) {
-      diagram.dots.forEach(d => {
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('class', 'hud-finger-dot');
-        circle.setAttribute('cx', d.cx.toString());
-        circle.setAttribute('cy', d.cy.toString());
-        circle.setAttribute('r', '4.5');
-        circle.style.fill = d.color;
-        svgEl.appendChild(circle);
-      });
-    }
-  }
+  const after = eng.chordsTrack.find(c => c.time > eng.currentTime && c.chord !== chordName);
+  paintGuide('.chord-guide-now', chordName);
+  paintGuide('.chord-guide-next', after?.chord ?? '');
 }

@@ -1,4 +1,7 @@
-import { fingerColor, fingerGradient, onFingerColor } from '../design/colors';
+import { chordColor, fingerGradient, onFingerColor } from '../design/colors';
+import { buildSections, sectionAt, sectionResults, type Section } from '../game/sections';
+import { compareText, recordAttempt, songKey } from '../game/history';
+import { renderSectionResults, showHeard, updateHudSong } from './gameplay/hud';
 import { readSessionMode } from '../app/sessionPreference';
 import { guitarAudio } from '../audio/audioEngine';
 import { CHORD_RULES, NOTE_RULES, Scoreboard } from '../game/scoring';
@@ -26,13 +29,6 @@ export interface TrackNoteWithDOM extends NoteTrackItem {
 export interface TrackChordWithDOM extends ChordTrackItem {
   el?: HTMLElement;
   hold: number;
-}
-
-export interface ChordDiagramDot {
-  cx: number;
-  cy: number;
-  color: string;
-  finger: number;
 }
 
 /**
@@ -160,6 +156,7 @@ export class GameplayEngine {
     { id: 5, chord: 'Am', time: 18.5, width: 330, color: '#ea5b57', label: 'Am', hit: false }
   ];
 
+  public sections: Section[] = [];
   public notesTrack: TrackNoteWithDOM[] = [];
   public chordsTrack: TrackChordWithDOM[] = [];
 
@@ -174,65 +171,6 @@ export class GameplayEngine {
     4: 0.687,
     5: 0.797,
     6: 0.907
-  };
-
-  public readonly chordDiagrams: Record<string, { dots: ChordDiagramDot[] }> = {
-    'Am': {
-      dots: [
-        { cx: 33, cy: 28, color: fingerColor(1), finger: 1 },
-        { cx: 63, cy: 56, color: fingerColor(2), finger: 2 },
-        { cx: 63, cy: 42, color: fingerColor(3), finger: 3 }
-      ]
-    },
-    'C': {
-      dots: [
-        { cx: 33, cy: 28, color: fingerColor(1), finger: 1 },
-        { cx: 63, cy: 56, color: fingerColor(2), finger: 2 },
-        { cx: 93, cy: 70, color: fingerColor(3), finger: 3 }
-      ]
-    },
-    'Em': {
-      dots: [
-        { cx: 63, cy: 70, color: fingerColor(2), finger: 2 },
-        { cx: 63, cy: 56, color: fingerColor(3), finger: 3 }
-      ]
-    },
-    'G': {
-      dots: [
-        { cx: 63, cy: 70, color: fingerColor(2), finger: 2 },
-        { cx: 93, cy: 78, color: fingerColor(3), finger: 3 },
-        { cx: 93, cy: 14, color: fingerColor(1), finger: 1 }
-      ]
-    },
-    'D': {
-      dots: [
-        { cx: 63, cy: 42, color: fingerColor(1), finger: 1 },
-        { cx: 63, cy: 14, color: fingerColor(2), finger: 2 },
-        { cx: 93, cy: 28, color: fingerColor(3), finger: 3 }
-      ]
-    },
-    'Dm': {
-      dots: [
-        { cx: 33, cy: 14, color: fingerColor(1), finger: 1 },
-        { cx: 63, cy: 42, color: fingerColor(2), finger: 2 },
-        { cx: 93, cy: 28, color: fingerColor(3), finger: 3 }
-      ]
-    },
-    'F': {
-      dots: [
-        { cx: 33, cy: 14, color: fingerColor(1), finger: 1 },
-        { cx: 33, cy: 28, color: fingerColor(1), finger: 1 },
-        { cx: 63, cy: 42, color: fingerColor(2), finger: 2 },
-        { cx: 93, cy: 56, color: fingerColor(3), finger: 3 }
-      ]
-    },
-    'E': {
-      dots: [
-        { cx: 33, cy: 42, color: fingerColor(1), finger: 1 },
-        { cx: 63, cy: 70, color: fingerColor(2), finger: 2 },
-        { cx: 63, cy: 56, color: fingerColor(3), finger: 3 }
-      ]
-    }
   };
 
   /** How early a note still counts, before its colored block reaches the line. */
@@ -398,12 +336,14 @@ export class GameplayEngine {
       this.songDuration = 22.0;
       this.notesTrack = (JSON.parse(JSON.stringify(this.defaultNotes)) as TrackNoteWithDOM[])
         .map(note => ({ ...note, hold: note.hold || 1.2 }));
+      this.sections = buildSections(this.songDuration, this.bpm);
       this.buildDOMNotes();
     } else {
       this.targetScore = 3050;
       this.songDuration = 22.0;
       this.chordsTrack = (JSON.parse(JSON.stringify(this.defaultChords)) as TrackChordWithDOM[])
         .map(chord => ({ ...chord, hold: chord.hold || chord.width / this.scrollSpeed }));
+      this.sections = buildSections(this.songDuration, this.bpm);
       this.buildDOMChords();
     }
 
@@ -479,13 +419,17 @@ export class GameplayEngine {
         };
       });
       this.chordsTrack.sort((a, b) => a.time - b.time);
-      this.buildDOMChords();
     }
 
     const lastEvent = this.mode === 'notes'
       ? this.notesTrack.reduce((max, n) => Math.max(max, n.time), 0)
       : this.chordsTrack.reduce((max, c) => Math.max(max, c.time), 0);
     this.songDuration = Math.max(lastEvent + 2.2, 4);
+    this.sections = buildSections(this.songDuration, this.bpm);
+    if (this.mode === 'chords') {
+      this.buildDOMChords();
+      this.updateHudChordCard(this.chordsTrack[0]?.chord ?? '');
+    }
 
     this.renderTimelineMarkers();
     this.updateUI();
@@ -542,24 +486,15 @@ export class GameplayEngine {
       if (!block) return;
       block.dataset.chord = chord.chord;
 
-      // Themed CSS classes matching Screenshot 2
-      if (chord.color === '#ea5b57' || chord.chord === 'Am' && idx === 0) {
-        block.classList.add('chord-block-coral');
-      } else if (chord.color === '#aa22e6' || chord.chord === 'Am') {
-        block.classList.add('chord-block-purple');
-      } else if (chord.color === '#27ae60' || chord.chord === 'C') {
-        block.classList.add('chord-block-green');
-      } else if (chord.color === '#e67e22' || chord.chord === 'Em') {
-        block.classList.add('chord-block-orange');
-      } else {
-        block.style.background = sanitizeCssColor(chord.color);
-      }
-
+      // Un color estable por acorde: dos «Am» se ven iguales.
+      block.style.setProperty('--chord', chordColor(chord.chord));
       block.style.width = `${chord.width}px`;
       block.style.left = '0px';
       block.style.willChange = 'transform';
       setSlotText(block, 'label', chord.label);
-      setSlotText(block, 'section', idx === 0 ? 'Parte 1' : `Parte ${idx + 1}`);
+      const part = sectionAt(this.sections, chord.time);
+      const opens = idx === 0 || sectionAt(this.sections, this.chordsTrack[idx - 1].time) !== part;
+      setSlotText(block, 'section', opens ? this.sections[part]?.label ?? '' : '');
 
       block.addEventListener('click', () => {
         this.userPlayChord(chord.chord);
@@ -759,25 +694,21 @@ export class GameplayEngine {
     const accuracy = Math.round((hits / effectiveTotal) * 100);
 
     let stars = 0;
-    let verdict = 'SEGUÍ PRACTICANDO';
-    let badgeText = 'INTÉNTALO DE NUEVO';
+    let verdict = 'Probá más despacio en Práctica';
+    let badgeText = 'Sin estrellas';
 
     if (accuracy >= 90) {
       stars = 3;
-      verdict = accuracy === 100 ? '¡INTERPRETACIÓN PERFECTA! IMPECABLE' : '¡MAGNÍFICO! CASI PERFECTO';
+      verdict = accuracy === 100 ? 'Perfecto, sin un solo fallo' : 'Casi perfecto';
       badgeText = '3 estrellas · Excelente';
     } else if (accuracy >= 70) {
       stars = 2;
-      verdict = '¡MUY BUENA INTERPRETACIÓN!';
+      verdict = 'Muy buena interpretación';
       badgeText = '2 estrellas · Muy bien';
     } else if (accuracy >= 40) {
       stars = 1;
-      verdict = '¡BUEN INTENTO! VAS POR BUEN CAMINO';
-      badgeText = '1 estrella · Bueno';
-    } else {
-      stars = 0;
-      verdict = 'PRACTICÁ MÁS DESPACIO PARA MEJORAR';
-      badgeText = 'SIN ESTRELLAS';
+      verdict = 'Buen intento, vas por buen camino';
+      badgeText = '1 estrella · Bien';
     }
 
     guitarAudio.playStarFanfare(stars);
@@ -822,6 +753,21 @@ export class GameplayEngine {
 
     const scoreEl = document.getElementById('perf-stat-score');
     if (scoreEl) scoreEl.textContent = `${Math.round(this.score)}`;
+
+    // Solo cuentan los intentos completos en solitario.
+    const solo = !this.isVersusActive && !this.isLocalHotseat;
+    const counts = solo && this.sessionMode === 'performance' && this.songTitle !== SOUND_PROBE_TITLE;
+    const compareEl = document.getElementById('perf-compare');
+    if (compareEl) {
+      compareEl.hidden = !counts;
+      if (counts) {
+        const previous = recordAttempt(songKey(this.mode, this.songTitle), { at: Date.now(), accuracy, score: Math.round(this.score) });
+        compareEl.textContent = compareText(accuracy, previous);
+      }
+    }
+
+    const items = this.mode === 'notes' ? this.notesTrack : this.chordsTrack;
+    renderSectionResults(sectionResults(this.sections, items), solo);
 
     const probeBox = document.getElementById('probe-log');
     const probeText = document.getElementById('probe-log-text');
@@ -873,7 +819,11 @@ export class GameplayEngine {
     }
 
     if (!modal.open) modal.showModal();
-    document.getElementById('perf-btn-retry')?.focus();
+    const section = document.getElementById('perf-btn-section');
+    (section && !section.hidden ? section : document.getElementById('perf-btn-retry'))?.focus({ preventScroll: true });
+    const card = modal.querySelector('.performance-modal-card');
+    if (card) card.scrollTop = 0;
+    modal.scrollTop = 0;
   }
 
   formatProbeLog(): string {
@@ -1095,6 +1045,7 @@ export class GameplayEngine {
   ): void {
     if (!this.isPlaying || this.mode !== 'notes') return;
     if (!this.isNewAttack(freq, isOnset)) return;
+    showHeard(freq);
 
     let bestNote: TrackNoteWithDOM | null = null;
     let minDiff = Infinity;
@@ -1318,6 +1269,20 @@ export class GameplayEngine {
     guitarAudio.playClickSound();
   }
 
+  /** Práctica con el bucle puesto en una parte de la canción. */
+  public practiceSection(index: number): void {
+    const section = this.sections[index];
+    if (!section) return;
+    this.switchToPracticeFromModal();
+    this.pausePlaying();
+    this.loopStartRatio = section.start / this.songDuration;
+    this.loopEndRatio = Math.min(1, section.end / this.songDuration);
+    this.isLooping = true;
+    this.seekTo(this.loopStartRatio);
+    this.updateSessionModeUI();
+    this.startPlaying();
+  }
+
   public switchToPracticeFromModal(): void {
     const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
     modal?.close();
@@ -1356,6 +1321,8 @@ export class GameplayEngine {
     comboDots.forEach((dot, idx) => {
       dot.classList.toggle('active', idx < this.comboInTier);
     });
+
+    updateHudSong(this);
 
     const percent = Math.min(100, Math.max(0, this.progress * 100));
 
