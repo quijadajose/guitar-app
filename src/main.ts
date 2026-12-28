@@ -1,3 +1,4 @@
+import { applyWordmark } from './design/wordmark';
 import { bindHomeNotes } from './screens/homeNotes';
 import { syncPressedState } from './a11y';
 import './styles/tokens.css';
@@ -56,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
   guitarApp.init();
   syncPressedState();
   bindHomeNotes();
+  applyWordmark();
   const button = document.getElementById('btn-fullscreen');
   button?.addEventListener('click', (event) => {
     event.stopPropagation();
