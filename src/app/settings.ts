@@ -65,6 +65,11 @@ export function setupSettings(eng: GuitarApp): void {
   applyNoteNaming();
   applyGuide();
 
+  dialog.querySelector('[data-open-shortcuts]')?.addEventListener('click', () => {
+    dialog.close();
+    (document.getElementById('shortcuts-dialog') as HTMLDialogElement | null)?.showModal();
+  });
+
   document.querySelectorAll<HTMLElement>('[data-open-settings]').forEach(button => {
     button.addEventListener('click', event => {
       event.stopPropagation();

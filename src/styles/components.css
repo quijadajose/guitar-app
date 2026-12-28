@@ -600,3 +600,70 @@ dialog.performance-modal-overlay .performance-modal-card {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Atajos de teclado */
+#settings-dialog .settings-shortcuts {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+}
+
+.shortcuts h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.shortcuts dl {
+  margin: 0;
+}
+
+.shortcuts dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 4px 0;
+}
+
+.shortcuts dt {
+  flex: none;
+  order: 2;
+}
+
+.shortcuts dd {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.shortcuts kbd,
+.pause-keys kbd {
+  display: inline-block;
+  min-width: 1.8em;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-align: center;
+  color: var(--text);
+}
+
+.pause-keys {
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Sin teclado no hace falta */
+@media (pointer: coarse) {
+  .pause-keys,
+  #settings-dialog .settings-shortcuts {
+    display: none;
+  }
+}

@@ -1447,6 +1447,9 @@
       <form method="dialog" class="settings-card">
         <header class="settings-head">
           <h2 id="settings-title">Ajustes</h2>
+          <button class="settings-close settings-shortcuts" type="button" data-open-shortcuts aria-label="Atajos de teclado" title="Atajos de teclado (?)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.500" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+          </button>
           <button class="settings-close" type="submit" aria-label="Cerrar">&times;</button>
         </header>
         <div class="settings-rows">
@@ -1526,6 +1529,44 @@
       </form>
     </dialog>
 
+    <dialog class="settings-dialog" id="shortcuts-dialog" aria-labelledby="shortcuts-title">
+      <form method="dialog" class="settings-card">
+        <header class="settings-head">
+          <h2 id="shortcuts-title">Atajos de teclado</h2>
+          <button class="settings-close" type="submit" aria-label="Cerrar">&times;</button>
+        </header>
+        <div class="shortcuts">
+        <section>
+          <h3>Tocando</h3>
+          <dl>
+            <div><dt><kbd>Espacio</kbd> <kbd>P</kbd></dt><dd>Reproducir o pausar</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Pausar</dd></div>
+            <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Velocidad</dd></div>
+            <div><dt><kbd>B</kbd></dt><dd>Bucle (en Práctica)</dd></div>
+            <div><dt><kbd>G</kbd></dt><dd>Cambiar la guía</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h3>En pausa</h3>
+          <dl>
+            <div><dt><kbd>R</kbd></dt><dd>Reiniciar</dd></div>
+            <div><dt><kbd>S</kbd></dt><dd>Salir</dd></div>
+            <div><dt><kbd>M</kbd></dt><dd>Práctica o Interpretar</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h3>En cualquier pantalla</h3>
+          <dl>
+            <div><dt><kbd>1</kbd> <kbd>–</kbd> <kbd>5</kbd></dt><dd>Inicio, Tocar, Afinar, Duelo, Crear</dd></div>
+            <div><dt><kbd>F</kbd></dt><dd>Pantalla completa</dd></div>
+            <div><dt><kbd>,</kbd></dt><dd>Ajustes</dd></div>
+            <div><dt><kbd>?</kbd></dt><dd>Esta lista</dd></div>
+          </dl>
+        </section>
+        </div>
+      </form>
+    </dialog>
+
     <dialog class="settings-dialog" id="song-detail" aria-labelledby="song-detail-title">
       <form method="dialog" class="settings-card">
         <header class="settings-head">
@@ -1574,6 +1615,7 @@
           <button type="button" class="btn btn-secondary" id="pause-restart-btn">Reiniciar</button>
           <button type="button" class="btn btn-secondary" id="pause-exit-btn">Salir</button>
         </div>
+        <p class="pause-keys"><kbd>Espacio</kbd> seguir · <kbd>R</kbd> reiniciar · <kbd>S</kbd> salir · <kbd>?</kbd> atajos</p>
       </div>
     </div>
 
