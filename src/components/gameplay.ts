@@ -1,6 +1,7 @@
 import { chordColor, fingerGradient, onFingerColor } from '../design/colors';
 import { buildSections, sectionAt, sectionResults, type Section } from '../game/sections';
 import { compareText, recordAttempt, songKey } from '../game/history';
+import { paintSpeedRange } from '../speedRange';
 import { renderSectionResults, showHeard, updateHudSong } from './gameplay/hud';
 import { readSessionMode } from '../app/sessionPreference';
 import { guitarAudio } from '../audio/audioEngine';
@@ -36,6 +37,8 @@ export interface TrackChordWithDOM extends ChordTrackItem {
  */
 export class GameplayEngine {
   public wasPlayingThisSession: boolean = false;
+  /** Se pasó de Interpretar a Práctica solo por cambiar la velocidad. */
+  private practiceForSpeed = false;
   probeLog: string[] = [];
   probeLoggedIds = new Set<number>();
   public isPlaying: boolean = false;
@@ -50,6 +53,8 @@ export class GameplayEngine {
   public exitTarget: 'editor' | 'songs' = 'songs';
   /** Modo pedido para la próxima canción, por encima de la preferencia. */
   public requestedSessionMode: GameplaySessionMode | null = null;
+  /** Velocidad elegida en la ficha de la canción; solo cuenta en Práctica. */
+  public requestedSpeed: number | null = null;
   /** When set, playback is the sheet cursor instead of the fretboard loop. */
   public sheetClock: { play(): void; pause(): void } | null = null;
   /** Moves the sheet cursor from the gameplay clock. */
@@ -220,8 +225,43 @@ export class GameplayEngine {
     return chord ? chord.chord : 'fin';
   }
 
+  /** Velocidad desde la pausa. En Interpretar no se puede puntuar a otra velocidad: pasa a Práctica. */
+  public setSpeedFromPause(speed: number): void {
+    if (this.isVersusActive || this.isLocalHotseat || speed === this.speedMultiplier) return;
+    if (this.sessionMode === 'performance') {
+      this.setSessionMode('practice');
+      // Solo se pidió velocidad: no dejar armado un bucle.
+      this.isLooping = false;
+      this.clearLoopRegion();
+      this.practiceForSpeed = true;
+      this.updateSessionModeUI();
+      this.updateUI();
+    }
+    this.setSpeed(speed);
+  }
+
+  public updatePauseSpeed(): void {
+    const box = document.getElementById('pause-speed');
+    if (!box) return;
+    const sheet = document.getElementById('view-notes')?.matches('.view-active.is-sheet');
+    box.hidden = this.isVersusActive || this.isLocalHotseat || Boolean(sheet);
+    const range = document.getElementById('pause-speed-range') as HTMLInputElement | null;
+    if (range) {
+      range.value = String(Math.round(this.speedMultiplier * 100));
+      paintSpeedRange(range);
+    }
+    const value = document.getElementById('pause-speed-value');
+    if (value) value.textContent = `${Math.round(this.speedMultiplier * 100)} %`;
+    const note = document.getElementById('pause-speed-note');
+    if (!note) return;
+    if (this.sessionMode === 'performance') note.textContent = 'Al cambiarla pasás a Práctica, sin puntaje guardado.';
+    else if (!this.practiceForSpeed) note.textContent = '';
+    else note.textContent = this.speedMultiplier === 1 ? 'Reiniciá para volver a Interpretar.' : 'Estás en Práctica.';
+  }
+
   public setSessionMode(mode: GameplaySessionMode): void {
     this.sessionMode = mode;
+    this.practiceForSpeed = false;
     if (mode === 'performance') {
       this.isLooping = false;
       this.speedMultiplier = 1;
@@ -264,6 +304,7 @@ export class GameplayEngine {
     document.querySelectorAll('.gameplay-speed-label').forEach(lbl => {
       lbl.textContent = `${percent} % Velocidad`;
     });
+    this.updatePauseSpeed();
   }
 
   public updateSessionModeUI(): void {
@@ -350,6 +391,7 @@ export class GameplayEngine {
     this.renderTimelineMarkers();
     this.updateUI();
     this.setSessionMode(this.requestedSessionMode ?? readSessionMode());
+    if (this.requestedSpeed !== null) this.setSpeed(this.requestedSpeed);
     this.requestedSessionMode = null;
     this.renderFrame();
     this.updatePlayPauseIcons();
@@ -434,6 +476,7 @@ export class GameplayEngine {
     this.renderTimelineMarkers();
     this.updateUI();
     this.setSessionMode(this.requestedSessionMode ?? readSessionMode());
+    if (this.requestedSpeed !== null) this.setSpeed(this.requestedSpeed);
     this.requestedSessionMode = null;
     this.renderFrame();
   }
@@ -617,6 +660,10 @@ export class GameplayEngine {
       const show = onGameplay && !this.isPlaying && this.wasPlayingThisSession && !this.isCountingDown;
       const appearing = show && pauseOverlay.hidden;
       pauseOverlay.hidden = !show;
+      if (show) {
+        this.updatePauseSpeed();
+        window.dispatchEvent(new CustomEvent('pause-open'));
+      }
       if (appearing && !document.querySelector('dialog[open]')) document.getElementById('pause-resume-btn')?.focus();
     }
 
@@ -1252,6 +1299,8 @@ export class GameplayEngine {
   public restartPerformance(): void {
     const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
     modal?.close();
+    // Volvió al 100 %: el intento nuevo vuelve a puntuar.
+    if (this.practiceForSpeed && this.speedMultiplier === 1) this.setSessionMode('performance');
 
     this.probeLog = [];
     this.probeLoggedIds.clear();

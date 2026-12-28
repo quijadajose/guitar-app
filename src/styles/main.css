@@ -305,6 +305,8 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   justify-content: flex-start;
   padding: 16px var(--gutter) 40px;
   overflow-y: auto;
+  /* La barra tiene su sitio reservado a ambos lados: el contenido no se corre al aparecer. */
+  scrollbar-gutter: stable both-edges;
   position: relative;
 }
 
@@ -1071,6 +1073,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 #view-notes.is-sheet .fretboard-track-wrapper,
 #view-notes.is-sheet .game-hit-window,
 #view-notes.is-sheet .game-hit-zone-line,
+#view-notes.is-sheet .strike-line,
 #view-notes.is-sheet .game-measure-line,
 #view-notes.is-sheet .gameplay-bottom-bar,
 #view-notes.is-sheet .hud-mode-pill,
@@ -1169,6 +1172,8 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   margin: 0 auto;
   padding: 16px var(--gutter) 40px;
   overflow-y: auto;
+  /* La barra tiene su sitio reservado a ambos lados: el contenido no se corre al aparecer. */
+  scrollbar-gutter: stable both-edges;
 }
 
 #vs-step-how {

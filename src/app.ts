@@ -21,6 +21,7 @@ import { setupNavigation } from './app/navigation';
 import { setupAccount, setupSettings } from './app/settings';
 import { resizeCanvases, setupGameplay, startGameplayMicrophone, stopGameplayMicrophone } from './app/gameplaySetup';
 import { setupHotkeys } from './app/hotkeys';
+import { setupPauseOptions } from './app/pauseOptions';
 import { checkHash, joinRoomWhenReady, refreshBackends } from './app/routing';
 
 export class GuitarApp {
@@ -108,6 +109,7 @@ export class GuitarApp {
     this.setupTuner();
     this.setupGameplay();
     this.setupHotkeys();
+    setupPauseOptions(this);
     sessionCalibrator.bind();
 
     songEditor.init();

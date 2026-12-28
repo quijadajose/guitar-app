@@ -150,6 +150,10 @@ export function setupScrubbingListeners(eng: GameplayEngine): void {
     });
   }
 
+  document.getElementById('pause-speed-range')?.addEventListener('input', (e) => {
+    eng.setSpeedFromPause(Number((e.target as HTMLInputElement).value) / 100);
+  });
+
   document.getElementById('pause-restart-btn')?.addEventListener('click', (e) => {
     e.stopPropagation();
     eng.restartPerformance();
