@@ -226,15 +226,15 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   color: var(--text);
 }
 
-/* Media boca de guitarra con tres cuerdas. La máscara deja que tome el color del tema. */
+/* Media boca de guitarra con cuatro cuerdas. La máscara deja que tome el color del tema. */
 .wordmark::before {
   content: '';
   flex: none;
   width: 36px;
   height: 38px;
   background: var(--accent);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 8 76 84' fill='none' stroke='black'%3E%3Cmask id='m'%3E%3Cpath fill='white' stroke='none' d='M0 0H90V100H0Z'/%3E%3Cpath stroke-width='11' d='M0 32H90M0 50H90M0 68H90'/%3E%3C/mask%3E%3Cpath mask='url(%23m)' fill='black' stroke='none' d='M80 10V90A40 40 0 0 1 80 10Z'/%3E%3Cpath stroke-width='5' stroke-linecap='round' d='M7 32H80M7 50H80M7 68H80'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 8 76 84' fill='none' stroke='black'%3E%3Cmask id='m'%3E%3Cpath fill='white' stroke='none' d='M0 0H90V100H0Z'/%3E%3Cpath stroke-width='11' d='M0 32H90M0 50H90M0 68H90'/%3E%3C/mask%3E%3Cpath mask='url(%23m)' fill='black' stroke='none' d='M80 10V90A40 40 0 0 1 80 10Z'/%3E%3Cpath stroke-width='5' stroke-linecap='round' d='M7 32H80M7 50H80M7 68H80'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 8 76 84' fill='none' stroke='black'%3E%3Cmask id='m'%3E%3Cpath fill='white' stroke='none' d='M0 0H90V100H0Z'/%3E%3Cpath stroke-width='9' d='M0 29H90M0 43H90M0 57H90M0 71H90'/%3E%3C/mask%3E%3Cpath mask='url(%23m)' fill='black' stroke='none' d='M80 10V90A40 40 0 0 1 80 10Z'/%3E%3Cpath stroke-width='5' stroke-linecap='round' d='M7 29H80M7 43H80M7 57H80M7 71H80'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 8 76 84' fill='none' stroke='black'%3E%3Cmask id='m'%3E%3Cpath fill='white' stroke='none' d='M0 0H90V100H0Z'/%3E%3Cpath stroke-width='9' d='M0 29H90M0 43H90M0 57H90M0 71H90'/%3E%3C/mask%3E%3Cpath mask='url(%23m)' fill='black' stroke='none' d='M80 10V90A40 40 0 0 1 80 10Z'/%3E%3Cpath stroke-width='5' stroke-linecap='round' d='M7 29H80M7 43H80M7 57H80M7 71H80'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .hub-kicker {
