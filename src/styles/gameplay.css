@@ -2014,32 +2014,99 @@ body:has(.gameplay-view.view-active) .turn-chip:not([hidden]) {
 }
 
 .speed-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'label value' 'range range';
   align-items: center;
-  gap: var(--space-3);
+  row-gap: 2px;
+  text-align: left;
 }
 
 .speed-row-label {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--text);
-}
-
-.speed-range {
-  flex: 1;
-  min-width: 80px;
-  height: 44px;
-  accent-color: var(--accent);
-  cursor: pointer;
+  grid-area: label;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .speed-row-value {
-  min-width: 5.5ch;
+  grid-area: value;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-tint);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 700;
-  text-align: right;
-  color: var(--text);
+  color: var(--accent);
+}
+
+/* Como un control de volumen: pista gruesa que se llena y perilla redonda */
+.speed-range {
+  grid-area: range;
+  --fill: 60%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.speed-range::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 999px;
+  /* la marca fina es el 100 % */
+  background:
+    linear-gradient(var(--text-muted), var(--text-muted)) 60% 50% / 2px 100% no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent), var(--accent)) 0 0 / var(--fill) 100% no-repeat,
+    var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.speed-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -6px;
+  border: 5px solid var(--accent);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 0 4px var(--accent-tint);
+  transition: transform 0.15s ease;
+}
+
+.speed-range:hover::-webkit-slider-thumb,
+.speed-range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.speed-range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.speed-range::-moz-range-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.speed-range::-moz-range-progress {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.speed-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 5px solid var(--accent);
+  border-radius: 50%;
+  background: #fff;
 }
 
 .pause-speed-note {
@@ -2059,7 +2126,7 @@ body:has(.gameplay-view.view-active) .turn-chip:not([hidden]) {
   }
 
   #song-detail .speed-range {
-    height: 32px;
+    height: 26px;
   }
 
   #song-detail .btn,

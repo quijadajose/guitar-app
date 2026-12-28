@@ -4,6 +4,7 @@ import { queueGameplaySong, recallSong } from '../screens';
 import { STEPS_PER_BEAT, lastContentStepIndex } from '../rhythm';
 import { soundProbeSong } from '../songs/soundProbe';
 import { closeOnBackdrop } from '../a11y';
+import { paintSpeedRange } from '../speedRange';
 import type { SongProject } from '../types/editor.types';
 import type { GameplaySessionMode } from '../types/gameplay.types';
 import type { GuitarApp } from '../app';
@@ -61,6 +62,7 @@ function paintSpeed(dialog: HTMLDialogElement): void {
   if (!range || !value || !perform || !practice) return;
   const changed = range.value !== '100';
   value.textContent = `${range.value} %`;
+  paintSpeedRange(range);
   perform.textContent = changed ? 'Interpretar: siempre al 100 %' : 'Interpretar: un intento con puntaje';
   practice.textContent = changed ? `Practicar al ${range.value} %` : 'Practicar: con bucle y velocidad';
   perform.classList.toggle('btn-primary', !changed);

@@ -1,6 +1,7 @@
 import { chordColor, fingerGradient, onFingerColor } from '../design/colors';
 import { buildSections, sectionAt, sectionResults, type Section } from '../game/sections';
 import { compareText, recordAttempt, songKey } from '../game/history';
+import { paintSpeedRange } from '../speedRange';
 import { renderSectionResults, showHeard, updateHudSong } from './gameplay/hud';
 import { readSessionMode } from '../app/sessionPreference';
 import { guitarAudio } from '../audio/audioEngine';
@@ -245,7 +246,10 @@ export class GameplayEngine {
     const sheet = document.getElementById('view-notes')?.matches('.view-active.is-sheet');
     box.hidden = this.isVersusActive || this.isLocalHotseat || Boolean(sheet);
     const range = document.getElementById('pause-speed-range') as HTMLInputElement | null;
-    if (range) range.value = String(Math.round(this.speedMultiplier * 100));
+    if (range) {
+      range.value = String(Math.round(this.speedMultiplier * 100));
+      paintSpeedRange(range);
+    }
     const value = document.getElementById('pause-speed-value');
     if (value) value.textContent = `${Math.round(this.speedMultiplier * 100)} %`;
     const note = document.getElementById('pause-speed-note');
