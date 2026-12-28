@@ -469,3 +469,124 @@ dialog.performance-modal-overlay .performance-modal-card {
     margin-top: var(--space-2);
   }
 }
+
+/* Ajustes: una fila por opción, con iconos; el nombre de lo elegido va debajo */
+#settings-dialog .settings-card {
+  gap: var(--space-2);
+}
+
+#settings-title {
+  font-size: var(--text-lg);
+}
+
+#settings-dialog .settings-close {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.settings-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4) 0;
+  border: 0;
+}
+
+.settings-row + .settings-row {
+  border-top: 1px solid var(--line);
+}
+
+.settings-row svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.settings-row-icon {
+  display: flex;
+  color: var(--text-muted);
+}
+
+.settings-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.settings-row-title {
+  font-weight: 600;
+}
+
+.settings-row-value {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.settings-row-value span {
+  display: none;
+}
+
+.settings-row:has(input[value="system"]:checked) [data-value="system"],
+.settings-row:has(input[value="dark"]:checked) [data-value="dark"],
+.settings-row:has(input[value="light"]:checked) [data-value="light"],
+.settings-row:has(input[value="solfege"]:checked) [data-value="solfege"],
+.settings-row:has(input[value="letters"]:checked) [data-value="letters"] {
+  display: inline;
+}
+
+.settings-row .segmented {
+  grid-auto-columns: 44px;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+}
+
+.settings-row .segmented span {
+  min-height: 38px;
+  padding: 0;
+  border-radius: 999px;
+  color: var(--text-muted);
+}
+
+.settings-row .segmented input:checked + span {
+  border-color: transparent;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* Donde el icono no alcanza para entenderse, el switch lleva la palabra */
+.settings-row-words .segmented {
+  grid-auto-columns: auto;
+}
+
+.settings-row-words .segmented span {
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .settings-row {
+    padding: var(--space-2) 0;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

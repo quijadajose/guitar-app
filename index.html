@@ -1447,41 +1447,56 @@
           <h2 id="settings-title">Ajustes</h2>
           <button class="settings-close" type="submit" aria-label="Cerrar">&times;</button>
         </header>
-        <div class="settings-body">
-          <fieldset class="settings-group">
-            <legend>Tema</legend>
+        <div class="settings-rows">
+          <fieldset class="settings-row">
+            <legend class="visually-hidden">Tema</legend>
+            <span class="settings-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 000-18z" fill="currentColor"/></svg></span>
+            <span class="settings-row-text" aria-hidden="true">
+              <span class="settings-row-title">Tema</span>
+              <span class="settings-row-value"><span data-value="system">Sistema</span><span data-value="dark">Oscuro</span><span data-value="light">Claro</span></span>
+            </span>
             <div class="segmented">
-              <label><input type="radio" name="theme" value="system"><span>Sistema</span></label>
-              <label><input type="radio" name="theme" value="dark"><span>Oscuro</span></label>
-              <label><input type="radio" name="theme" value="light"><span>Claro</span></label>
+              <label title="Sigue al aparato"><input type="radio" name="theme" value="system" aria-label="Sistema. Sigue al aparato"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span></label>
+              <label title="Fondo oscuro"><input type="radio" name="theme" value="dark" aria-label="Oscuro. Fondo oscuro"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></span></label>
+              <label title="Fondo claro"><input type="radio" name="theme" value="light" aria-label="Claro. Fondo claro"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg></span></label>
             </div>
           </fieldset>
-          <fieldset class="settings-group">
-            <legend>Vista al tocar</legend>
+          <fieldset class="settings-row settings-row-words">
+            <legend class="visually-hidden">Vista</legend>
+            <span class="settings-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/></svg></span>
+            <span class="settings-row-text" aria-hidden="true">
+              <span class="settings-row-title">Vista</span>
+            </span>
             <div class="segmented">
-              <label><input type="radio" name="view" value="fretboard"><span>Mástil</span></label>
-              <label><input type="radio" name="view" value="sheet"><span>Partitura</span></label>
+              <label title="Cuerdas en pantalla"><input type="radio" name="view" value="fretboard" aria-label="Mástil. Cuerdas en pantalla"><span>Mástil</span></label>
+              <label title="Solo para canciones de notas"><input type="radio" name="view" value="sheet" aria-label="Partitura. Solo para canciones de notas"><span>Partitura</span></label>
             </div>
-            <p class="settings-hint">La partitura vale para las lecciones de notas. Los acordes siguen en el mástil.</p>
           </fieldset>
-          <fieldset class="settings-group">
-            <legend>Modo al empezar</legend>
+          <fieldset class="settings-row settings-row-words">
+            <legend class="visually-hidden">Modo</legend>
+            <span class="settings-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></span>
+            <span class="settings-row-text" aria-hidden="true">
+              <span class="settings-row-title">Modo</span>
+            </span>
             <div class="segmented">
-              <label><input type="radio" name="session" value="practice"><span>Práctica</span></label>
-              <label><input type="radio" name="session" value="performance"><span>Interpretar</span></label>
+              <label title="Con bucle y velocidad"><input type="radio" name="session" value="practice" aria-label="Práctica. Con bucle y velocidad"><span>Práctica</span></label>
+              <label title="Un intento con puntaje"><input type="radio" name="session" value="performance" aria-label="Interpretar. Un intento con puntaje"><span>Interpretar</span></label>
             </div>
-            <p class="settings-hint">Práctica permite bucle y velocidad. Interpretar puntúa un solo intento.</p>
           </fieldset>
-          <fieldset class="settings-group">
-            <legend>Nombre de las notas</legend>
+          <fieldset class="settings-row">
+            <legend class="visually-hidden">Notas</legend>
+            <span class="settings-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L10 5l6 15M6.500 14h7M19 9v11"/></svg></span>
+            <span class="settings-row-text" aria-hidden="true">
+              <span class="settings-row-title">Notas</span>
+              <span class="settings-row-value"><span data-value="solfege">Do Re Mi</span><span data-value="letters">C D E</span></span>
+            </span>
             <div class="segmented">
-              <label><input type="radio" name="naming" value="solfege"><span>Do Re Mi</span></label>
-              <label><input type="radio" name="naming" value="letters"><span>C D E</span></label>
+              <label title="Nombres latinos"><input type="radio" name="naming" value="solfege" aria-label="Do Re Mi. Nombres latinos"><span><b aria-hidden="true">Do</b></span></label>
+              <label title="Cifrado"><input type="radio" name="naming" value="letters" aria-label="C D E. Cifrado"><span><b aria-hidden="true">C</b></span></label>
             </div>
           </fieldset>
         </div>
         <button class="btn btn-secondary" id="btn-pitch-lab" type="button" hidden>Diagnóstico de micrófono</button>
-        <button class="btn btn-primary btn-block" type="submit">Listo</button>
       </form>
     </dialog>
 
