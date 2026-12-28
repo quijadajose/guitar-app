@@ -1,10 +1,17 @@
+import { syncPressedState } from './a11y';
+import './styles/tokens.css';
 import './styles/main.css';
 import './styles/player-gate.css';
 import './styles/tuner.css';
 import './styles/gameplay.css';
 import './styles/editor.css';
+import './styles/components.css';
+import './styles/navigation.css';
 import './templates';
 import { guitarApp } from './app';
+import { initTheme } from './theme';
+
+initTheme();
 
 function isApiFullscreen(): boolean {
   const webkit = (document as Document & { webkitFullscreenElement?: Element }).webkitFullscreenElement;
@@ -45,6 +52,7 @@ window.visualViewport?.addEventListener('resize', syncAppHeight);
 
 document.addEventListener('DOMContentLoaded', () => {
   guitarApp.init();
+  syncPressedState();
   const button = document.getElementById('btn-fullscreen');
   button?.addEventListener('click', (event) => {
     event.stopPropagation();

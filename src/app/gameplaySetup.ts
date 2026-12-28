@@ -18,6 +18,14 @@ export function setupGameplay(eng: GuitarApp): void {
     });
   });
 
+  document.querySelectorAll<HTMLElement>('.finger-legend-icon').forEach(hand => {
+    hand.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      hand.click();
+    });
+  });
+
   document.addEventListener('click', (e) => {
     const modal = document.getElementById('hand-legend-modal');
     const target = e.target as HTMLElement;

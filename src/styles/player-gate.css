@@ -35,7 +35,7 @@ body.player-gate-open .app-chrome {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -45,7 +45,7 @@ body.player-gate-open .app-chrome {
   background: var(--surface-2);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 500;
 }
 
@@ -137,7 +137,7 @@ body.player-gate-open .app-chrome {
 
 .player-panel h2 {
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: 2.25rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -145,7 +145,7 @@ body.player-gate-open .app-chrome {
 
 .player-panel p {
   margin-top: -8px;
-  font-size: 16px;
+  font-size: var(--text-md);
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -154,12 +154,12 @@ body.player-gate-open .app-chrome {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 .player-field small {
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 400;
   color: var(--text-muted);
 }
@@ -172,7 +172,7 @@ body.player-gate-open .app-chrome {
   border-radius: 12px;
   background: var(--bg);
   color: var(--text);
-  font: 400 18px/1 var(--font-family);
+  font: 400 var(--text-lg)/1 var(--font-family);
   -webkit-user-select: text;
   user-select: text;
 }
@@ -194,7 +194,7 @@ body.player-gate-open .app-chrome {
   border: 1px solid transparent;
   border-radius: 12px;
   cursor: pointer;
-  font: 600 17px/1 var(--font-family);
+  font: 600 1.0625rem/1 var(--font-family);
 }
 
 .player-join,
@@ -294,7 +294,7 @@ body.player-gate-open .app-chrome {
 
 .player-menu-head h2 {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: var(--text-2xl);
   font-weight: 800;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
@@ -318,7 +318,7 @@ body.player-gate-open .app-chrome {
 }
 
 .player-menu p {
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -356,7 +356,7 @@ body.player-gate-open .app-chrome {
   }
 
   .player-panel h2 {
-    font-size: 28px;
+    font-size: var(--text-2xl);
   }
 }
 
@@ -376,7 +376,7 @@ body.player-gate-open .app-chrome {
   }
 
   .player-hero-title {
-    font-size: 44px;
+    font-size: 2.75rem;
   }
 
   .player-gate-body {

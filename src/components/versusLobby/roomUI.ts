@@ -153,8 +153,8 @@ export function handleGameStarting(eng: VersusLobby, startAtEpochMs: number, _co
   }
 
   // Cerrar modal de resultados si venimos de una revancha
-  const modal = document.getElementById('performance-results-modal');
-  if (modal) modal.style.display = 'none';
+  const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
+  modal?.close();
   const rematchBtn = document.getElementById('perf-btn-rematch') as HTMLButtonElement | null;
   if (rematchBtn) {
     rematchBtn.disabled = false;
@@ -174,6 +174,8 @@ export function handleGameStarting(eng: VersusLobby, startAtEpochMs: number, _co
   gameplayEngine.isLocalHotseat = false;
   gameplayEngine.localPassHandoff = false;
   gameplayEngine.onLocalRetry = null;
+  document.getElementById('turn-chip')?.setAttribute('hidden', '');
+  gameplayEngine.setSessionMode('performance');
   gameplayEngine.isFaceOffMode = eng.selectedMode === 'face_off';
   gameplayEngine.attackStreak = 0;
   gameplayEngine.updateAttackHUD();

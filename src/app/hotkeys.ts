@@ -6,6 +6,11 @@ export function setupHotkeys(eng: GuitarApp): void {
   window.addEventListener('keydown', (e) => {
     const typing = (e.target as HTMLElement | null)?.closest?.('input, textarea, select, [contenteditable="true"]');
     if (typing) return;
+    // Espacio y Enter sobre un control enfocado son de ese control, no de la canción.
+    const onControl = (e.target as HTMLElement | null)?.closest?.('button, a, summary, [role="button"], [role="slider"]');
+    if (onControl && (e.key === ' ' || e.key === 'Enter')) return;
+    // Con un modal abierto los atajos no tocan la canción de atrás.
+    if (document.querySelector('dialog[open]')) return;
 
     if (e.key === '1' && e.altKey) eng.switchScreen('tuner');
     if (e.key === '2' && e.altKey) eng.switchScreen('songs');

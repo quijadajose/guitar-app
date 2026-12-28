@@ -6,7 +6,7 @@ import type { SongEditor } from '../editor';
 export function setupAudioExtractionEvents(eng: SongEditor): void {
   const extractBtn = document.getElementById('editor-audio-extract-btn');
   const fileInput = document.getElementById('editor-audio-extract-file') as HTMLInputElement | null;
-  const modal = document.getElementById('audio-extract-modal');
+  const modal = document.getElementById('audio-extract-modal') as HTMLDialogElement | null;
   const closeBtn = document.getElementById('extract-modal-close-btn');
   const cancelBtn = document.getElementById('extract-btn-cancel');
   const dropzone = document.getElementById('extract-dropzone');
@@ -14,23 +14,32 @@ export function setupAudioExtractionEvents(eng: SongEditor): void {
 
   if (extractBtn && modal) {
     extractBtn.addEventListener('click', () => {
-      modal.style.display = 'flex';
+      if (!modal.open) modal.showModal();
     });
   }
 
   const closeModal = () => {
+    modal?.close();
+  };
+  // Cerrar (botón, Esc o al terminar) cancela lo que quede en curso.
+  modal?.addEventListener('close', () => {
     extractionClient.cancel();
     eng.extractionGeneration += 1;
-    if (modal) modal.style.display = 'none';
     const progress = document.getElementById('extract-progress-wrap');
     if (progress) {
       progress.style.display = 'none';
       progress.classList.remove('is-error');
     }
-  };
+  });
 
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+
+  dropzone?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    dropzone.click();
+  });
 
   // Dropzone & File Input events
   if (dropzone && fileInput) {
@@ -194,8 +203,7 @@ export async function processPendingAudioFile(eng: SongEditor, file: File): Prom
       if (generation !== eng.extractionGeneration) return;
       eng.applySong(extractedProject);
       eng.setupReferenceAudioPlayer(audioUrl, file.name);
-      const modal = document.getElementById('audio-extract-modal');
-      if (modal) modal.style.display = 'none';
+      (document.getElementById('audio-extract-modal') as HTMLDialogElement | null)?.close();
       if (progressWrap) progressWrap.style.display = 'none';
     }, 500);
 

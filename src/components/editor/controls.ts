@@ -1,3 +1,5 @@
+import { closeOnBackdrop } from '../../a11y';
+import { focusCell, setupGridKeyboard } from './gridKeyboard';
 import { guitarAudio } from '../../audio/audioEngine';
 import { STEPS_PER_BEAT, STEP_CELL_PX } from '../../rhythm';
 import { startEditorTour } from '../../editorTour';
@@ -45,6 +47,12 @@ export function setupEventListeners(eng: SongEditor): void {
     applyBpm(eng.currentSong.bpm + 1);
   });
 
+  // La regla de compases acompaña el desplazamiento de la pista de acordes.
+  document.getElementById('editor-chord-lane')?.addEventListener('scroll', (e) => {
+    const header = document.querySelector('.editor-timeline-header');
+    if (header) header.scrollLeft = (e.currentTarget as HTMLElement).scrollLeft;
+  });
+
   document.getElementById('editor-chord-lane')?.addEventListener('click', (e) => {
     if (eng.currentSong.mode !== 'chords') return;
     if ((e.target as HTMLElement).closest('.grid-chord-block')) return;
@@ -56,6 +64,27 @@ export function setupEventListeners(eng: SongEditor): void {
     const maxBeat = eng.currentSong.measures * 4 - 1;
     const clamped = Math.min(beatIndex, maxBeat);
     eng.promptAddChord(Math.floor(clamped / 4) + 1, (clamped % 4) + 1);
+  });
+
+  setupGridKeyboard(eng);
+  document.getElementById('editor-new-btn')?.addEventListener('click', () => {
+    eng.stopSequencerPlayback();
+    // La canción anterior queda guardada en «Mías».
+    eng.saveToStorage();
+    eng.loadPreset('empty_notes');
+    eng.saveToStorage();
+  });
+  document.querySelectorAll<HTMLButtonElement>('.editor-mode-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.mode === 'chords' ? 'chords' : 'notes';
+      if (mode === eng.currentSong.mode) return;
+      eng.stopSequencerPlayback();
+      eng.currentSong.mode = mode;
+      eng.updateToolbarUI();
+      eng.renderGrid();
+      eng.updateStats();
+      eng.saveToStorage();
+    });
   });
 
   document.querySelector('.editor-more')?.addEventListener('click', (e) => {
@@ -71,12 +100,12 @@ export function setupEventListeners(eng: SongEditor): void {
   }
 
   const clearBtn = document.getElementById('editor-clear-all-btn');
-  const clearModal = document.getElementById('editor-clear-confirm-modal');
+  const clearModal = document.getElementById('editor-clear-confirm-modal') as HTMLDialogElement | null;
   const hideClearModal = (): void => {
-    if (clearModal) clearModal.style.display = 'none';
+    clearModal?.close();
   };
   const showClearModal = (): void => {
-    if (clearModal) clearModal.style.display = 'flex';
+    if (clearModal && !clearModal.open) clearModal.showModal();
   };
 
   if (clearBtn) {
@@ -90,11 +119,7 @@ export function setupEventListeners(eng: SongEditor): void {
     eng.clearAllPlacedItems();
     hideClearModal();
   });
-  if (clearModal) {
-    clearModal.addEventListener('click', (e) => {
-      if (e.target === clearModal) hideClearModal();
-    });
-  }
+  if (clearModal) closeOnBackdrop(clearModal);
 
   document.getElementById('editor-tour-btn')?.addEventListener('click', () => {
     startEditorTour(true);
@@ -163,19 +188,22 @@ export function setupEventListeners(eng: SongEditor): void {
   }
 
   const publishBtn = document.getElementById('editor-publish-btn');
-  const publishModal = document.getElementById('community-publish-modal');
+  const publishModal = document.getElementById('community-publish-modal') as HTMLDialogElement | null;
   const publishClose = document.getElementById('comm-publish-close');
   const publishCancel = document.getElementById('comm-publish-cancel');
   const publishSubmit = document.getElementById('comm-publish-submit') as HTMLButtonElement | null;
   const publishStatus = document.getElementById('comm-publish-status');
 
   const hidePublishModal = (): void => {
-    if (publishModal) publishModal.style.display = 'none';
+    publishModal?.close();
+  };
+  // Esc también lo cierra: el estado se limpia al cerrar, venga de donde venga.
+  publishModal?.addEventListener('close', () => {
     if (publishStatus) {
       publishStatus.style.display = 'none';
       publishStatus.textContent = '';
     }
-  };
+  });
 
   const accountGate = document.getElementById('comm-account-gate');
   const publishFields = document.getElementById('comm-publish-fields');
@@ -184,8 +212,8 @@ export function setupEventListeners(eng: SongEditor): void {
   const showPublishStatus = (text: string, ok: boolean): void => {
     if (!publishStatus) return;
     publishStatus.style.display = 'block';
-    publishStatus.style.background = ok ? 'rgba(34, 197, 94, 0.2)' : 'rgba(239, 68, 68, 0.2)';
-    publishStatus.style.color = ok ? '#86efac' : '#fca5a5';
+    publishStatus.style.background = ok ? 'var(--accent-tint)' : 'var(--danger-tint)';
+    publishStatus.style.color = ok ? 'var(--accent)' : 'var(--danger)';
     publishStatus.textContent = text;
   };
 
@@ -200,7 +228,7 @@ export function setupEventListeners(eng: SongEditor): void {
 
   if (publishBtn && publishModal) {
     publishBtn.addEventListener('click', () => {
-      publishModal.style.display = 'flex';
+      publishModal.showModal();
       void refreshAccountGate();
     });
   }
@@ -231,11 +259,7 @@ export function setupEventListeners(eng: SongEditor): void {
 
   if (publishClose) publishClose.addEventListener('click', hidePublishModal);
   if (publishCancel) publishCancel.addEventListener('click', hidePublishModal);
-  if (publishModal) {
-    publishModal.addEventListener('click', (e) => {
-      if (e.target === publishModal) hidePublishModal();
-    });
-  }
+  if (publishModal) closeOnBackdrop(publishModal);
 
   if (publishSubmit) {
     publishSubmit.addEventListener('click', async () => {
@@ -249,8 +273,8 @@ export function setupEventListeners(eng: SongEditor): void {
 
       if (publishStatus) {
         publishStatus.style.display = 'block';
-        publishStatus.style.background = 'rgba(59, 130, 246, 0.2)';
-        publishStatus.style.color = '#93c5fd';
+        publishStatus.style.background = 'var(--surface-2)';
+        publishStatus.style.color = 'var(--text)';
         publishStatus.textContent = 'Subiendo partitura a Supabase…';
       }
       publishSubmit.disabled = true;
@@ -266,8 +290,8 @@ export function setupEventListeners(eng: SongEditor): void {
 
       if (res.success) {
         if (publishStatus) {
-          publishStatus.style.background = 'rgba(34, 197, 94, 0.2)';
-          publishStatus.style.color = '#86efac';
+          publishStatus.style.background = 'var(--accent-tint)';
+          publishStatus.style.color = 'var(--accent)';
           publishStatus.textContent = '¡Canción publicada exitosamente en la comunidad!';
         }
         setTimeout(() => {
@@ -275,8 +299,8 @@ export function setupEventListeners(eng: SongEditor): void {
         }, 1500);
       } else {
         if (publishStatus) {
-          publishStatus.style.background = 'rgba(239, 68, 68, 0.2)';
-          publishStatus.style.color = '#fca5a5';
+          publishStatus.style.background = 'var(--danger-tint)';
+          publishStatus.style.color = 'var(--danger)';
           publishStatus.textContent = `Error al publicar: ${res.error || 'Verifica tu conexión'}`;
         }
       }
@@ -290,10 +314,13 @@ export function setupEventListeners(eng: SongEditor): void {
 
 export function setupPopoverEvents(eng: SongEditor): void {
   const closeBtn = document.getElementById('selector-close-btn');
-  const modal = document.getElementById('note-selector-modal');
-  if (closeBtn && modal) {
-    closeBtn.addEventListener('click', () => {
-      modal.classList.remove('visible');
+  const modal = document.getElementById('note-selector-modal') as HTMLDialogElement | null;
+  if (modal) {
+    closeBtn?.addEventListener('click', () => modal.close());
+    closeOnBackdrop(modal);
+    modal.addEventListener('close', () => {
+      const cell = eng.selectedCell;
+      if (cell) focusCell(cell.string, cell.measure, cell.step);
     });
   }
 

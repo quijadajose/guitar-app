@@ -1,0 +1,315 @@
+/* Componentes compartidos: botón, control segmentado, estado vacío y aviso. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: 700 var(--text-sm)/1.2 var(--font-family);
+  cursor: pointer;
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-block {
+  width: 100%;
+  min-height: var(--control-h-lg);
+  font-size: var(--text-md);
+}
+
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.segmented label {
+  position: relative;
+  cursor: pointer;
+}
+
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: grid;
+  place-items: center;
+  min-height: var(--control-h);
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.segmented input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.empty {
+  padding: var(--space-3) 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.toast {
+  position: fixed;
+  bottom: var(--space-5);
+  left: 50%;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  transform: translateX(-50%);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  font-size: var(--text-sm);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+/* Modal de publicar */
+.publish-card {
+  max-width: 480px;
+}
+
+.publish-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.publish-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 0;
+}
+
+.publish-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.field-input {
+  width: 100%;
+  margin-bottom: var(--space-2);
+}
+
+.field-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.field-check input {
+  width: 18px;
+  height: 18px;
+}
+
+.publish-warning {
+  margin: 0 0 10px;
+  font-size: var(--text-xs);
+  color: var(--danger);
+}
+
+.publish-status {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: var(--text-xs);
+}
+
+.publish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.publish-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Diálogos a pantalla completa: la clase da el aspecto, <dialog> el foco y Esc */
+dialog.audio-extract-modal-overlay,
+dialog.performance-modal-overlay,
+dialog.modal-overlay {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: var(--text);
+}
+
+dialog.audio-extract-modal-overlay:not([open]),
+dialog.performance-modal-overlay:not([open]),
+dialog.modal-overlay:not([open]),
+dialog.note-selector-modal:not([open]) {
+  display: none;
+}
+
+dialog.audio-extract-modal-overlay[open],
+dialog.performance-modal-overlay[open],
+dialog.modal-overlay[open],
+dialog.note-selector-modal[open] {
+  display: flex;
+}
+
+dialog.note-selector-modal {
+  right: auto;
+  bottom: auto;
+  max-height: calc(100dvh - 16px);
+  margin: 0;
+  overflow-y: auto;
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: transparent;
+}
+
+.settings-dialog::backdrop {
+  background: rgba(5, 6, 8, 0.6);
+}
+
+[tabindex="-1"]:focus-visible:is(h1, h2, section, div.menu-panel) {
+  outline: none;
+}
+
+[role="button"]:focus-visible,
+[role="slider"]:focus-visible,
+.editor-chord-lane:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.editor-chord-lane:focus-visible .chord-lane-track::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: var(--cursor-left, 0px);
+  width: 96px;
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+}
+
+button.grid-chord-block {
+  border: 0;
+}
+
+/* Objetivos táctiles de 44 px */
+@media (pointer: coarse) {
+  .speed-step-btn,
+  .selector-close-btn,
+  .fret-select-btn,
+  .finger-select-btn,
+  .duration-select-btn,
+  .extract-close-btn,
+  .modal-close-btn,
+  .player-menu-close,
+  .song-picker-delete-btn,
+  .song-picker-like,
+  .diff-chip,
+  .editor-bpm-step,
+  .editor-mode-btn,
+  .hud-loop-toggle-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+.vs-input,
+.field-input,
+.extract-select,
+.editor-text-input,
+.editor-preset-select,
+.player-field input {
+  border-color: var(--line-control);
+}

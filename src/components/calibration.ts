@@ -216,7 +216,7 @@ export class SessionCalibrator {
     if (this.counterEl) this.counterEl.textContent = `${step}/${total}`;
 
     if (prompt.kind === 'chord') {
-      if (this.titleEl) this.titleEl.textContent = 'Toca los acordes antes de comenzar la canción';
+      if (this.titleEl) this.titleEl.textContent = 'Tocá los acordes antes de comenzar la canción';
       if (this.hintEl) this.hintEl.textContent = 'Un rasgueo claro. Así escuchamos cómo suena tu guitarra hoy.';
       if (this.nameEl) this.nameEl.textContent = prompt.name;
       this.paintNut(CHORD_NUT[prompt.name] ?? []);
@@ -252,7 +252,7 @@ export class SessionCalibrator {
       circle.setAttribute('cx', String(d.cx));
       circle.setAttribute('cy', String(d.cy));
       circle.setAttribute('r', '7');
-      circle.setAttribute('fill', d.color);
+      circle.style.fill = d.color;
       this.svgEl.appendChild(circle);
     }
   }

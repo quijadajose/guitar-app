@@ -91,6 +91,20 @@ export function removeLibrarySong(id: string): void {
   writeLibrary(loadLibrary().filter(item => item.id !== id));
 }
 
+/** Quita una canción y devuelve cómo deshacerlo, en la misma posición. */
+export function removeWithUndo(id: string): () => void {
+  const before = loadLibrary();
+  const index = before.findIndex(item => item.id === id);
+  if (index < 0) return () => {};
+  const removed = before[index];
+  removeLibrarySong(id);
+  return () => {
+    const list = loadLibrary().filter(item => item.id !== id);
+    list.splice(index, 0, removed);
+    writeLibrary(list);
+  };
+}
+
 export function clearLibrary(): void {
   writeLibrary([]);
 }

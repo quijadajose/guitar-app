@@ -1,3 +1,4 @@
+import { chordLessons } from '../songs/chordLessons';
 import { safeGet, safeSet } from '../storage';
 import type { SongProject, LegacySongProject, EditorChord } from '../types/editor.types';
 import { lastContentStepIndex } from '../rhythm';
@@ -96,6 +97,7 @@ export class SongEditor {
     fur_elise: furEliseSong,
     coco_recuerdame: cocoVideoSong,
     ...videoSongs,
+    ...chordLessons,
     empty_notes: {
       title: 'Nueva Melodía',
       section: 'Sección 1',
@@ -143,7 +145,6 @@ export class SongEditor {
         const parsed = sanitizeSongProject(JSON.parse(saved));
         if (!parsed) throw new Error('invalid song');
         this.currentSong = parsed;
-        this.currentSong.mode = 'notes';
         this.currentLibraryId = getEditorSongId();
         this.updateToolbarUI();
       } else {
@@ -200,8 +201,10 @@ export class SongEditor {
     document.querySelector('.editor-grid-scroll-area')?.classList.toggle('is-chords', chords);
     document.getElementById('view-editor')?.classList.toggle('is-chord-mode', chords);
     const hint = document.querySelector('.editor-hint span');
-    if (hint && !chords) {
-      hint.textContent = 'Haz clic en un pulso (cada celda es una semicorchea). En la nota elegí 1/16, 1/8, 1/4 o 1/2. Notas en la misma columna = a la vez.';
+    if (hint) {
+      hint.textContent = chords
+        ? 'Tocá un pulso para poner un acorde. Tocá un acorde para escucharlo, cambiarlo o quitarlo.'
+        : 'Hacé clic en un pulso (cada celda es una semicorchea). En la nota elegí 1/16, 1/8, 1/4 o 1/2. Notas en la misma columna = a la vez.';
     }
   }
 

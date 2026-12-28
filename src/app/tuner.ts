@@ -1,9 +1,16 @@
+import { queueGameplaySong } from '../screens';
+import { soundProbeSong } from '../songs/soundProbe';
 import { guitarAudio } from '../audio/audioEngine';
 import { tunerMotion } from '../components/tunerMotion';
 import { cloneTemplate, slot } from '../dom';
 import type { GuitarApp } from '../app';
 
 export function setupTuner(eng: GuitarApp): void {
+  document.getElementById('tuner-probe-btn')?.addEventListener('click', () => {
+    queueGameplaySong(soundProbeSong);
+    eng.switchScreen('notes');
+  });
+
   const pegButtons = document.querySelectorAll<HTMLElement>('.tuner-peg-badge');
   const tunerContinueBtn = document.getElementById('tuner-continue-btn');
   const btnEnableMic = document.getElementById('tuner-btn-enable-mic');
@@ -124,7 +131,7 @@ export function resetTunerActiveState(eng: GuitarApp): void {
 
   const tunerPromptText = document.getElementById('tuner-prompt-text');
   if (tunerPromptText && eng.tunedStrings.size < 6) {
-    tunerPromptText.textContent = 'Toca una cuerda para afinar';
+    tunerPromptText.textContent = 'Tocá una cuerda para afinar';
   }
 
   const tunerCentsLabel = document.getElementById('tuner-cents-label');
@@ -243,7 +250,7 @@ export async function startTunerMicrophone(eng: GuitarApp): Promise<boolean> {
     if (micOverlay) micOverlay.classList.add('hidden');
     const tunerPromptText = document.getElementById('tuner-prompt-text');
     if (tunerPromptText && eng.tunedStrings.size < 6) {
-      tunerPromptText.textContent = 'Toca una cuerda para afinar';
+      tunerPromptText.textContent = 'Tocá una cuerda para afinar';
     }
     return true;
   }

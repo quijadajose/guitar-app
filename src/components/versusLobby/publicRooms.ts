@@ -24,7 +24,7 @@ export async function refreshPublicRooms(eng: VersusLobby): Promise<void> {
     eng.renderPublicRooms();
   } catch {
     const empty = document.createElement('p');
-    empty.className = 'song-picker-empty';
+    empty.className = 'empty';
     empty.textContent = 'No se pudo cargar la lista de salas.';
     list.replaceChildren(empty);
   }
@@ -39,7 +39,7 @@ export function renderPublicRooms(eng: VersusLobby): void {
   const rooms = eng.publicRooms.filter((room) => room.mode === eng.selectedMode && room.song_id === eng.selectedSongId);
   if (rooms.length === 0) {
     const empty = document.createElement('p');
-    empty.className = 'song-picker-empty';
+    empty.className = 'empty';
     empty.textContent = 'No hay salas públicas con ese modo y esa canción.';
     list.append(empty);
     return;

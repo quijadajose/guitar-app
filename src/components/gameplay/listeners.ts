@@ -53,6 +53,25 @@ export function setupScrubbingListeners(eng: GameplayEngine): void {
       handleSeek(e);
     });
 
+    const announce = (): void => {
+      const percent = Math.round(eng.progress * 100);
+      track.setAttribute('aria-valuenow', String(percent));
+      track.setAttribute('aria-valuetext', `${Math.round(eng.currentTime)} de ${Math.round(eng.songDuration)} segundos`);
+    };
+    track.addEventListener('focus', announce);
+    track.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 0.1 : 0.02;
+      if (e.key === 'ArrowLeft') eng.seekTo(eng.progress - step);
+      else if (e.key === 'ArrowRight') eng.seekTo(eng.progress + step);
+      else if (e.key === 'Home') eng.seekTo(0);
+      else if (e.key === 'End') eng.seekTo(1);
+      else if (e.key === '[' || e.key === ']') eng.setLoopPoint(eng.progress);
+      else if (e.key === 'Delete') eng.clearLoopRegion();
+      else return;
+      e.preventDefault();
+      announce();
+    });
+
     track.addEventListener('dblclick', (e) => {
       e.preventDefault();
       eng.clearLoopRegion();
@@ -233,8 +252,8 @@ export function setupHUDListeners(eng: GameplayEngine): void {
   const exitBtn = document.getElementById('perf-btn-exit');
   if (exitBtn) {
     exitBtn.addEventListener('click', () => {
-      const modal = document.getElementById('performance-results-modal');
-      if (modal) modal.style.display = 'none';
+      const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
+      modal?.close();
 
       goToScreen(eng.leaveGameplay());
     });

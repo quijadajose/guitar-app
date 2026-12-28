@@ -9,18 +9,18 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="/manifest.webmanifest">
   <title>App de guitarra</title>
-  <meta name="description" content="App de guitarra: afina, practica acordes, toca lecciones y crea las tuyas para exportar.">
+  <meta name="description" content="App de guitarra: afiná, practicá acordes, tocá lecciones y creá las tuyas para exportar.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="App de guitarra">
   <meta property="og:title" content="App de guitarra">
-  <meta property="og:description" content="Afina, practica acordes, toca lecciones y crea las tuyas.">
+  <meta property="og:description" content="Afiná, practicá acordes, tocá lecciones y creá las tuyas.">
   <meta property="og:url" content="https://quijadajose.github.io/guitar-app/">
   <meta property="og:image" content="https://quijadajose.github.io/guitar-app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="App de guitarra">
-  <meta name="twitter:description" content="Afina, practica acordes, toca lecciones y crea las tuyas.">
+  <meta name="twitter:description" content="Afiná, practicá acordes, tocá lecciones y creá las tuyas.">
   <meta name="twitter:image" content="https://quijadajose.github.io/guitar-app/og.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -35,25 +35,6 @@
   <!-- Stylesheets -->
 </head>
 <body>
-  <svg class="note-shapes" width="0" height="0" aria-hidden="true" focusable="false">
-    <symbol id="note-quarter" viewBox="0 0 36 72">
-      <ellipse cx="13" cy="58" rx="11" ry="7.2" transform="rotate(-26 13 58)"/>
-      <rect x="21.2" y="6" width="3.1" height="52"/>
-    </symbol>
-    <symbol id="note-eighth" viewBox="0 0 52 72">
-      <ellipse cx="13" cy="58" rx="11" ry="7.2" transform="rotate(-26 13 58)"/>
-      <rect x="21.2" y="6" width="3.1" height="52"/>
-      <path d="M24.3 7.2c14 6 20 16 16 26-8-6-14-6-16-2 0-8 0-16 0-24z"/>
-    </symbol>
-    <symbol id="note-beamed" viewBox="0 0 70 72">
-      <ellipse cx="13" cy="58" rx="11" ry="7.2" transform="rotate(-26 13 58)"/>
-      <ellipse cx="45" cy="50" rx="11" ry="7.2" transform="rotate(-26 45 50)"/>
-      <rect x="21.2" y="14" width="3.1" height="44"/>
-      <rect x="53.2" y="8" width="3.1" height="42"/>
-      <polygon points="21.2,14 56.3,8 56.3,13.2 21.2,19.2"/>
-    </symbol>
-  </svg>
-
   <div class="player-gate" id="player-gate" hidden>
     <p class="wordmark">guitar</p>
     <div class="player-gate-body">
@@ -100,8 +81,29 @@
 
   <!-- Master Application Container -->
   <main class="app-container" id="guitar-app">
+    <nav class="app-nav" aria-label="Principal">
+      <button class="app-nav-item" type="button" data-target="songs">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+        <span>Tocar</span>
+      </button>
+      <button class="app-nav-item" type="button" data-target="tuner">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v8M5 20a8 8 0 0114 0M4 12h2M18 12h2M7 6.5l1.4 1.4M17 6.5l-1.4 1.4"/></svg>
+        <span>Afinar</span>
+      </button>
+      <button class="app-nav-item" type="button" data-target="editor">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>
+        <span>Crear</span>
+      </button>
+      <button class="app-nav-item" type="button" data-target="vs">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>
+        <span>Duelo</span>
+      </button>
+    </nav>
     <div class="app-chrome">
       <button class="btn-fullscreen" id="editor-tour-btn" type="button" aria-label="Guía" title="Recorrido de cómo usar el editor">?</button>
+      <button class="btn-fullscreen" type="button" data-open-settings aria-label="Ajustes" title="Ajustes" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      </button>
       <button class="btn-fullscreen" id="btn-fullscreen" type="button" aria-label="Pantalla completa">
         <svg class="fs-icon fs-enter" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>
@@ -125,8 +127,8 @@
           <p class="editor-clear-confirm-text">Tu cuenta se elimina en 14 días si no volvés a iniciar sesión. Si entrás antes, se puede restaurar.</p>
         </div>
         <div class="extract-card-footer">
-          <button class="extract-btn-cancel" type="button" data-delete-cancel>Cancelar</button>
-          <button class="editor-clear-confirm-action" type="button" data-delete-confirm>Sí, borrar</button>
+          <button class="btn btn-secondary" type="button" data-delete-cancel>Cancelar</button>
+          <button class="btn btn-danger" type="button" data-delete-confirm>Sí, borrar</button>
         </div>
       </div>
     </dialog>
@@ -156,190 +158,37 @@
     <!-- Main Viewport for Screens -->
     <div class="views-viewport" id="viewport">
 
-      <!-- ===================================================================
-           PANTALLA 0: MENÚ PRINCIPAL (HUB SELECCIÓN DE MODO)
-           =================================================================== -->
-      <section class="screen-view view-active" id="view-menu" aria-label="Inicio">
-        <div class="note-field" aria-hidden="true">
-          <svg class="float-note n1"><use href="#note-quarter"/></svg>
-          <svg class="float-note n2"><use href="#note-eighth"/></svg>
-          <svg class="float-note n3"><use href="#note-quarter"/></svg>
-          <svg class="float-note n4"><use href="#note-beamed"/></svg>
-          <svg class="float-note n5"><use href="#note-eighth"/></svg>
-          <svg class="float-note n6"><use href="#note-quarter"/></svg>
-          <svg class="float-note n7"><use href="#note-eighth"/></svg>
-          <svg class="float-note n8"><use href="#note-beamed"/></svg>
-        </div>
-        <p class="wordmark">guitar</p>
-        <div class="menu-panel" data-tetra-panel="root">
-          <header>
-            <p class="hub-kicker">Inicio</p>
-            <h1 class="menu-title">¿Qué tocamos hoy?</h1>
-          </header>
-          <nav class="menu-grid" aria-label="Menú principal">
-            <button class="menu-card is-primary" type="button" data-tetra-open="play">
-              <span class="menu-card-top"><span>01</span><span>Un jugador</span></span>
-              <span class="strings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b>0</b><b>2</b><b>3</b><b>0</b><b>2</b><b>3</b></span>
-              <span class="menu-card-bottom">
-                <span>
-                  <span class="menu-card-title">Tocar</span>
-                  <span class="menu-card-desc">Afiná y tocá lecciones</span>
-                </span>
-                <span class="menu-card-go">Empezar <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-              </span>
-            </button>
-            <div class="menu-side">
-            <button class="menu-card" type="button" data-tetra-open="create">
-              <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span>
-              <span class="menu-card-copy">
-                <span class="menu-card-num">02</span>
-                <span class="menu-card-title">Crear</span>
-                <span class="menu-card-desc">Escribí tus propias lecciones</span>
-              </span>
-              <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-            <button class="menu-card" type="button" data-tetra-open="versus" data-multiplayer hidden>
-              <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg></span>
-              <span class="menu-card-copy">
-                <span class="menu-card-num">03</span>
-                <span class="menu-card-title">Versus</span>
-                <span class="menu-card-desc">Duelo en tiempo real</span>
-              </span>
-              <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-            <button class="menu-card" type="button" data-tetra-open="config">
-              <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
-              <span class="menu-card-copy">
-                <span class="menu-card-num">04</span>
-                <span class="menu-card-title">Config</span>
-                <span class="menu-card-desc">Cómo se ve la lección</span>
-              </span>
-              <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-            </div>
-          </nav>
-        </div>
-
-        <div class="menu-panel is-sub" data-tetra-panel="play" hidden>
-          <button class="menu-back" type="button" data-tetra-open="root"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button>
-          <header>
-            <p class="hub-kicker">Tocar</p>
-            <h1 class="menu-title">Afinar o tocar</h1>
-          </header>
-          <nav class="menu-list" aria-label="Tocar">
-            <button class="menu-card" type="button" data-nav="tuner">
-              <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v8M5 20a8 8 0 0114 0M4 12h2M18 12h2M7 6.5l1.4 1.4M17 6.5l-1.4 1.4"/></svg></span>
-              <span class="menu-card-copy">
-                <span class="menu-card-title">Afinar</span>
-                <span class="menu-card-desc">Seis cuerdas, Hz y cents</span>
-              </span>
-              <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-            <button class="menu-card" type="button" id="btn-pitch-lab">
-              <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l3-8 4 16 3-8h5"/></svg></span>
-              <span class="menu-card-copy">
-                <span class="menu-card-title">Modo debug</span>
-                <span class="menu-card-desc">Probar detección cuerda por cuerda</span>
-              </span>
-            </button>
-            <button class="menu-card" type="button" data-nav="songs">
-              <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></span>
-              <span class="menu-card-copy">
-                <span class="menu-card-title">Tocar</span>
-                <span class="menu-card-desc">Cuerdas o acordes, elegí la canción</span>
-              </span>
-              <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </nav>
-        </div>
-
-        <div class="menu-panel is-sub" data-tetra-panel="create" hidden>
-          <button class="menu-back" type="button" data-tetra-open="root"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button>
-          <header>
-            <p class="hub-kicker">Crear</p>
-            <h1 class="menu-title">Tus lecciones</h1>
-          </header>
-          <nav class="menu-list" aria-label="Crear">
-            <button class="menu-card" type="button" data-nav="editor">
-              <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span>
-              <span class="menu-card-copy">
-                <span class="menu-card-title">Editor de lecciones</span>
-                <span class="menu-card-desc">Tablatura, prueba y exportar JSON</span>
-              </span>
-              <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </nav>
-        </div>
-
-        <div class="menu-panel is-sub" data-tetra-panel="versus" hidden>
-          <button class="menu-back" type="button" data-tetra-open="root"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button>
-          <header>
-            <p class="hub-kicker">Versus</p>
-            <h1 class="menu-title">Duelo</h1>
-          </header>
-          <nav class="menu-list" aria-label="Versus">
-            <button class="menu-card" type="button" data-nav="vs">
-              <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg></span>
-              <span class="menu-card-copy">
-                <span class="menu-card-title">Modo versus</span>
-                <span class="menu-card-desc">Creá una sala o entrá con el enlace</span>
-              </span>
-              <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </nav>
-        </div>
-
-        <div class="menu-panel is-sub" data-tetra-panel="config" hidden>
-          <button class="menu-back" type="button" data-tetra-open="root"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</button>
-          <header>
-            <p class="hub-kicker">Config</p>
-            <h1 class="menu-title">Ajustes</h1>
-          </header>
-          <nav class="menu-list" aria-label="Config">
-            <button class="menu-card" type="button" id="btn-notation-settings">
-              <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
-              <span class="menu-card-copy">
-                <span class="menu-card-title">Vista al tocar</span>
-                <span class="menu-card-desc">Mástil o partitura</span>
-              </span>
-              <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </nav>
-        </div>
-      </section>
-
-      <section class="screen-view view-hidden" id="view-songs" aria-label="Elegir canción">
-        <button class="btn-back-menu" data-target="menu" type="button" title="Volver al menú">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-          </svg>
-          <span>Menú</span>
-        </button>
+      <section class="screen-view view-active" id="view-songs" aria-label="Elegir canción">
         <div class="song-picker">
           <header class="song-picker-header">
-            <p class="hub-kicker">Tocar</p>
             <h1 class="song-picker-title">Elegí una canción</h1>
-            <p class="hub-lead">Lecciones oficiales, tus creaciones locales y canciones de la comunidad.</p>
           </header>
 
-          <div class="song-picker-tabs" id="play-kind-tabs" role="tablist" aria-label="Tipo de lección">
-            <button type="button" class="song-tab-btn active" data-kind="notes">Cuerdas</button>
-            <button type="button" class="song-tab-btn" data-kind="chords">Acordes</button>
-          </div>
+          <button type="button" class="continue-card" id="continue-card" hidden>
+            <span>
+              <span class="continue-label">Seguir donde quedaste</span>
+              <span class="continue-title" data-continue-title></span>
+            </span>
+            <span class="btn btn-primary" aria-hidden="true">Abrir</span>
+          </button>
 
-          <div class="song-picker-tabs" id="song-category-tabs" role="tablist">
-            <button type="button" class="song-tab-btn active" data-tab="lessons">Lecciones</button>
-            <button type="button" class="song-tab-btn" data-tab="yours">Tus Canciones</button>
-            <button type="button" class="song-tab-btn" data-tab="community" data-supabase>Comunidad</button>
-          </div>
-
-          <button type="button" class="song-create-btn" data-nav="editor">Crear o subir canción</button>
-
-          <!-- Barra de Filtros y Búsqueda para Comunidad (oculta por defecto) -->
-          <div class="community-filter-bar" id="community-filter-bar" hidden>
-            <div class="community-search-wrap">
-              <input type="text" id="community-search-input" class="community-search-input" placeholder="Buscar por título o artista...">
+          <div class="library-filters">
+            <div class="song-picker-tabs" id="play-kind-tabs" role="group" aria-label="Tipo de lección">
+              <button type="button" class="song-tab-btn active" data-kind="notes">Cuerdas</button>
+              <button type="button" class="song-tab-btn" data-kind="chords">Acordes</button>
             </div>
+
+            <div class="song-picker-tabs" id="song-category-tabs" role="group" aria-label="Origen">
+              <button type="button" class="song-tab-btn active" data-tab="lessons">Lecciones</button>
+              <button type="button" class="song-tab-btn" data-tab="yours">Mías</button>
+              <button type="button" class="song-tab-btn" data-tab="community" data-supabase>Comunidad</button>
+            </div>
+          </div>
+
+          <input type="search" id="community-search-input" class="community-search-input" placeholder="Buscar por título…" aria-label="Buscar canciones">
+
+          <!-- Filtro de dificultad: solo las canciones de la comunidad la traen -->
+          <div class="community-filter-bar" id="community-filter-bar" hidden>
             <div class="community-difficulty-chips" id="community-difficulty-chips">
               <button type="button" class="diff-chip active" data-diff="all">Todas</button>
               <button type="button" class="diff-chip" data-diff="easy">Fácil</button>
@@ -366,16 +215,16 @@
            =================================================================== -->
       <section class="screen-view view-hidden" id="view-vs" aria-label="Modo Versus Online">
         <div class="vs-container">
-          <button class="btn-back-menu" data-target="menu" type="button" title="Volver al menú">
+          <button class="btn-back-menu" data-target="menu" type="button" title="Volver">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-            <span>Menú</span>
+            <span>Volver</span>
           </button>
-          <div id="vs-status-msg" class="vs-status-box" hidden></div>
+          <div id="vs-status-msg" aria-live="polite" class="vs-status-box" hidden></div>
 
           <div id="vs-room-creation">
             <div id="vs-step-how" class="menu-list">
               <header>
-                <p class="hub-kicker">Versus</p>
+                <p class="hub-kicker">Duelo</p>
                 <h1 class="song-picker-title">¿Cómo juegan?</h1>
               </header>
             <button class="menu-card" type="button" data-vs-path="local">
@@ -386,7 +235,7 @@
               </span>
               <svg class="menu-card-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-            <button class="menu-card" type="button" data-vs-path="online">
+            <button class="menu-card" type="button" data-vs-path="online" data-multiplayer hidden>
               <span class="menu-card-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span>
               <span class="menu-card-copy">
                 <span class="menu-card-title">En línea</span>
@@ -404,12 +253,12 @@
                   <p class="hub-lead">Elegí el modo y la canción. Se turnan en el mismo aparato.</p>
                 </header>
 
-                <div class="song-picker-tabs" role="tablist" aria-label="Modo de duelo">
+                <div class="song-picker-tabs" role="group" aria-label="Modo de duelo">
                   <button type="button" class="song-tab-btn active" data-local-mode="classic">Clásico</button>
                   <button type="button" class="song-tab-btn" data-local-mode="sudden_death">Muerte súbita</button>
                   <button type="button" class="song-tab-btn" data-local-mode="face_off">Ataques</button>
                 </div>
-                <div class="song-picker-tabs" role="tablist" aria-label="Canción">
+                <div class="song-picker-tabs" role="group" aria-label="Canción">
                   <button type="button" class="song-tab-btn active" data-local-song="sultans_swing">Melodía</button>
                   <button type="button" class="song-tab-btn" data-local-song="fur_elise">Für Elise</button>
                   <button type="button" class="song-tab-btn" data-local-song="chords_progression">Acordes</button>
@@ -433,13 +282,13 @@
                 <div class="vs-online-grid">
                   <aside class="vs-panel vs-filters">
                     <span class="vs-field-label">Modo</span>
-                    <div class="song-picker-tabs" role="tablist" aria-label="Modo de duelo">
+                    <div class="song-picker-tabs" role="group" aria-label="Modo de duelo">
                       <button type="button" class="song-tab-btn active" data-mode="classic">Clásico</button>
                       <button type="button" class="song-tab-btn" data-mode="sudden_death">Muerte súbita</button>
                       <button type="button" class="song-tab-btn" data-mode="face_off">Ataques</button>
                     </div>
                     <span class="vs-field-label">Canción</span>
-                    <div class="song-picker-tabs" role="tablist" aria-label="Canción">
+                    <div class="song-picker-tabs" role="group" aria-label="Canción">
                       <button type="button" class="song-tab-btn active" data-song="sultans_swing">Melodía</button>
                       <button type="button" class="song-tab-btn" data-song="fur_elise">Für Elise</button>
                       <button type="button" class="song-tab-btn" data-song="chords_progression">Acordes</button>
@@ -489,12 +338,12 @@
 
             <section class="vs-room-col vs-room-config">
               <p class="hub-kicker">Partida</p>
-              <div class="song-picker-tabs" role="tablist" aria-label="Modo de la sala">
+              <div class="song-picker-tabs" role="group" aria-label="Modo de la sala">
                 <button type="button" class="song-tab-btn" data-room-mode="classic">Clásico</button>
                 <button type="button" class="song-tab-btn" data-room-mode="sudden_death">Muerte súbita</button>
                 <button type="button" class="song-tab-btn" data-room-mode="face_off">Ataques</button>
               </div>
-              <div class="song-picker-tabs" role="tablist" aria-label="Canción de la sala">
+              <div class="song-picker-tabs" role="group" aria-label="Canción de la sala">
                 <button type="button" class="song-tab-btn" data-room-song="sultans_swing">Melodía</button>
                 <button type="button" class="song-tab-btn" data-room-song="fur_elise">Für Elise</button>
                 <button type="button" class="song-tab-btn" data-room-song="chords_progression">Acordes</button>
@@ -525,10 +374,6 @@
            PANTALLA 1: AFINADOR (GUITAR TUNER)
            =================================================================== -->
       <section class="screen-view view-hidden" id="view-tuner" aria-label="Afinador de Guitarra">
-        <button class="btn-back-menu" data-target="menu" title="Volver al Menú Principal">
-          <svg viewBox="0 0 24 24"><path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Menú
-        </button>
         <div class="tuner-debug-panel" id="tuner-debug-panel" hidden>
           <p class="tuner-debug-title">Micrófono</p>
           <p id="tuner-debug-live">Sin datos</p>
@@ -551,7 +396,7 @@
 
         <div class="tuner-stage">
           <div class="tuner-complete-title" id="tuner-complete-title">¡Listo, está afinado!</div>
-          <div class="tuner-prompt-text" id="tuner-prompt-text">Activa el micrófono para comenzar</div>
+          <div class="tuner-prompt-text" id="tuner-prompt-text" aria-live="polite">Activá el micrófono para comenzar</div>
           <div class="tuner-pitch-label" id="tuner-pitch-label"></div>
 
           <div class="tuner-meter">
@@ -584,49 +429,50 @@
             <div class="tuner-meter-scale" aria-hidden="true"><span>grave</span><span>afinada</span><span>agudo</span></div>
           </div>
 
-          <div class="tuner-cents-label" id="tuner-cents-label">En espera de sonido...</div>
+          <div class="tuner-cents-label" id="tuner-cents-label" aria-live="polite">En espera de sonido...</div>
 
           <div class="tuner-pegs">
             <div class="tuner-note-slot">
               <div class="tuner-peg-check" id="tuner-check-6" title="Cuerda 6 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="6" aria-label="Cuerda 6, Mi grave">E</button>
+              <button class="tuner-peg-badge" data-peg="6" aria-label="Cuerda 6, Mi grave"><span data-string-name="6">Mi</span></button>
             </div>
             <div class="tuner-note-slot">
               <div class="tuner-peg-check" id="tuner-check-5" title="Cuerda 5 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="5" aria-label="Cuerda 5, La">A</button>
+              <button class="tuner-peg-badge" data-peg="5" aria-label="Cuerda 5, La"><span data-string-name="5">La</span></button>
             </div>
             <div class="tuner-note-slot">
               <div class="tuner-peg-check" id="tuner-check-4" title="Cuerda 4 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="4" aria-label="Cuerda 4, Re">D</button>
+              <button class="tuner-peg-badge" data-peg="4" aria-label="Cuerda 4, Re"><span data-string-name="4">Re</span></button>
             </div>
             <div class="tuner-note-slot">
               <div class="tuner-peg-check" id="tuner-check-3" title="Cuerda 3 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="3" aria-label="Cuerda 3, Sol">G</button>
+              <button class="tuner-peg-badge" data-peg="3" aria-label="Cuerda 3, Sol"><span data-string-name="3">Sol</span></button>
             </div>
             <div class="tuner-note-slot">
               <div class="tuner-peg-check" id="tuner-check-2" title="Cuerda 2 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="2" aria-label="Cuerda 2, Si">B</button>
+              <button class="tuner-peg-badge" data-peg="2" aria-label="Cuerda 2, Si"><span data-string-name="2">Si</span></button>
             </div>
             <div class="tuner-note-slot">
               <div class="tuner-peg-check" id="tuner-check-1" title="Cuerda 1 afinada">
                 <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
               </div>
-              <button class="tuner-peg-badge" data-peg="1" aria-label="Cuerda 1, Mi agudo">E</button>
+              <button class="tuner-peg-badge" data-peg="1" aria-label="Cuerda 1, Mi agudo"><span data-string-name="1">Mi</span></button>
             </div>
           </div>
 
           <div class="tuner-actions">
-            <button class="btn-skip" id="tuner-skip-btn">Omitir</button>
+            <button class="btn btn-secondary" type="button" id="tuner-probe-btn">Prueba de sonido</button>
+            <button class="btn-skip" id="tuner-skip-btn">Ir a las canciones</button>
             <button class="tuner-continue-btn" id="tuner-continue-btn">Continuar</button>
           </div>
         </div>
@@ -649,24 +495,24 @@
             <stop offset="100%" stop-color="#7a828d"/>
           </linearGradient>
           <linearGradient id="tip-index-{{variant}}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#f59e0b"/>
-            <stop offset="60%" stop-color="#d97706"/>
-            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            <stop offset="0%" style="stop-color: var(--finger-1)"/>
+            <stop offset="60%" style="stop-color: var(--finger-1-deep)"/>
+            <stop offset="100%" style="stop-color: var(--finger-1)" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="tip-middle-{{variant}}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#d916bb"/>
-            <stop offset="60%" stop-color="#930ea3"/>
-            <stop offset="100%" stop-color="#d916bb" stop-opacity="0"/>
+            <stop offset="0%" style="stop-color: var(--finger-2)"/>
+            <stop offset="60%" style="stop-color: var(--finger-2-deep)"/>
+            <stop offset="100%" style="stop-color: var(--finger-2)" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="tip-ring-{{variant}}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#00c8f5"/>
-            <stop offset="60%" stop-color="#0284c7"/>
-            <stop offset="100%" stop-color="#00c8f5" stop-opacity="0"/>
+            <stop offset="0%" style="stop-color: var(--finger-3)"/>
+            <stop offset="60%" style="stop-color: var(--finger-3-deep)"/>
+            <stop offset="100%" style="stop-color: var(--finger-3)" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="tip-pinky-{{variant}}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#f87157"/>
-            <stop offset="60%" stop-color="#dc2626"/>
-            <stop offset="100%" stop-color="#f87157" stop-opacity="0"/>
+            <stop offset="0%" style="stop-color: var(--finger-4)"/>
+            <stop offset="60%" style="stop-color: var(--finger-4-deep)"/>
+            <stop offset="100%" style="stop-color: var(--finger-4)" stop-opacity="0"/>
           </linearGradient>
           <radialGradient id="palm-shadow-{{variant}}" cx="50%" cy="65%" r="45%">
             <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
@@ -772,7 +618,7 @@
         </svg>
       </button>
 
-      <div class="timeline-track-area" title="Clic: ir a ese punto. Arrastra los paréntesis ( ) para repetir un tramo. Doble clic: quitar bucle.">
+      <div class="timeline-track-area" role="slider" tabindex="0" aria-label="Posición en la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Flechas: avanzar o retroceder. [ y ]: marcar el tramo en bucle. Clic: ir a ese punto. Arrastrá los paréntesis ( ) para repetir un tramo. Doble clic: quitar bucle.">
         <div class="timeline-progress-green progress-fill"></div>
         <div class="timeline-playhead"></div>
         <div class="timeline-loop-region" hidden>
@@ -783,7 +629,7 @@
       </div>
     </div>
 
-    <div class="finger-legend-icon" title="Ver código de colores de dedos">
+    <div class="finger-legend-icon" role="button" tabindex="0" aria-label="Ver código de colores de dedos" title="Ver código de colores de dedos">
       <div data-mount="tpl-gameplay-glove" data-variant="{{variant}}"></div>
     </div>
   </footer>
@@ -835,7 +681,7 @@
           </div>
 
           <!-- Center: Mode Switcher (Práctica vs Interpretar) -->
-          <div class="hud-mode-pill" role="tablist" aria-label="Modo de ejecución">
+          <div class="hud-mode-pill" role="group" aria-label="Modo de ejecución">
             <button class="mode-tab-btn mode-btn-practice" data-session-mode="practice" title="Bucle y velocidad regulable">
               <span>Práctica</span>
             </button>
@@ -868,7 +714,7 @@
 
             <!-- Botón de Ataque / Trampas para Face-Off (Visible al cargar poder) -->
             <div class="hud-vs-attack-box" id="hud-vs-attack-box" hidden>
-              <button type="button" class="vs-attack-trigger-btn" id="vs-attack-trigger-btn" title="¡Lanza un ataque al rival! (Espacio o clic)" disabled>
+              <button type="button" class="vs-attack-trigger-btn" id="vs-attack-trigger-btn" title="¡Lanzá un ataque al rival! (Espacio o clic)" disabled>
                 <svg class="attack-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>
                 <span class="attack-label" id="vs-attack-btn-label">Cargando 0/10</span>
               </button>
@@ -900,12 +746,12 @@
 
         <div class="sheet-stage" id="sheet-stage">
           <ul class="sheet-string-legend" aria-label="Color de cada cuerda">
-            <li><i style="background:#f39c12"></i>1 <span data-string-name="1">Mi</span></li>
-            <li><i style="background:#00b4d8"></i>2 <span data-string-name="2">Si</span></li>
-            <li><i style="background:#d81b60"></i>3 <span data-string-name="3">Sol</span></li>
-            <li><i style="background:#8e44ad"></i>4 <span data-string-name="4">Re</span></li>
-            <li><i style="background:#12a36a"></i>5 <span data-string-name="5">La</span></li>
-            <li><i style="background:#e07a3d"></i>6 <span data-string-name="6">Mi</span></li>
+            <li><i style="background:var(--sheet-string-1)"></i>1 <span data-string-name="1">Mi</span></li>
+            <li><i style="background:var(--sheet-string-2)"></i>2 <span data-string-name="2">Si</span></li>
+            <li><i style="background:var(--sheet-string-3)"></i>3 <span data-string-name="3">Sol</span></li>
+            <li><i style="background:var(--sheet-string-4)"></i>4 <span data-string-name="4">Re</span></li>
+            <li><i style="background:var(--sheet-string-5)"></i>5 <span data-string-name="5">La</span></li>
+            <li><i style="background:var(--sheet-string-6)"></i>6 <span data-string-name="6">Mi</span></li>
           </ul>
           <div id="sheet-host"></div>
           <div class="sheet-transport">
@@ -950,7 +796,7 @@
           </div>
 
           <!-- Center: Mode Switcher (Práctica vs Interpretar) -->
-          <div class="hud-mode-pill" role="tablist" aria-label="Modo de ejecución">
+          <div class="hud-mode-pill" role="group" aria-label="Modo de ejecución">
             <button class="mode-tab-btn mode-btn-practice" data-session-mode="practice" title="Bucle y velocidad regulable">
               <span>Práctica</span>
             </button>
@@ -987,9 +833,9 @@
                 <line x1="18" y1="70" x2="140" y2="70" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
                 <line x1="18" y1="78" x2="140" y2="78" stroke="#883333" stroke-width="1.5"/>
 
-                <circle class="hud-finger-dot" cx="33" cy="28" r="4.5" fill="#f39c12"/>
-                <circle class="hud-finger-dot" cx="63" cy="56" r="4.5" fill="#00d2ff"/>
-                <circle class="hud-finger-dot" cx="63" cy="42" r="4.5" fill="#e024c3"/>
+                <circle class="hud-finger-dot" cx="33" cy="28" r="4.5" style="fill: var(--finger-1)"/>
+                <circle class="hud-finger-dot" cx="63" cy="56" r="4.5" style="fill: var(--finger-2)"/>
+                <circle class="hud-finger-dot" cx="63" cy="42" r="4.5" style="fill: var(--finger-3)"/>
               </svg>
             </div>
           </div>
@@ -1033,11 +879,6 @@
         <!-- Editor Top Toolbar -->
         <header class="editor-toolbar">
           <div class="editor-toolbar-left">
-            <button class="btn-back-menu" data-target="menu" title="Volver al Menú Principal">
-              <svg viewBox="0 0 24 24"><path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Menú
-            </button>
-
             <div class="editor-input-group">
               <label class="editor-input-label" for="editor-song-title">Título de Canción</label>
               <input type="text" id="editor-song-title" class="editor-text-input" value="Mi Canción" style="width: 160px;">
@@ -1057,6 +898,11 @@
             </div>
           </div>
 
+          <div class="editor-mode-toggle" role="group" aria-label="Tipo de canción">
+            <button type="button" class="editor-mode-btn" data-mode="notes">Notas</button>
+            <button type="button" class="editor-mode-btn" data-mode="chords">Acordes</button>
+          </div>
+
           <div class="editor-toolbar-right">
             <div class="editor-input-group">
               <label class="editor-input-label">Plantillas</label>
@@ -1064,6 +910,8 @@
                 <option value="" selected disabled>Sin plantillas</option>
               </select>
             </div>
+
+            <button class="editor-btn" id="editor-new-btn" type="button" title="Empezar una canción en blanco">Nueva</button>
 
             <button class="editor-btn editor-btn-extract" id="editor-audio-extract-btn" title="Cargar pista de video o audio">
               Cargar audio
@@ -1189,22 +1037,22 @@
           <div class="editor-grid-scroll-area">
             <!-- Strings Legend Column (Left) -->
             <div class="editor-strings-legend">
-              <div class="string-legend-cell"><span class="string-dot steel"></span> 1ª Mi (E4)</div>
-              <div class="string-legend-cell"><span class="string-dot steel"></span> 2ª Si (B3)</div>
-              <div class="string-legend-cell"><span class="string-dot steel"></span> 3ª Sol (G3)</div>
-              <div class="string-legend-cell"><span class="string-dot bronze"></span> 4ª Re (D3)</div>
-              <div class="string-legend-cell"><span class="string-dot bronze"></span> 5ª La (A2)</div>
-              <div class="string-legend-cell"><span class="string-dot bronze"></span> 6ª Mi (E2)</div>
+              <div class="string-legend-cell"><span class="string-dot steel"></span> 1ª <span data-string-name="1">Mi</span> (E4)</div>
+              <div class="string-legend-cell"><span class="string-dot steel"></span> 2ª <span data-string-name="2">Si</span> (B3)</div>
+              <div class="string-legend-cell"><span class="string-dot steel"></span> 3ª <span data-string-name="3">Sol</span> (G3)</div>
+              <div class="string-legend-cell"><span class="string-dot bronze"></span> 4ª <span data-string-name="4">Re</span> (D3)</div>
+              <div class="string-legend-cell"><span class="string-dot bronze"></span> 5ª <span data-string-name="5">La</span> (A2)</div>
+              <div class="string-legend-cell"><span class="string-dot bronze"></span> 6ª <span data-string-name="6">Mi</span> (E2)</div>
             </div>
 
             <!-- Beat Matrix Grid -->
-            <div class="editor-matrix-grid" id="editor-matrix-grid">
+            <div class="editor-matrix-grid" id="editor-matrix-grid" role="group" aria-label="Grilla de notas. Flechas para moverse, 0 a 9 para el traste, Suprimir para borrar, Enter para más opciones">
               <!-- Rendered via JS -->
               <div class="editor-playhead-line" id="editor-playhead-line" style="display: none;"></div>
             </div>
 
             <!-- Chord Lane (Shown in Chord Mode) -->
-            <div class="editor-chord-lane" id="editor-chord-lane">
+            <div class="editor-chord-lane" id="editor-chord-lane" tabindex="0" role="group" aria-label="Pista de acordes">
               <div class="chord-lane-track" id="chord-lane-track"></div>
             </div>
           </div>
@@ -1217,7 +1065,7 @@
         <!-- Editor Bottom Stats Bar -->
         <footer class="editor-bottom-bar">
           <div class="editor-hint">
-            <span>Haz clic en un pulso (cada celda es una semicorchea). En la nota elegí 1/16, 1/8, 1/4 o 1/2. Notas en la misma columna = a la vez.</span>
+            <span>Hacé clic en un pulso (cada celda es una semicorchea). En la nota elegí 1/16, 1/8, 1/4 o 1/2. Notas en la misma columna = a la vez.</span>
           </div>
 
           <div class="editor-stats-info">
@@ -1228,10 +1076,10 @@
         </footer>
 
         <!-- Note Selector Popover Modal -->
-        <div class="note-selector-modal" id="note-selector-modal">
+        <dialog class="note-selector-modal" id="note-selector-modal" aria-label="Configurar nota">
           <div class="selector-header">
             <span>Configurar Nota</span>
-            <button class="selector-close-btn" id="selector-close-btn">&times;</button>
+            <button class="selector-close-btn" id="selector-close-btn" type="button" aria-label="Cerrar">&times;</button>
           </div>
 
           <div class="editor-input-group">
@@ -1253,11 +1101,11 @@
           <div class="editor-input-group">
             <span class="selector-section-title">Dedo / Código de Color</span>
             <div class="finger-buttons-row">
-              <button class="finger-select-btn" data-finger="0" style="background: #6c757d;" title="0 - Al aire (Gris)">0</button>
-              <button class="finger-select-btn active" data-finger="1" style="background: #f39c12;" title="1 - Índice (Naranja)">1</button>
-              <button class="finger-select-btn" data-finger="2" style="background: #00d2ff;" title="2 - Medio (Celeste)">2</button>
-              <button class="finger-select-btn" data-finger="3" style="background: #e024c3;" title="3 - Anular (Magenta)">3</button>
-              <button class="finger-select-btn" data-finger="4" style="background: #8e44ad;" title="4 - Meñique (Violeta)">4</button>
+              <button class="finger-select-btn" data-finger="0" style="background: var(--finger-0); color: var(--on-finger-0);" title="0 - Al aire (Gris)">0</button>
+              <button class="finger-select-btn active" data-finger="1" style="background: var(--finger-1); color: var(--on-finger-1);" title="1 - Índice (Ámbar)">1</button>
+              <button class="finger-select-btn" data-finger="2" style="background: var(--finger-2); color: var(--on-finger-2);" title="2 - Medio (Azul)">2</button>
+              <button class="finger-select-btn" data-finger="3" style="background: var(--finger-3); color: var(--on-finger-3);" title="3 - Anular (Rosa)">3</button>
+              <button class="finger-select-btn" data-finger="4" style="background: var(--finger-4); color: var(--on-finger-4);" title="4 - Meñique (Violeta)">4</button>
             </div>
           </div>
 
@@ -1275,9 +1123,9 @@
             <button class="selector-delete-btn" id="selector-delete-btn">Eliminar</button>
             <button class="selector-apply-btn" id="selector-apply-btn">Colocar Nota</button>
           </div>
-        </div>
+        </dialog>
 
-        <div class="audio-extract-modal-overlay" id="editor-clear-confirm-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="editor-clear-confirm-title">
+        <dialog class="audio-extract-modal-overlay" id="editor-clear-confirm-modal" aria-labelledby="editor-clear-confirm-title">
           <div class="audio-extract-card editor-clear-confirm-card">
             <div class="extract-card-header">
               <h3 class="extract-card-title" id="editor-clear-confirm-title">¿Vaciar la pista?</h3>
@@ -1287,14 +1135,14 @@
               <p class="editor-clear-confirm-text">Se van a borrar todas las notas y acordes colocados. Esta acción no se puede deshacer.</p>
             </div>
             <div class="extract-card-footer">
-              <button class="extract-btn-cancel" id="editor-clear-confirm-cancel" type="button">Cancelar</button>
-              <button class="editor-clear-confirm-action" id="editor-clear-confirm-ok" type="button">Sí, limpiar todo</button>
+              <button class="btn btn-secondary" id="editor-clear-confirm-cancel" type="button" autofocus>Cancelar</button>
+              <button class="btn btn-danger" id="editor-clear-confirm-ok" type="button">Sí, limpiar todo</button>
             </div>
           </div>
-        </div>
+        </dialog>
 
         <!-- Audio/Video Extraction Modal -->
-        <div class="audio-extract-modal-overlay" id="audio-extract-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="extract-card-title">
+        <dialog class="audio-extract-modal-overlay" id="audio-extract-modal" aria-labelledby="extract-card-title">
           <div class="audio-extract-card">
             <div class="extract-card-header">
               <div class="extract-header-title-wrap">
@@ -1305,7 +1153,7 @@
             </div>
 
             <div class="extract-card-body">
-              <div class="extract-dropzone" id="extract-dropzone">
+              <div class="extract-dropzone" id="extract-dropzone" role="button" tabindex="0" autofocus>
                 <span class="extract-drop-icon-wrap" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1352,13 +1200,13 @@
             </div>
 
             <div class="extract-card-footer">
-              <button class="extract-btn-cancel" id="extract-btn-cancel" type="button">Cancelar</button>
-              <button class="extract-btn-action" id="extract-btn-confirm" type="button" disabled>
+              <button class="btn btn-secondary" id="extract-btn-cancel" type="button">Cancelar</button>
+              <button class="btn btn-primary" id="extract-btn-confirm" type="button" disabled>
                 Procesar
               </button>
             </div>
           </div>
-        </div>
+        </dialog>
 
       </section>
 
@@ -1372,25 +1220,25 @@
         <span>Pulgar (Apoyo detrás del mástil)</span>
       </div>
       <div class="finger-item">
-        <span class="finger-color-circle" style="background: #f39c12;"></span>
-        <span>Dedo 1 - Índice (Naranja)</span>
+        <span class="finger-color-circle" style="background: var(--finger-1);"></span>
+        <span>Dedo 1 - Índice (Ámbar)</span>
       </div>
       <div class="finger-item">
-        <span class="finger-color-circle" style="background: #00d2ff;"></span>
-        <span>Dedo 2 - Medio (Celeste)</span>
+        <span class="finger-color-circle" style="background: var(--finger-2);"></span>
+        <span>Dedo 2 - Medio (Azul)</span>
       </div>
       <div class="finger-item">
-        <span class="finger-color-circle" style="background: #e024c3;"></span>
-        <span>Dedo 3 - Anular (Magenta)</span>
+        <span class="finger-color-circle" style="background: var(--finger-3);"></span>
+        <span>Dedo 3 - Anular (Rosa)</span>
       </div>
       <div class="finger-item">
-        <span class="finger-color-circle" style="background: #8e44ad;"></span>
-        <span>Dedo 4 - Meñique (Azul/Violeta)</span>
+        <span class="finger-color-circle" style="background: var(--finger-4);"></span>
+        <span>Dedo 4 - Meñique (Violeta)</span>
       </div>
     </aside>
 
     <!-- Modal de Calificación 3 Estrellas (Modo Interpretación) -->
-    <div class="performance-modal-overlay" id="performance-results-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="perf-song-title">
+    <dialog class="performance-modal-overlay" id="performance-results-modal" closedby="none" aria-labelledby="perf-song-title">
       <div class="performance-modal-card">
         <div class="performance-modal-ambient-glow"></div>
         
@@ -1502,7 +1350,7 @@
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <div class="tuner-mic-overlay hidden" id="tuner-mic-overlay">
       <div class="tuner-mic-modal">
@@ -1527,7 +1375,7 @@
 
     <div class="gameplay-calib-overlay" id="gameplay-calib-overlay" hidden>
       <p class="calib-step-counter" id="calib-counter"></p>
-      <h2 class="calib-title" id="calib-title">Toca los acordes antes de comenzar la canción</h2>
+      <h2 class="calib-title" id="calib-title">Tocá los acordes antes de comenzar la canción</h2>
       <div class="calib-body">
         <div class="calib-mic-meter" aria-hidden="true">
           <div class="calib-mic-dots" id="calib-mic-dots">
@@ -1572,47 +1420,87 @@
       <p class="gameplay-countdown-number" id="gameplay-countdown-number">3</p>
     </div>
 
-    <dialog class="notation-settings" id="notation-settings">
-      <form method="dialog">
-        <div data-cfg-panel="home">
-          <button type="button" class="cfg-back" data-cfg-close>Volver</button>
-          <header class="cfg-head">
-            <h2>Config</h2>
-            <p>Vale para las lecciones de notas. Los acordes siguen en el mástil.</p>
-          </header>
-          <button type="button" class="cfg-row" data-cfg-open="view">
-            <span>Vista al tocar</span>
-            <strong data-cfg-value="view">Mástil</strong>
-          </button>
-          <button type="button" class="cfg-row" data-cfg-open="naming">
-            <span>Nombre de las notas</span>
-            <strong data-cfg-value="naming">Europea</strong>
-          </button>
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="settings-card">
+        <header class="settings-head">
+          <h2 id="settings-title">Ajustes</h2>
+          <button class="settings-close" type="submit" aria-label="Cerrar">&times;</button>
+        </header>
+        <div class="settings-body">
+          <fieldset class="settings-group">
+            <legend>Tema</legend>
+            <div class="segmented">
+              <label><input type="radio" name="theme" value="system"><span>Sistema</span></label>
+              <label><input type="radio" name="theme" value="dark"><span>Oscuro</span></label>
+              <label><input type="radio" name="theme" value="light"><span>Claro</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend>Vista al tocar</legend>
+            <div class="segmented">
+              <label><input type="radio" name="view" value="fretboard"><span>Mástil</span></label>
+              <label><input type="radio" name="view" value="sheet"><span>Partitura</span></label>
+            </div>
+            <p class="settings-hint">La partitura vale para las lecciones de notas. Los acordes siguen en el mástil.</p>
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend>Modo al empezar</legend>
+            <div class="segmented">
+              <label><input type="radio" name="session" value="practice"><span>Práctica</span></label>
+              <label><input type="radio" name="session" value="performance"><span>Interpretar</span></label>
+            </div>
+            <p class="settings-hint">Práctica permite bucle y velocidad. Interpretar puntúa un solo intento.</p>
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend>Nombre de las notas</legend>
+            <div class="segmented">
+              <label><input type="radio" name="naming" value="solfege"><span>Do Re Mi</span></label>
+              <label><input type="radio" name="naming" value="letters"><span>C D E</span></label>
+            </div>
+          </fieldset>
         </div>
-        <div data-cfg-panel="view" hidden>
-          <button type="button" class="cfg-back" data-cfg-open="home">Volver</button>
-          <button type="button" class="cfg-option" data-set-view="fretboard">
-            <strong>Mástil</strong>
-            <span>Las notas avanzan por las cuerdas. El micrófono puntúa.</span>
-          </button>
-          <button type="button" class="cfg-option" data-set-view="sheet">
-            <strong>Partitura</strong>
-            <span>Pentagrama y tablatura de la misma lección.</span>
-          </button>
-        </div>
-        <div data-cfg-panel="naming" hidden>
-          <button type="button" class="cfg-back" data-cfg-open="home">Volver</button>
-          <button type="button" class="cfg-option" data-set-naming="solfege">
-            <strong>Europea</strong>
-            <span>Do, Re, Mi. En las cuerdas: Mi, Si, Sol, Re, La, Mi.</span>
-          </button>
-          <button type="button" class="cfg-option" data-set-naming="letters">
-            <strong>Americana</strong>
-            <span>C, D, E. En las cuerdas: E, B, G, D, A, E.</span>
-          </button>
-        </div>
+        <button class="btn btn-secondary" id="btn-pitch-lab" type="button" hidden>Diagnóstico de micrófono</button>
+        <button class="btn btn-primary btn-block" type="submit">Listo</button>
       </form>
     </dialog>
+
+    <dialog class="settings-dialog" id="chord-picker" aria-labelledby="chord-picker-title">
+      <form method="dialog" class="settings-card">
+        <header class="settings-head">
+          <h2 id="chord-picker-title">Acorde</h2>
+          <button class="settings-close" type="submit" aria-label="Cerrar">&times;</button>
+        </header>
+        <p class="settings-hint" data-chord-position></p>
+        <div class="chord-picker-grid" data-chord-options></div>
+        <button class="btn btn-danger" type="submit" value="remove" data-chord-remove>Quitar acorde</button>
+      </form>
+    </dialog>
+
+    <dialog class="settings-dialog" id="song-detail" aria-labelledby="song-detail-title">
+      <form method="dialog" class="settings-card">
+        <header class="settings-head">
+          <h2 id="song-detail-title"></h2>
+          <button class="settings-close" type="submit" aria-label="Cerrar">&times;</button>
+        </header>
+        <p class="settings-hint" data-detail-meta></p>
+        <fieldset class="settings-group" data-detail-view>
+          <legend>Vista</legend>
+          <div class="segmented">
+            <label><input type="radio" name="detail-view" value="fretboard"><span>Mástil</span></label>
+            <label><input type="radio" name="detail-view" value="sheet"><span>Partitura</span></label>
+          </div>
+        </fieldset>
+        <button class="btn btn-primary btn-block" type="button" data-detail-play="performance">Interpretar: un intento con puntaje</button>
+        <button class="btn btn-secondary btn-block" type="button" data-detail-play="practice">Practicar: con bucle y velocidad</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" hidden>
+      <span data-toast-text></span>
+      <button class="btn btn-ghost" type="button" data-toast-action></button>
+    </div>
+
+    <p class="turn-chip" id="turn-chip" role="status" hidden></p>
 
     <div class="gameplay-pause-overlay" id="gameplay-pause-overlay" hidden>
       <div class="gameplay-pause-card">
@@ -1626,49 +1514,49 @@
     </div>
 
     <!-- Modal de Publicación en la Comunidad (Supabase) -->
-    <div class="modal-overlay" id="community-publish-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="comm-publish-title">
-      <div class="modal-card" style="max-width: 480px;">
+    <dialog class="modal-overlay" id="community-publish-modal" aria-labelledby="comm-publish-title">
+      <div class="modal-card publish-card">
         <div class="modal-header">
-          <h3 id="comm-publish-title" style="margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 800;">Publicar en la comunidad</h3>
-          <button type="button" id="comm-publish-close" class="modal-close-btn">&times;</button>
+          <h3 id="comm-publish-title" class="publish-title">Publicar en la comunidad</h3>
+          <button type="button" id="comm-publish-close" class="modal-close-btn" aria-label="Cerrar">&times;</button>
         </div>
-        <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px; padding: 18px 0;">
+        <div class="modal-body publish-body">
           <div id="comm-account-gate" hidden>
-            <p style="margin: 0 0 10px; font-size: 13px; color: var(--danger);">Tenés que crear una cuenta para cargar una canción.</p>
-            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text-muted);">Email</label>
-            <input type="email" id="comm-account-email" class="vs-input" autocomplete="email" style="width: 100%; box-sizing: border-box; margin-bottom: 8px;">
-            <div style="display: flex; gap: 8px;">
-              <button type="button" id="comm-account-passkey" class="vs-btn-primary" data-supabase hidden>Entrar con passkey</button>
-              <button type="button" id="comm-account-magic" class="vs-btn-ghost" data-multiplayer hidden>Enviar enlace al email</button>
+            <p class="publish-warning">Tenés que crear una cuenta para cargar una canción.</p>
+            <label class="field-label">Email</label>
+            <input type="email" id="comm-account-email" class="vs-input field-input" autocomplete="email">
+            <div class="publish-actions">
+              <button type="button" id="comm-account-passkey" class="btn btn-primary" data-supabase hidden>Entrar con passkey</button>
+              <button type="button" id="comm-account-magic" class="btn btn-secondary" data-multiplayer hidden>Enviar enlace al email</button>
             </div>
           </div>
-          <div id="comm-publish-fields" style="display: flex; flex-direction: column; gap: 14px;">
+          <div id="comm-publish-fields" class="publish-fields">
             <div>
-              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text-muted);">Tu Nombre o Apodo:</label>
-              <input type="text" id="comm-creator-name" class="vs-input" maxlength="30" placeholder="Ej: JimmyPage_99" style="width: 100%; box-sizing: border-box;">
+              <label class="field-label">Tu Nombre o Apodo:</label>
+              <input type="text" id="comm-creator-name" class="vs-input field-input" maxlength="30" placeholder="Ej: JimmyPage_99">
             </div>
             <div>
-              <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text-muted);">Dificultad estimada:</label>
-              <select id="comm-song-difficulty" class="vs-input" style="width: 100%; box-sizing: border-box; ">
+              <label class="field-label">Dificultad estimada:</label>
+              <select id="comm-song-difficulty" class="vs-input field-input">
                 <option value="easy">Fácil</option>
                 <option value="medium" selected>Media</option>
                 <option value="hard">Difícil</option>
                 <option value="expert">Experto</option>
               </select>
             </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <input type="checkbox" id="comm-song-is-public" checked style="width: 18px; height: 18px; cursor: pointer;">
-              <label for="comm-song-is-public" style="font-size: 13px; color: var(--text-muted); cursor: pointer;">Hacer pública en el catálogo global de canciones</label>
+            <div class="field-check">
+              <input type="checkbox" id="comm-song-is-public" checked>
+              <label for="comm-song-is-public">Hacer pública en el catálogo global de canciones</label>
             </div>
           </div>
-          <div id="comm-publish-status" style="font-size: 13px; display: none; padding: 8px 12px; border-radius: 8px;"></div>
+          <div id="comm-publish-status" class="publish-status" style="display: none;"></div>
         </div>
-        <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px;">
-          <button type="button" id="comm-publish-cancel" class="vs-btn-ghost">Cancelar</button>
-          <button type="button" id="comm-publish-submit" class="vs-btn-primary">Publicar Canción</button>
+        <div class="modal-footer publish-footer">
+          <button type="button" id="comm-publish-cancel" class="btn btn-secondary">Cancelar</button>
+          <button type="button" id="comm-publish-submit" class="btn btn-primary">Publicar Canción</button>
         </div>
       </div>
-    </div>
+    </dialog>
 
   <template id="tpl-tuner-pitch-label">
     <strong data-slot="name"></strong>

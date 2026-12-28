@@ -1,3 +1,4 @@
+import { isLightTheme } from '../../theme';
 import type { TrackNoteWithDOM, TrackChordWithDOM } from '../gameplay';
 import type { GameplayEngine } from '../gameplay';
 
@@ -91,7 +92,7 @@ export function renderNotesMotion(eng: GameplayEngine, width: number, height: nu
       ctx.save();
       ctx.setLineDash([4, 8]);
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.strokeStyle = isLightTheme() ? 'rgba(23, 24, 29, 0.45)' : 'rgba(255, 255, 255, 0.55)';
 
       for (let i = 0; i < eng.notesTrack.length - 1; i++) {
         const n1 = eng.notesTrack[i];
@@ -222,7 +223,7 @@ export function renderChordsMotion(eng: GameplayEngine, width: number, height: n
       ctx.save();
       ctx.setLineDash([4, 8]);
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.strokeStyle = isLightTheme() ? 'rgba(23, 24, 29, 0.45)' : 'rgba(255, 255, 255, 0.55)';
 
       for (let i = 0; i < eng.chordsTrack.length - 1; i++) {
         const c1 = eng.chordsTrack[i];

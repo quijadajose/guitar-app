@@ -68,7 +68,7 @@ export function updateHudChordCard(eng: GameplayEngine, chordName: string): void
         circle.setAttribute('cx', d.cx.toString());
         circle.setAttribute('cy', d.cy.toString());
         circle.setAttribute('r', '4.5');
-        circle.setAttribute('fill', d.color);
+        circle.style.fill = d.color;
         svgEl.appendChild(circle);
       });
     }

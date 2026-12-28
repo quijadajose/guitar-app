@@ -1,3 +1,5 @@
+import { fingerColor, fingerGradient, onFingerColor } from '../design/colors';
+import { readSessionMode } from '../app/sessionPreference';
 import { guitarAudio } from '../audio/audioEngine';
 import { CHORD_RULES, NOTE_RULES, Scoreboard } from '../game/scoring';
 import { chordMatchesChroma } from '../audio/chords';
@@ -49,7 +51,9 @@ export class GameplayEngine {
   loopHandleDrag: 'start' | 'end' | null = null;
   public isCustomSongLoaded: boolean = false;
   /** Screen the player came from, so "Salir" returns there instead of guessing. */
-  public exitTarget: 'editor' | 'songs' | 'menu' = 'menu';
+  public exitTarget: 'editor' | 'songs' = 'songs';
+  /** Modo pedido para la próxima canción, por encima de la preferencia. */
+  public requestedSessionMode: GameplaySessionMode | null = null;
   /** When set, playback is the sheet cursor instead of the fretboard loop. */
   public sheetClock: { play(): void; pause(): void } | null = null;
   /** Moves the sheet cursor from the gameplay clock. */
@@ -175,58 +179,58 @@ export class GameplayEngine {
   public readonly chordDiagrams: Record<string, { dots: ChordDiagramDot[] }> = {
     'Am': {
       dots: [
-        { cx: 33, cy: 28, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 56, color: '#00d2ff', finger: 2 },
-        { cx: 63, cy: 42, color: '#e024c3', finger: 3 }
+        { cx: 33, cy: 28, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 56, color: fingerColor(2), finger: 2 },
+        { cx: 63, cy: 42, color: fingerColor(3), finger: 3 }
       ]
     },
     'C': {
       dots: [
-        { cx: 33, cy: 28, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 56, color: '#00d2ff', finger: 2 },
-        { cx: 93, cy: 70, color: '#e024c3', finger: 3 }
+        { cx: 33, cy: 28, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 56, color: fingerColor(2), finger: 2 },
+        { cx: 93, cy: 70, color: fingerColor(3), finger: 3 }
       ]
     },
     'Em': {
       dots: [
-        { cx: 63, cy: 70, color: '#00d2ff', finger: 2 },
-        { cx: 63, cy: 56, color: '#e024c3', finger: 3 }
+        { cx: 63, cy: 70, color: fingerColor(2), finger: 2 },
+        { cx: 63, cy: 56, color: fingerColor(3), finger: 3 }
       ]
     },
     'G': {
       dots: [
-        { cx: 63, cy: 70, color: '#00d2ff', finger: 2 },
-        { cx: 93, cy: 78, color: '#e024c3', finger: 3 },
-        { cx: 93, cy: 14, color: '#f39c12', finger: 1 }
+        { cx: 63, cy: 70, color: fingerColor(2), finger: 2 },
+        { cx: 93, cy: 78, color: fingerColor(3), finger: 3 },
+        { cx: 93, cy: 14, color: fingerColor(1), finger: 1 }
       ]
     },
     'D': {
       dots: [
-        { cx: 63, cy: 42, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 14, color: '#00d2ff', finger: 2 },
-        { cx: 93, cy: 28, color: '#e024c3', finger: 3 }
+        { cx: 63, cy: 42, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 14, color: fingerColor(2), finger: 2 },
+        { cx: 93, cy: 28, color: fingerColor(3), finger: 3 }
       ]
     },
     'Dm': {
       dots: [
-        { cx: 33, cy: 14, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 42, color: '#00d2ff', finger: 2 },
-        { cx: 93, cy: 28, color: '#e024c3', finger: 3 }
+        { cx: 33, cy: 14, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 42, color: fingerColor(2), finger: 2 },
+        { cx: 93, cy: 28, color: fingerColor(3), finger: 3 }
       ]
     },
     'F': {
       dots: [
-        { cx: 33, cy: 14, color: '#f39c12', finger: 1 },
-        { cx: 33, cy: 28, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 42, color: '#00d2ff', finger: 2 },
-        { cx: 93, cy: 56, color: '#e024c3', finger: 3 }
+        { cx: 33, cy: 14, color: fingerColor(1), finger: 1 },
+        { cx: 33, cy: 28, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 42, color: fingerColor(2), finger: 2 },
+        { cx: 93, cy: 56, color: fingerColor(3), finger: 3 }
       ]
     },
     'E': {
       dots: [
-        { cx: 33, cy: 42, color: '#f39c12', finger: 1 },
-        { cx: 63, cy: 70, color: '#00d2ff', finger: 2 },
-        { cx: 63, cy: 56, color: '#e024c3', finger: 3 }
+        { cx: 33, cy: 42, color: fingerColor(1), finger: 1 },
+        { cx: 63, cy: 70, color: fingerColor(2), finger: 2 },
+        { cx: 63, cy: 56, color: fingerColor(3), finger: 3 }
       ]
     }
   };
@@ -405,7 +409,8 @@ export class GameplayEngine {
 
     this.renderTimelineMarkers();
     this.updateUI();
-    this.setSessionMode('performance');
+    this.setSessionMode(this.requestedSessionMode ?? readSessionMode());
+    this.requestedSessionMode = null;
     this.renderFrame();
     this.updatePlayPauseIcons();
   }
@@ -484,7 +489,8 @@ export class GameplayEngine {
 
     this.renderTimelineMarkers();
     this.updateUI();
-    this.setSessionMode('performance');
+    this.setSessionMode(this.requestedSessionMode ?? readSessionMode());
+    this.requestedSessionMode = null;
     this.renderFrame();
   }
 
@@ -494,24 +500,22 @@ export class GameplayEngine {
 
     container.querySelectorAll('.game-note-capsule').forEach(el => el.remove());
 
-    const fingerColors: Record<number, string> = {
-      0: 'linear-gradient(180deg, #8a929e 0%, #6e7683 100%)',
-      1: 'linear-gradient(180deg, #f5a623 0%, #e67e22 100%)',
-      2: 'linear-gradient(180deg, #00d2ff 0%, #0099cc 100%)',
-      3: 'linear-gradient(180deg, #e024c3 0%, #b8149e 100%)',
-      4: 'linear-gradient(180deg, #8e44ad 0%, #6c3483 100%)'
-    };
-
     this.notesTrack.forEach(note => {
       const capsule = document.createElement('div');
       capsule.className = `game-note-capsule ${fingerCapsuleClass(note.finger)}`;
       capsule.dataset.string = note.string.toString();
       capsule.dataset.fret = note.fret.toString();
       capsule.textContent = note.label;
-      const fill = fingerColors[sanitizeFinger(note.finger)];
-      if (fill) {
-        capsule.style.background = fill;
+      const finger = sanitizeFinger(note.finger);
+      if (finger > 0) {
+        const badge = document.createElement('span');
+        badge.className = 'note-finger';
+        badge.textContent = String(finger);
+        badge.title = `Dedo ${finger}`;
+        capsule.appendChild(badge);
       }
+      capsule.style.background = fingerGradient(note.finger);
+      capsule.style.color = onFingerColor(note.finger);
       capsule.style.width = `${Math.max(36, note.hold * this.scrollSpeed)}px`;
       capsule.style.left = '0px';
       capsule.style.top = '0px';
@@ -676,7 +680,9 @@ export class GameplayEngine {
       || document.getElementById('view-chords')?.classList.contains('view-active');
     if (pauseOverlay) {
       const show = onGameplay && !this.isPlaying && this.wasPlayingThisSession && !this.isCountingDown;
+      const appearing = show && pauseOverlay.hidden;
       pauseOverlay.hidden = !show;
+      if (appearing && !document.querySelector('dialog[open]')) document.getElementById('pause-resume-btn')?.focus();
     }
 
     const playBtns = document.querySelectorAll('.play-pause-btn');
@@ -753,7 +759,7 @@ export class GameplayEngine {
     const accuracy = Math.round((hits / effectiveTotal) * 100);
 
     let stars = 0;
-    let verdict = 'SIGUE PRACTICANDO';
+    let verdict = 'SEGUÍ PRACTICANDO';
     let badgeText = 'INTÉNTALO DE NUEVO';
 
     if (accuracy >= 90) {
@@ -770,7 +776,7 @@ export class GameplayEngine {
       badgeText = '1 estrella · Bueno';
     } else {
       stars = 0;
-      verdict = 'PRACTICA MÁS DESPACIO PARA MEJORAR';
+      verdict = 'PRACTICÁ MÁS DESPACIO PARA MEJORAR';
       badgeText = 'SIN ESTRELLAS';
     }
 
@@ -780,7 +786,7 @@ export class GameplayEngine {
     const pauseOverlay = document.getElementById('gameplay-pause-overlay');
     if (pauseOverlay) pauseOverlay.hidden = true;
 
-    const modal = document.getElementById('performance-results-modal');
+    const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
     if (!modal) return;
 
     const titleEl = document.getElementById('perf-song-title');
@@ -866,7 +872,8 @@ export class GameplayEngine {
       this.onMatchFinished(Math.round(this.score), this.maxCombo, accuracy, hits, effectiveTotal);
     }
 
-    modal.style.display = 'flex';
+    if (!modal.open) modal.showModal();
+    document.getElementById('perf-btn-retry')?.focus();
   }
 
   formatProbeLog(): string {
@@ -998,7 +1005,7 @@ export class GameplayEngine {
       note.el.classList.add('miss-flash');
     }
 
-    this.spawnScoreParticle('MISS', true);
+    this.spawnScoreParticle('FALLASTE', true);
     this.markTimelineResult('n', note.id, 'miss');
     this.updateUI();
   }
@@ -1207,7 +1214,7 @@ export class GameplayEngine {
       chord.el.classList.add('miss-flash');
     }
 
-    this.spawnScoreParticle('MISS', true);
+    this.spawnScoreParticle('FALLASTE', true);
     this.markTimelineResult('c', chord.id, 'miss');
     this.updateUI();
   }
@@ -1266,8 +1273,10 @@ export class GameplayEngine {
   /** Resets duel state and returns the screen the player came from. */
   public leaveGameplay(): string {
     const fromDuel = this.isLocalHotseat || this.isVersusActive;
+    (document.getElementById('performance-results-modal') as HTMLDialogElement | null)?.close();
     this.isLocalHotseat = false;
     this.isVersusActive = false;
+    document.getElementById('turn-chip')?.setAttribute('hidden', '');
     this.localPassHandoff = false;
     this.onLocalRetry = null;
     const practice = document.getElementById('perf-btn-practice');
@@ -1290,8 +1299,8 @@ export class GameplayEngine {
   }
 
   public restartPerformance(): void {
-    const modal = document.getElementById('performance-results-modal');
-    if (modal) modal.style.display = 'none';
+    const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
+    modal?.close();
 
     this.probeLog = [];
     this.probeLoggedIds.clear();
@@ -1310,8 +1319,8 @@ export class GameplayEngine {
   }
 
   public switchToPracticeFromModal(): void {
-    const modal = document.getElementById('performance-results-modal');
-    if (modal) modal.style.display = 'none';
+    const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
+    modal?.close();
 
     this.setSessionMode('practice');
     this.isLooping = false;
