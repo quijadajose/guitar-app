@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beatScale, createNote, noteOpacity, stepNote } from '../screens/homeNotes';
+import { beatRound, beatScale, createNote, noteOpacity, pickBeaters, stepNote } from '../screens/homeNotes';
 
 const note = () => ({ ...createNote(800, 600), x: 400, y: 300, rise: 20 });
 
@@ -37,5 +37,14 @@ describe('notas del fondo', () => {
       expect(alpha).toBeGreaterThanOrEqual(0.25);
       expect(alpha).toBeLessThanOrEqual(0.8);
     }
+  });
+
+  it('solo dos laten, y con descansos', () => {
+    const beat = 60 / 90;
+    expect(beatRound(beat)).toBe(0);
+    expect(beatRound(beat * 6)).toBeNull();
+    expect(beatRound(beat * 13)).toBe(1);
+    const notes = Array.from({ length: 20 }, () => ({ ...note(), y: 300 }));
+    expect(pickBeaters(notes, 600)).toHaveLength(2);
   });
 });

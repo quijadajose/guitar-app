@@ -12,8 +12,6 @@ export interface FloatingNote {
   glyph: string;
   /** Cada nota tiene su tono: ni invisible ni del todo opaca. */
   alpha: number;
-  /** Las que laten lo hacen todas a la vez, como siguiendo una canción. */
-  beats: boolean;
 }
 
 export interface Point {
@@ -27,6 +25,9 @@ const REACH = 130;
 const PUSH = 420;
 const FRICTION = 1.4;
 const BEAT_SECONDS = 60 / 90;
+/** Cada doce pulsos (8 s), un par de notas late durante cuatro. */
+const CYCLE_BEATS = 12;
+const PLAYING_BEATS = 4;
 
 export function createNote(width: number, height: number, atBottom = true): FloatingNote {
   return {
@@ -38,8 +39,7 @@ export function createNote(width: number, height: number, atBottom = true): Floa
     size: 18 + Math.random() * 26,
     phase: Math.random() * Math.PI * 2,
     glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
-    alpha: 0.25 + Math.random() * 0.55,
-    beats: Math.random() < 0.4
+    alpha: 0.25 + Math.random() * 0.55
   };
 }
 
@@ -71,6 +71,18 @@ export function beatScale(seconds: number): number {
   return 1 + thump(0.12, 0.35) + thump(0.38, 0.18);
 }
 
+/** Número de la tanda de latidos en curso, o null en el descanso. */
+export function beatRound(seconds: number): number | null {
+  const beats = seconds / BEAT_SECONDS;
+  return beats % CYCLE_BEATS < PLAYING_BEATS ? Math.floor(beats / CYCLE_BEATS) : null;
+}
+
+/** Dos notas al azar de las que se ven bien y van a seguir en pantalla. */
+export function pickBeaters(notes: FloatingNote[], height: number): FloatingNote[] {
+  const visible = notes.filter(n => noteOpacity(n.y, height) > 0.9);
+  return visible.sort(() => Math.random() - 0.5).slice(0, 2);
+}
+
 /** Aparece abajo y se desvanece al llegar arriba. */
 export function noteOpacity(y: number, height: number): number {
   const fadeIn = (height + 40 - y) / (height * 0.15);
@@ -92,13 +104,20 @@ export function bindHomeNotes(): void {
   let width = 0;
   let height = 0;
   let color = '';
+  let round: number | null = null;
+  let beaters: FloatingNote[] = [];
 
   const paint = (): void => {
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = color;
+    const current = beatRound(last / 1000);
+    if (current !== round) {
+      round = current;
+      beaters = current === null ? [] : pickBeaters(notes, height);
+    }
     for (const note of notes) {
       ctx.globalAlpha = note.alpha * noteOpacity(note.y, height);
-      const size = note.beats ? note.size * beatScale(last / 1000) : note.size;
+      const size = beaters.includes(note) ? note.size * beatScale(last / 1000) : note.size;
       ctx.font = `${size}px system-ui, sans-serif`;
       ctx.fillText(note.glyph, note.x + Math.sin(note.phase) * 10, note.y);
     }
