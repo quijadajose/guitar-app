@@ -14,11 +14,11 @@ export function bindPlayerGate(): void {
   const claim = root.querySelector<HTMLElement>('[data-step="claim"]');
   const register = root.querySelector<HTMLElement>('[data-step="register"]');
   const nameInput = root.querySelector<HTMLInputElement>('#player-name');
-  const claimCopy = root.querySelector<HTMLElement>('[data-claim-copy]');
+  const claimTitle = root.querySelector<HTMLElement>('[data-claim-title]');
   const emailInput = root.querySelector<HTMLInputElement>('#player-email');
   const registerMsg = root.querySelector<HTMLElement>('[data-register-msg]');
   const registerBtn = root.querySelector<HTMLButtonElement>('[data-register]');
-  if (!welcome || !claim || !register || !nameInput || !claimCopy || !emailInput || !registerMsg || !registerBtn) return;
+  if (!welcome || !claim || !register || !nameInput || !claimTitle || !emailInput || !registerMsg || !registerBtn) return;
 
   let pending = '';
 
@@ -82,7 +82,7 @@ export function bindPlayerGate(): void {
 
   root.querySelector('[data-join]')?.addEventListener('click', () => {
     pending = normalizeName(nameInput.value) || randomPlayerName();
-    claimCopy.textContent = `El apodo ${pending} no está registrado. ¿Lo reclamás como tuyo, o seguís como anónimo?`;
+    claimTitle.textContent = `¡Hola, ${pending}!`;
     show('claim');
   });
 
@@ -144,7 +144,7 @@ export function bindPlayerGate(): void {
     menuAccount.hidden = !registered;
     menuCopy.textContent = registered
       ? 'Estás con una cuenta registrada.'
-      : 'Estás jugando como anónimo. Cambiá de usuario para elegir otro nombre o registrar este.';
+      : 'Estás tocando sin cuenta.';
     if (!menu.open) menu.showModal();
   };
 
@@ -183,7 +183,7 @@ export function bindPlayerGate(): void {
     if (result.ok && menuAnon && menuAccount && menuCopy) {
       menuAnon.hidden = false;
       menuAccount.hidden = true;
-      menuCopy.textContent = 'Quedaste como anónimo.';
+      menuCopy.textContent = 'Quedaste sin cuenta.';
     }
   });
 

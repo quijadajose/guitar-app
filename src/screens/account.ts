@@ -58,7 +58,7 @@ export function bindAccount(): void {
         <h2>Iniciar sesión</h2>
         <button type="button" class="account-dialog-close" data-account-close aria-label="Cerrar">×</button>
       </header>
-      <p class="account-dialog-lead">Hace falta una cuenta para cargar una canción. Entrá con passkey o con un enlace al email. Podés practicar igual como anónimo.</p>
+      <p class="account-dialog-lead">Hace falta una cuenta para cargar una canción. Entrá con passkey o con un enlace al email. Podés practicar igual sin cuenta.</p>
       <label class="account-field">Email
         <input type="email" name="email" autocomplete="username webauthn" placeholder="tu@email.com" class="vs-input">
       </label>

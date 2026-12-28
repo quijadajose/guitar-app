@@ -136,6 +136,7 @@ body.player-gate-open .app-chrome {
 }
 
 .player-panel h2 {
+  overflow-wrap: anywhere;
   font-family: var(--font-display);
   font-size: 2.25rem;
   font-weight: 800;
@@ -198,14 +199,14 @@ body.player-gate-open .app-chrome {
 }
 
 .player-join,
-.player-actions .is-reg,
+.player-actions .is-primary,
 .player-menu-actions .is-reg {
   background: var(--accent);
   color: var(--on-accent);
 }
 
 .player-join:hover,
-.player-actions .is-reg:hover,
+.player-actions .is-primary:hover,
 .player-menu-actions .is-reg:hover {
   background: var(--accent-hover);
 }
@@ -216,20 +217,31 @@ body.player-gate-open .app-chrome {
   gap: 10px;
 }
 
-.player-actions button {
-  flex: 1 1 140px;
+/* Una acción por renglón: la principal arriba */
+.player-actions.is-stacked {
+  flex-direction: column;
 }
 
-.player-actions .is-back,
-.player-actions .is-anon,
+.player-actions .player-link {
+  min-height: 44px;
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.player-actions .player-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.player-actions .is-secondary,
 .player-menu-actions .is-back {
   background: var(--surface-2);
   border-color: var(--line-strong);
   color: var(--text);
 }
 
-.player-actions .is-back:hover,
-.player-actions .is-anon:hover,
+.player-actions .is-secondary:hover,
 .player-menu-actions .is-back:hover {
   border-color: var(--accent);
 }
@@ -387,5 +399,45 @@ body.player-gate-open .app-chrome {
   .player-panel {
     padding: 20px;
     gap: 12px;
+  }
+
+  .player-gate {
+    gap: 4px;
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+
+  .player-panel {
+    padding: 14px 20px;
+    gap: 8px;
+  }
+
+  .player-panel h2 {
+    font-size: 1.5rem;
+  }
+
+  .player-panel p {
+    margin-top: -4px;
+    font-size: var(--text-sm);
+  }
+
+  .player-field {
+    gap: 4px;
+  }
+
+  .player-field input,
+  .player-join,
+  .player-actions button {
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .player-actions.is-stacked {
+    gap: 6px;
+  }
+
+  .player-actions .player-link {
+    height: 32px;
+    min-height: 32px;
   }
 }

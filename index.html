@@ -44,35 +44,35 @@
       </div>
       <div class="player-panels">
         <section class="player-panel" data-step="welcome">
-          <h2>Bienvenido</h2>
-          <p>Entrá con un nombre para que la app sepa quién está tocando.</p>
+          <h2>¡Hola!</h2>
+          <p>¿Cómo querés que te llamemos?</p>
           <label class="player-field">
             <span>Tu nombre</span>
             <input id="player-name" type="text" maxlength="16" autocomplete="nickname" placeholder="usuario" spellcheck="false">
-            <small>Si lo dejás vacío, te damos uno al azar.</small>
+            <small>Si lo dejás vacío, te ponemos uno.</small>
           </label>
-          <button class="player-join" type="button" data-join>Entrar</button>
+          <button class="player-join" type="button" data-join>Continuar</button>
         </section>
         <section class="player-panel" data-step="claim" hidden>
-          <h2>¿Querés unirte?</h2>
-          <p data-claim-copy></p>
-          <div class="player-actions">
-            <button class="is-back" type="button" data-back-welcome>Volver</button>
-            <button class="is-anon" type="button" data-anon>Seguir anónimo</button>
-            <button class="is-reg" type="button" data-to-register>Registrar</button>
+          <h2 data-claim-title>¡Hola!</h2>
+          <p>Ya podés tocar. Si querés guardar tu nombre, creá una cuenta con tu email.</p>
+          <div class="player-actions is-stacked">
+            <button class="is-primary" type="button" data-anon>Tocar sin cuenta</button>
+            <button class="is-secondary" type="button" data-to-register>Crear cuenta</button>
+            <button class="player-link" type="button" data-back-welcome>Cambiar nombre</button>
           </div>
         </section>
         <section class="player-panel" data-step="register" hidden>
-          <h2>Hagámoslo oficial</h2>
-          <p>Te mandamos un enlace al email. Abrilo para quedar con este nombre.</p>
+          <h2>Creá tu cuenta</h2>
+          <p>Te mandamos un enlace por email. Abrilo y tu nombre queda guardado.</p>
           <label class="player-field">
             <span>Email</span>
             <input id="player-email" type="email" autocomplete="email" placeholder="tu@email.com" required>
           </label>
           <p class="player-register-msg" data-register-msg hidden></p>
-          <div class="player-actions">
-            <button class="is-back" type="button" data-back-claim>Volver</button>
-            <button class="is-reg" type="button" data-register>Registrar</button>
+          <div class="player-actions is-stacked">
+            <button class="is-primary" type="button" data-register>Enviarme el enlace</button>
+            <button class="player-link" type="button" data-back-claim>Volver</button>
           </div>
         </section>
       </div>
@@ -118,7 +118,7 @@
       </button>
       <button class="player-badge" id="player-badge" type="button" hidden>
         <span class="player-badge-name" id="player-badge-name"></span>
-        <span class="player-badge-anon" id="player-badge-anon">Anónimo</span>
+        <span class="player-badge-anon" id="player-badge-anon">Sin cuenta</span>
       </button>
     </div>
     <dialog class="account-delete-dialog" id="player-delete-dialog">
@@ -145,7 +145,7 @@
         <p data-menu-copy></p>
         <p class="player-menu-msg" data-menu-msg hidden></p>
         <div class="player-menu-actions" data-menu-anon>
-          <button class="is-reg" type="button" data-menu-change>Cambiar de usuario</button>
+          <button class="is-reg" type="button" data-menu-change>Cambiar nombre o crear cuenta</button>
         </div>
         <div class="player-menu-actions" data-menu-account hidden>
           <button class="is-back" type="button" data-menu-signout>Cerrar sesión</button>
