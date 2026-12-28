@@ -230,11 +230,11 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 .wordmark::before {
   content: '';
   flex: none;
-  width: 27px;
+  width: 36px;
   height: 38px;
   background: var(--accent);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='24 48 260 362' fill='none' stroke='black' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M270 62V395C190 393 133 345 108 283M103 265Q98 246 98 226M100 208Q104 184 113 161M129 135C161 91 213 63 270 62M126 135 52 160 192 156M100 207 36 226H178M123 264 48 278M52 282 164 280'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='24 48 260 362' fill='none' stroke='black' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M270 62V395C190 393 133 345 108 283M103 265Q98 246 98 226M100 208Q104 184 113 161M129 135C161 91 213 63 270 62M126 135 52 160 192 156M100 207 36 226H178M123 264 48 278M52 282 164 280'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 8 76 84' fill='none' stroke='black'%3E%3Cmask id='m'%3E%3Cpath fill='white' stroke='none' d='M0 0H90V100H0Z'/%3E%3Cpath stroke-width='11' d='M0 32H90M0 50H90M0 68H90'/%3E%3C/mask%3E%3Cpath mask='url(%23m)' fill='black' stroke='none' d='M80 10V90A40 40 0 0 1 80 10Z'/%3E%3Cpath stroke-width='5' stroke-linecap='round' d='M7 32H80M7 50H80M7 68H80'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 8 76 84' fill='none' stroke='black'%3E%3Cmask id='m'%3E%3Cpath fill='white' stroke='none' d='M0 0H90V100H0Z'/%3E%3Cpath stroke-width='11' d='M0 32H90M0 50H90M0 68H90'/%3E%3C/mask%3E%3Cpath mask='url(%23m)' fill='black' stroke='none' d='M80 10V90A40 40 0 0 1 80 10Z'/%3E%3Cpath stroke-width='5' stroke-linecap='round' d='M7 32H80M7 50H80M7 68H80'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .hub-kicker {
