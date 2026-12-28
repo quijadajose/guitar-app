@@ -10,6 +10,10 @@ export interface FloatingNote {
   size: number;
   phase: number;
   glyph: string;
+  /** Cada nota tiene su tono: ni invisible ni del todo opaca. */
+  alpha: number;
+  /** Las que laten lo hacen todas a la vez, como siguiendo una canción. */
+  beats: boolean;
 }
 
 export interface Point {
@@ -18,8 +22,11 @@ export interface Point {
 }
 
 const GLYPHS = ['♪', '♫', '♩', '♬'];
-const REACH = 120;
-const PUSH = 1800;
+const REACH = 130;
+/** Empuje y freno bajos: la nota se aparta flotando, sin salir disparada. */
+const PUSH = 420;
+const FRICTION = 1.4;
+const BEAT_SECONDS = 60 / 90;
 
 export function createNote(width: number, height: number, atBottom = true): FloatingNote {
   return {
@@ -30,7 +37,9 @@ export function createNote(width: number, height: number, atBottom = true): Floa
     rise: 18 + Math.random() * 30,
     size: 18 + Math.random() * 26,
     phase: Math.random() * Math.PI * 2,
-    glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
+    glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+    alpha: 0.25 + Math.random() * 0.55,
+    beats: Math.random() < 0.4
   };
 }
 
@@ -46,13 +55,20 @@ export function stepNote(note: FloatingNote, dt: number, width: number, pointer:
       note.vy += (dy / distance) * force;
     }
   }
-  const friction = Math.exp(-2.5 * dt);
+  const friction = Math.exp(-FRICTION * dt);
   note.vx *= friction;
   note.vy *= friction;
   note.x = Math.max(0, Math.min(width, note.x + note.vx * dt));
   note.y += (note.vy - note.rise) * dt;
   note.phase += dt;
   return note.y > -40;
+}
+
+/** Latido de corazón: un golpe fuerte y otro más corto en cada pulso. */
+export function beatScale(seconds: number): number {
+  const t = (seconds % BEAT_SECONDS) / BEAT_SECONDS;
+  const thump = (at: number, strength: number): number => strength * Math.exp(-(((t - at) / 0.06) ** 2));
+  return 1 + thump(0.12, 0.35) + thump(0.38, 0.18);
 }
 
 /** Aparece abajo y se desvanece al llegar arriba. */
@@ -81,8 +97,9 @@ export function bindHomeNotes(): void {
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = color;
     for (const note of notes) {
-      ctx.globalAlpha = 0.55 * noteOpacity(note.y, height);
-      ctx.font = `${note.size}px system-ui, sans-serif`;
+      ctx.globalAlpha = note.alpha * noteOpacity(note.y, height);
+      const size = note.beats ? note.size * beatScale(last / 1000) : note.size;
+      ctx.font = `${size}px system-ui, sans-serif`;
       ctx.fillText(note.glyph, note.x + Math.sin(note.phase) * 10, note.y);
     }
   };
@@ -109,6 +126,7 @@ export function bindHomeNotes(): void {
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     color = getComputedStyle(view).getPropertyValue('--accent').trim();
     const count = Math.max(14, Math.min(34, Math.round((width * height) / 34000)));
     if (notes.length !== count) notes = Array.from({ length: count }, () => createNote(width, height, false));
