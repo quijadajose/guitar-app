@@ -310,3 +310,127 @@ body:has(#view-menu.view-active) .app-nav {
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Guitarras cruzadas del duelo (portada y barra)
+   -------------------------------------------------------------------------- */
+.icon-duel {
+  fill: currentColor;
+  overflow: visible;
+}
+
+.duel-body,
+.duel-head {
+  stroke: var(--surface);
+  stroke-width: 1.6;
+}
+
+.duel-hole {
+  fill: var(--surface);
+}
+
+/* --------------------------------------------------------------------------
+   Movimiento: entrada de los mosaicos e iconos al pasar por encima
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Espera a que se cierre la portada de jugador para que se vea */
+  body:not(.player-gate-open) #view-menu.view-active .home-tile {
+    animation: tile-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  body:not(.player-gate-open) #view-menu.view-active .home-tile:nth-of-type(2) {
+    animation-delay: 0.1s;
+  }
+
+  body:not(.player-gate-open) #view-menu.view-active .home-tile:nth-of-type(3) {
+    animation-delay: 0.2s;
+  }
+
+  .fork,
+  .wave,
+  .duel-guitar,
+  .pencil {
+    transform-box: view-box;
+  }
+
+  /* El diapasón vibra y suelta ondas */
+  .home-tile:is(:hover, :focus-visible) .fork {
+    animation: fork-vibrate 0.11s linear infinite;
+    transform-origin: 12px 21px;
+  }
+
+  .home-tile:is(:hover, :focus-visible) .wave {
+    animation: wave-out 0.7s ease-out infinite;
+    transform-origin: 12px 8px;
+  }
+
+  /* Las guitarras se separan y chocan */
+  .home-tile:is(:hover, :focus-visible) .duel-guitar {
+    animation: duel-left 0.9s ease-in-out infinite;
+    transform-origin: 24px 14px;
+  }
+
+  .home-tile:is(:hover, :focus-visible) .duel-guitar.is-right {
+    animation-name: duel-right;
+  }
+
+  /* El lápiz escribe la línea */
+  .home-tile:is(:hover, :focus-visible) .pencil {
+    animation: pencil-write 1.2s ease-in-out infinite;
+  }
+
+  .home-tile:is(:hover, :focus-visible) .scribble {
+    stroke-dasharray: 1;
+    animation: ink-draw 1.2s ease-in-out infinite;
+  }
+}
+
+.wave {
+  opacity: 0;
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes fork-vibrate {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes wave-out {
+  0% { opacity: 0; transform: scale(0.8); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+
+@keyframes duel-left {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-4deg); }
+  75% { transform: rotate(2deg); }
+}
+
+@keyframes duel-right {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(4deg); }
+  75% { transform: rotate(-2deg); }
+}
+
+@keyframes pencil-write {
+  0% { transform: translate(-1px, 0) rotate(0deg); }
+  20% { transform: translate(1px, 1px) rotate(-5deg); }
+  40% { transform: translate(2.5px, -0.5px) rotate(3deg); }
+  60% { transform: translate(4px, 1px) rotate(-5deg); }
+  80% { transform: translate(5px, 0) rotate(2deg); }
+  100% { transform: translate(-1px, 0) rotate(0deg); }
+}
+
+@keyframes ink-draw {
+  0% { stroke-dashoffset: 1; }
+  80%, 100% { stroke-dashoffset: 0; }
+}
