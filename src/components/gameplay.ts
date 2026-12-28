@@ -36,6 +36,8 @@ export interface TrackChordWithDOM extends ChordTrackItem {
  */
 export class GameplayEngine {
   public wasPlayingThisSession: boolean = false;
+  /** Se pasó de Interpretar a Práctica solo por cambiar la velocidad. */
+  private practiceForSpeed = false;
   probeLog: string[] = [];
   probeLoggedIds = new Set<number>();
   public isPlaying: boolean = false;
@@ -220,8 +222,38 @@ export class GameplayEngine {
     return chord ? chord.chord : 'fin';
   }
 
+  /** Velocidad desde la pausa. En Interpretar no se puede puntuar a otra velocidad: pasa a Práctica. */
+  public changeSpeedFromPause(delta: number): void {
+    if (this.isVersusActive || this.isLocalHotseat) return;
+    if (this.sessionMode === 'performance') {
+      this.setSessionMode('practice');
+      // Solo se pidió velocidad: no dejar armado un bucle.
+      this.isLooping = false;
+      this.clearLoopRegion();
+      this.practiceForSpeed = true;
+      this.updateSessionModeUI();
+      this.updateUI();
+    }
+    this.adjustSpeed(delta);
+  }
+
+  public updatePauseSpeed(): void {
+    const box = document.getElementById('pause-speed');
+    if (!box) return;
+    const sheet = document.getElementById('view-notes')?.matches('.view-active.is-sheet');
+    box.hidden = this.isVersusActive || this.isLocalHotseat || Boolean(sheet);
+    const value = document.getElementById('pause-speed-value');
+    if (value) value.textContent = `${Math.round(this.speedMultiplier * 100)} %`;
+    const note = document.getElementById('pause-speed-note');
+    if (!note) return;
+    if (this.sessionMode === 'performance') note.textContent = 'Al cambiarla pasás a Práctica, sin puntaje guardado.';
+    else if (!this.practiceForSpeed) note.textContent = '';
+    else note.textContent = this.speedMultiplier === 1 ? 'Reiniciá para volver a Interpretar.' : 'Estás en Práctica.';
+  }
+
   public setSessionMode(mode: GameplaySessionMode): void {
     this.sessionMode = mode;
+    this.practiceForSpeed = false;
     if (mode === 'performance') {
       this.isLooping = false;
       this.speedMultiplier = 1;
@@ -264,6 +296,7 @@ export class GameplayEngine {
     document.querySelectorAll('.gameplay-speed-label').forEach(lbl => {
       lbl.textContent = `${percent} % Velocidad`;
     });
+    this.updatePauseSpeed();
   }
 
   public updateSessionModeUI(): void {
@@ -617,6 +650,7 @@ export class GameplayEngine {
       const show = onGameplay && !this.isPlaying && this.wasPlayingThisSession && !this.isCountingDown;
       const appearing = show && pauseOverlay.hidden;
       pauseOverlay.hidden = !show;
+      if (show) this.updatePauseSpeed();
       if (appearing && !document.querySelector('dialog[open]')) document.getElementById('pause-resume-btn')?.focus();
     }
 
@@ -1252,6 +1286,8 @@ export class GameplayEngine {
   public restartPerformance(): void {
     const modal = document.getElementById('performance-results-modal') as HTMLDialogElement | null;
     modal?.close();
+    // Volvió al 100 %: el intento nuevo vuelve a puntuar.
+    if (this.practiceForSpeed && this.speedMultiplier === 1) this.setSessionMode('performance');
 
     this.probeLog = [];
     this.probeLoggedIds.clear();

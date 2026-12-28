@@ -2001,3 +2001,58 @@ body:has(.gameplay-view.view-active) .turn-chip:not([hidden]) {
 .gameplay-view.is-sheet .hud-song {
   display: none;
 }
+
+/* Velocidad dentro de la pausa */
+.pause-speed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: var(--space-2) 0;
+  border-block: 1px solid var(--line);
+}
+
+.pause-speed[hidden] {
+  display: none;
+}
+
+.pause-speed-label {
+  margin-right: auto;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pause-speed-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: 700 var(--text-lg)/1 var(--font-family);
+  cursor: pointer;
+}
+
+.pause-speed-btn:hover {
+  border-color: var(--accent);
+}
+
+.pause-speed-value {
+  min-width: 5.5ch;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pause-speed-note {
+  flex-basis: 100%;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.pause-speed-note:empty {
+  display: none;
+}

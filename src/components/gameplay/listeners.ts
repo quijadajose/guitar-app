@@ -150,6 +150,14 @@ export function setupScrubbingListeners(eng: GameplayEngine): void {
     });
   }
 
+  for (const [id, delta] of [['pause-speed-down', -0.1], ['pause-speed-up', 0.1]] as const) {
+    document.getElementById(id)?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      eng.changeSpeedFromPause(delta);
+      guitarAudio.playClickSound();
+    });
+  }
+
   document.getElementById('pause-restart-btn')?.addEventListener('click', (e) => {
     e.stopPropagation();
     eng.restartPerformance();

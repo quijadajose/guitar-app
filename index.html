@@ -1542,6 +1542,13 @@
       <div class="gameplay-pause-card">
         <p class="gameplay-pause-title">En pausa</p>
         <p class="gameplay-pause-hint" id="pause-where"></p>
+        <div class="pause-speed" id="pause-speed" role="group" aria-label="Velocidad">
+          <span class="pause-speed-label">Velocidad</span>
+          <button type="button" class="pause-speed-btn" id="pause-speed-down" aria-label="Más lento">−</button>
+          <output class="pause-speed-value" id="pause-speed-value">100 %</output>
+          <button type="button" class="pause-speed-btn" id="pause-speed-up" aria-label="Más rápido">+</button>
+          <p class="pause-speed-note" id="pause-speed-note" aria-live="polite"></p>
+        </div>
         <div class="gameplay-pause-actions">
           <button type="button" class="btn btn-primary" id="pause-resume-btn">Seguir</button>
           <button type="button" class="btn btn-secondary" id="pause-restart-btn">Reiniciar</button>
