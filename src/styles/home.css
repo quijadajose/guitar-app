@@ -1,0 +1,298 @@
+/* Portada: mosaico con una sola acción principal */
+#view-menu {
+  display: flex;
+  overflow-y: auto;
+  padding: 16px var(--gutter) 24px;
+  background: var(--bg);
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.home-title {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(104px, 1fr));
+  gap: var(--space-4);
+  height: clamp(360px, calc(100dvh - 220px), 560px);
+}
+
+.home-hero,
+.home-tile {
+  border-radius: 20px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.home-hero:hover,
+.home-tile:hover {
+  transform: translateY(-2px);
+}
+
+.home-hero {
+  grid-row: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: var(--space-2) 28px 24px;
+  overflow: hidden;
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Decorado: atenuado para que no parezcan botones */
+.home-hero-strings {
+  flex: 0 1 176px;
+  min-height: 0;
+  margin: 0 -28px auto;
+  overflow: hidden;
+  opacity: 0.3;
+  --pill-bg: var(--on-accent);
+  --pill-fg: var(--accent);
+}
+
+.home-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8vw, 112px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.home-hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 80px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  background: var(--on-accent);
+  color: var(--accent);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+}
+
+.home-hero-play {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.home-hero-play svg {
+  fill: currentColor;
+}
+
+.home-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.home-tile:hover {
+  border-color: var(--accent);
+}
+
+.home-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 16px;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.home-tile-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home-tile-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.home-tile-hint {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* En la portada los mosaicos son la navegación */
+body:has(#view-menu.view-active) .app-nav {
+  display: none;
+}
+
+/* «Ajustes» ya no es un mosaico: en la portada el botón lleva nombre */
+.settings-label {
+  display: none;
+}
+
+body:has(#view-menu.view-active) .app-chrome [data-open-settings] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: auto;
+  padding: 0 var(--space-3);
+}
+
+body:has(#view-menu.view-active) .settings-label {
+  display: inline;
+  font: 600 var(--text-sm) var(--font-family);
+}
+
+/* Teléfono vertical: el principal arriba y los tres debajo, el icono primero */
+@media (max-width: 860px) and (orientation: portrait) {
+  #view-menu {
+    padding-top: 72px;
+  }
+
+  body:has(#view-menu.view-active) .views-viewport {
+    height: 100% !important;
+  }
+
+  .home-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(280px, 1fr) auto;
+    gap: var(--space-3);
+    height: clamp(420px, calc(100dvh - 220px), 620px);
+  }
+
+  .home-hero {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding: 20px;
+  }
+
+  .home-hero-strings {
+    margin-inline: -20px;
+  }
+
+  .home-tile {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-1);
+    text-align: center;
+  }
+
+  .home-tile-title {
+    font-size: var(--text-lg);
+  }
+
+  .home-tile-hint {
+    display: none;
+  }
+}
+
+/* Teléfono horizontal: sin riel en la portada y todo a la vista */
+@media (orientation: landscape) and (max-height: 560px) {
+  body:has(#view-menu.view-active) .views-viewport {
+    left: 0 !important;
+    width: 100% !important;
+  }
+
+  #view-menu {
+    padding-block: 12px;
+  }
+
+  .home {
+    gap: var(--space-2);
+  }
+
+  .home .wordmark {
+    display: none;
+  }
+
+  /* El título ocupa la misma franja que los botones de la cabecera */
+  .home-title {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    margin: 0;
+    font-size: 26px;
+  }
+
+  .home-grid {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    height: calc(100dvh - 92px);
+  }
+
+  .home-hero {
+    gap: var(--space-2);
+    padding: 16px;
+  }
+
+  .home-hero-strings {
+    display: none;
+  }
+
+  .home-hero-title {
+    margin-top: auto;
+    font-size: 56px;
+  }
+
+  .home-hero-cta {
+    min-height: 60px;
+  }
+
+  .home-tile {
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .home-tile-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .home-tile-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero,
+  .home-tile {
+    transition: none;
+  }
+
+  .home-hero:hover,
+  .home-tile:hover {
+    transform: none;
+  }
+}

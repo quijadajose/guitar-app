@@ -91,6 +91,7 @@ export class GuitarApp {
 
   constructor() {
     this.screens = {
+      menu: document.getElementById('view-menu'),
       songs: document.getElementById('view-songs'),
       tuner: document.getElementById('view-tuner'),
       notes: document.getElementById('view-notes'),
@@ -127,8 +128,6 @@ export class GuitarApp {
   }
 
   public switchScreen(targetId: string): void {
-    // La biblioteca es el inicio; «#menu» sigue valiendo para enlaces viejos.
-    if (targetId === 'menu') targetId = 'songs';
     if (targetId === 'vs') void this.ensureVersus();
 
     // Solo ids propios: evita que un hash raro (#__proto__, #constructor) llegue a this.screens[...].

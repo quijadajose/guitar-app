@@ -7,6 +7,7 @@ import './styles/gameplay.css';
 import './styles/editor.css';
 import './styles/components.css';
 import './styles/navigation.css';
+import './styles/home.css';
 import './templates';
 import { guitarApp } from './app';
 import { initTheme } from './theme';
