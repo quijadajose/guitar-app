@@ -1073,6 +1073,7 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 #view-notes.is-sheet .fretboard-track-wrapper,
 #view-notes.is-sheet .game-hit-window,
 #view-notes.is-sheet .game-hit-zone-line,
+#view-notes.is-sheet .strike-line,
 #view-notes.is-sheet .game-measure-line,
 #view-notes.is-sheet .gameplay-bottom-bar,
 #view-notes.is-sheet .hud-mode-pill,

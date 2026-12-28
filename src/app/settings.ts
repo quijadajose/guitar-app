@@ -1,6 +1,7 @@
 import { bindAccount } from '../screens/account';
 import { applyNoteNaming, readNotationView, readNoteNaming, writeNotationView, writeNoteNaming } from '../notation/notationPreference';
 import { readTheme, writeTheme } from '../theme';
+import { applyGuide, readGuide, writeGuide } from '../guidePreference';
 import { readSessionMode, writeSessionMode } from './sessionPreference';
 import { gameplayEngine } from '../components/gameplay';
 import { sessionCalibrator } from '../components/calibration';
@@ -19,6 +20,7 @@ export function setupSettings(eng: GuitarApp): void {
     theme: readTheme,
     view: readNotationView,
     session: readSessionMode,
+    guide: readGuide,
     naming: readNoteNaming
   };
 
@@ -34,6 +36,9 @@ export function setupSettings(eng: GuitarApp): void {
       writeSessionMode(value);
       // En un duelo el modo lo fija la partida.
       if (!gameplayEngine.isVersusActive && !gameplayEngine.isLocalHotseat) gameplayEngine.setSessionMode(value);
+    },
+    guide: value => {
+      if (value === 'karaoke' || value === 'line' || value === 'none') writeGuide(value);
     },
     naming: value => {
       if (value !== 'solfege' && value !== 'letters') return;
@@ -58,6 +63,7 @@ export function setupSettings(eng: GuitarApp): void {
   };
 
   applyNoteNaming();
+  applyGuide();
 
   document.querySelectorAll<HTMLElement>('[data-open-settings]').forEach(button => {
     button.addEventListener('click', event => {

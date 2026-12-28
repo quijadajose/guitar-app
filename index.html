@@ -648,6 +648,8 @@
       <!-- Parabolic Dotted Trajectory Canvas -->
       <canvas class="trajectory-canvas"></canvas>
 
+      <div class="strike-line" aria-hidden="true"></div>
+
       <!-- Bouncing Glowing Ball -->
       <div class="bouncing-ball" style="left: 35%; top: {{ballTop}};"></div>
     </div>
@@ -1481,6 +1483,18 @@
             <div class="segmented">
               <label title="Con bucle y velocidad"><input type="radio" name="session" value="practice" aria-label="Práctica. Con bucle y velocidad"><span>Práctica</span></label>
               <label title="Un intento con puntaje"><input type="radio" name="session" value="performance" aria-label="Interpretar. Un intento con puntaje"><span>Interpretar</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="settings-row settings-row-words">
+            <legend class="visually-hidden">Guía al tocar</legend>
+            <span class="settings-row-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.500" fill="currentColor"/></svg></span>
+            <span class="settings-row-text" aria-hidden="true">
+              <span class="settings-row-title">Guía</span>
+            </span>
+            <div class="segmented">
+              <label title="La esfera salta de nota en nota"><input type="radio" name="guide" value="karaoke" aria-label="Karaoke. La esfera salta de nota en nota"><span>Karaoke</span></label>
+              <label title="Una línea marca dónde tocar"><input type="radio" name="guide" value="line" aria-label="Línea. Una línea marca dónde tocar"><span>Línea</span></label>
+              <label title="Solo las notas"><input type="radio" name="guide" value="none" aria-label="Nada. Solo las notas"><span>Nada</span></label>
             </div>
           </fieldset>
           <fieldset class="settings-row">

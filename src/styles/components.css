@@ -492,6 +492,7 @@ dialog.performance-modal-overlay .performance-modal-card {
 
 .settings-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   margin: 0;
@@ -547,6 +548,7 @@ dialog.performance-modal-overlay .performance-modal-card {
 }
 
 .settings-row .segmented {
+  margin-left: auto;
   grid-auto-columns: 44px;
   gap: 2px;
   padding: 3px;
@@ -567,6 +569,10 @@ dialog.performance-modal-overlay .performance-modal-card {
 }
 
 /* Donde el icono no alcanza para entenderse, el switch lleva la palabra */
+.settings-row-words .settings-row-text {
+  min-width: max-content;
+}
+
 .settings-row-words .segmented {
   grid-auto-columns: auto;
 }
@@ -578,7 +584,11 @@ dialog.performance-modal-overlay .performance-modal-card {
 
 @media (orientation: landscape) and (max-height: 560px) {
   .settings-row {
-    padding: var(--space-2) 0;
+    padding: var(--space-1) 0;
+  }
+
+  #settings-dialog .settings-row .segmented span {
+    min-height: 34px;
   }
 }
 

@@ -2067,3 +2067,27 @@ body:has(.gameplay-view.view-active) .turn-chip:not([hidden]) {
     min-height: 38px;
   }
 }
+
+/* Guía elegida en Ajustes: karaoke (esfera y saltos), línea o nada */
+.strike-line {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 35%;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+  transform: translateX(-50%);
+  z-index: 30;
+  pointer-events: none;
+}
+
+:root[data-guide="line"] .strike-line {
+  display: block;
+}
+
+:root:is([data-guide="line"], [data-guide="none"]) :is(.bouncing-ball, .trajectory-canvas) {
+  display: none;
+}
