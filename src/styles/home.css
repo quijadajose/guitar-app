@@ -61,6 +61,7 @@
   margin: auto -28px;
   overflow: clip;
   overflow-clip-margin: 6px;
+  container-type: inline-size;
   opacity: 0.3;
   --pill-bg: var(--on-accent);
   --pill-fg: var(--accent);
@@ -390,33 +391,40 @@ body:has(#view-menu.view-active) .app-nav {
     animation: play-nudge 1.1s ease-in-out infinite;
   }
 
-  /* Las cuerdas suenan una tras otra: aparece su chip, avanza despacio y se va. En bucle. */
+  /* Como en el juego: las notas entran por la derecha, cruzan a velocidad constante y salen.
+     Van repartidas cada dos segundos, así el mástil nunca queda vacío. */
   body:not(.player-gate-open) #view-menu.view-active .home-hero-strings b {
-    animation: chip-flow 9s ease-in-out 0.8s infinite backwards;
+    left: 0;
+    animation: chip-flow 12s linear infinite;
   }
 
+  /* La cuerda vibra cuando entra su nota */
   body:not(.player-gate-open) #view-menu.view-active .home-hero-strings i {
-    animation: string-ring 9s linear 0.8s infinite;
+    animation: string-ring 12s linear infinite;
+  }
+
+  body:not(.player-gate-open) #view-menu.view-active .home-hero-strings :is(b, i):nth-of-type(1) {
+    animation-delay: -10s;
   }
 
   body:not(.player-gate-open) #view-menu.view-active .home-hero-strings :is(b, i):nth-of-type(2) {
-    animation-delay: 1.7s;
+    animation-delay: -8s;
   }
 
   body:not(.player-gate-open) #view-menu.view-active .home-hero-strings :is(b, i):nth-of-type(3) {
-    animation-delay: 2.6s;
+    animation-delay: -6s;
   }
 
   body:not(.player-gate-open) #view-menu.view-active .home-hero-strings :is(b, i):nth-of-type(4) {
-    animation-delay: 3.5s;
+    animation-delay: -4s;
   }
 
   body:not(.player-gate-open) #view-menu.view-active .home-hero-strings :is(b, i):nth-of-type(5) {
-    animation-delay: 4.4s;
+    animation-delay: -2s;
   }
 
   body:not(.player-gate-open) #view-menu.view-active .home-hero-strings :is(b, i):nth-of-type(6) {
-    animation-delay: 5.3s;
+    animation-delay: 0s;
   }
 
   .fork,
@@ -478,10 +486,8 @@ body:has(#view-menu.view-active) .app-nav {
 }
 
 @keyframes chip-flow {
-  0% { opacity: 0; transform: translateX(48px); }
-  12% { opacity: 1; transform: translateX(20px); }
-  70% { opacity: 1; transform: translateX(-16px); }
-  84%, 100% { opacity: 0; transform: translateX(-40px); }
+  from { transform: translateX(100cqw); }
+  to { transform: translateX(-20cqw); }
 }
 
 /* Vibración corta que se apaga, cuando llega el chip */
