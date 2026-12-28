@@ -40,7 +40,7 @@ export function joinRoomWhenReady(eng: GuitarApp): void {
 
 export function checkHash(eng: GuitarApp): void {
   const raw = window.location.hash.replace(/^#/, '');
-  const hash = raw.split('?')[0] || 'songs';
+  const hash = raw.split('?')[0] || 'menu';
   const roomCode = new URLSearchParams(raw.split('?')[1] || '').get('code');
   const known = Object.prototype.hasOwnProperty.call(eng.screens, hash);
   if (known && hash === eng.currentScreenId && eng.screens[hash]?.classList.contains('view-active') && !roomCode) {
@@ -52,6 +52,6 @@ export function checkHash(eng: GuitarApp): void {
       eng.joinRoomWhenReady();
     }
   } else {
-    eng.switchScreen('songs');
+    eng.switchScreen('menu');
   }
 }

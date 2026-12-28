@@ -1,0 +1,312 @@
+/* Portada: mosaico con una sola acción principal */
+#view-menu {
+  display: flex;
+  overflow-y: auto;
+  padding: 16px var(--gutter) 24px;
+  background: var(--bg);
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-rows: repeat(3, minmax(104px, 1fr));
+  gap: var(--space-4);
+  height: clamp(380px, calc(100dvh - 140px), 620px);
+}
+
+.home-hero,
+.home-tile {
+  border-radius: 20px;
+  font-family: inherit;
+  text-align: left;
+}
+
+.home-hero {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+  padding: 28px;
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.home-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Decorado: atenuado para que no parezcan botones */
+.home-hero-strings {
+  flex: 0 1 176px;
+  min-height: 0;
+  margin: auto -28px;
+  overflow: hidden;
+  opacity: 0.3;
+  --pill-bg: var(--on-accent);
+  --pill-fg: var(--accent);
+}
+
+.home-hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.home-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8vw, 112px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.home-hero-cta {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  max-width: 360px;
+  min-height: 80px;
+  margin-left: auto;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: 999px;
+  background: var(--on-accent);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+  cursor: pointer;
+}
+
+/* Todo el mosaico verde pulsa el botón */
+.home-hero-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.home-hero:has(.home-hero-cta:focus-visible) {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.home-hero-play {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.home-hero-play svg {
+  fill: currentColor;
+}
+
+.home-tile {
+  grid-column: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.home-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.home-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 16px;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.home-tile-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home-tile-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.home-tile-hint {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* En la portada los mosaicos son la navegación */
+body:has(#view-menu.view-active) .app-nav {
+  display: none;
+}
+
+/* Cabecera: cuenta, ajustes y pantalla completa */
+.app-chrome .player-badge {
+  order: -1;
+}
+
+/* Teléfono vertical: el principal arriba y los tres debajo, el icono primero */
+@media (max-width: 860px) and (orientation: portrait) {
+  #view-menu {
+    padding-top: 72px;
+  }
+
+  body:has(#view-menu.view-active) .views-viewport {
+    height: 100% !important;
+  }
+
+  .home-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(280px, 1fr) auto;
+    gap: var(--space-3);
+    height: clamp(420px, calc(100dvh - 220px), 620px);
+  }
+
+  .home-hero {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 20px;
+  }
+
+  .home-hero-strings {
+    margin-inline: -20px;
+  }
+
+  .home-hero-cta {
+    max-width: none;
+  }
+
+  .home-tile {
+    grid-column: auto;
+    grid-row: 2;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-1);
+    text-align: center;
+  }
+
+  .home-tile-title {
+    font-size: var(--text-lg);
+  }
+
+  .home-tile-hint {
+    display: none;
+  }
+}
+
+/* Teléfono horizontal: sin riel en la portada y todo a la vista */
+@media (orientation: landscape) and (max-height: 560px) {
+  body:has(#view-menu.view-active) .views-viewport {
+    left: 0 !important;
+    width: 100% !important;
+  }
+
+  /* La cabecera va en su franja, a la derecha */
+  #view-menu {
+    padding-block: 68px 10px;
+  }
+
+  .home .wordmark {
+    display: none;
+  }
+
+  .home-grid {
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    height: calc(100dvh - 78px);
+  }
+
+  .home-hero {
+    gap: var(--space-2);
+    padding: 16px;
+  }
+
+  .home-title {
+    font-size: 28px;
+  }
+
+  .home-hero-strings {
+    display: none;
+  }
+
+  .home-hero-foot {
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+    margin-top: auto;
+  }
+
+  .home-hero-title {
+    font-size: 48px;
+  }
+
+  .home-hero-cta {
+    flex-basis: 0;
+    min-height: 60px;
+    font-size: var(--text-lg);
+  }
+
+  .home-tile {
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .home-tile-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .home-tile-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-tile {
+    transition: none;
+  }
+
+  .home-tile:hover {
+    transform: none;
+  }
+}

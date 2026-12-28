@@ -82,21 +82,25 @@
   <!-- Master Application Container -->
   <main class="app-container" id="guitar-app">
     <nav class="app-nav" aria-label="Principal">
+      <button class="app-nav-item" type="button" data-target="menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>
+        <span>Inicio</span>
+      </button>
       <button class="app-nav-item" type="button" data-target="songs">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
         <span>Tocar</span>
       </button>
       <button class="app-nav-item" type="button" data-target="tuner">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v8M5 20a8 8 0 0114 0M4 12h2M18 12h2M7 6.5l1.4 1.4M17 6.5l-1.4 1.4"/></svg>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v7a4 4 0 008 0V3M12 14v7"/></svg>
         <span>Afinar</span>
+      </button>
+      <button class="app-nav-item" type="button" data-target="vs">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0112 0M15 15a5 5 0 017 5"/></svg>
+        <span>Duelo</span>
       </button>
       <button class="app-nav-item" type="button" data-target="editor">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>
         <span>Crear</span>
-      </button>
-      <button class="app-nav-item" type="button" data-target="vs">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>
-        <span>Duelo</span>
       </button>
     </nav>
     <div class="app-chrome">
@@ -158,7 +162,47 @@
     <!-- Main Viewport for Screens -->
     <div class="views-viewport" id="viewport">
 
-      <section class="screen-view view-active" id="view-songs" aria-label="Elegir canción">
+      <section class="screen-view view-active" id="view-menu" aria-label="Inicio">
+        <div class="home">
+          <p class="wordmark">guitar</p>
+          <div class="home-grid">
+            <button class="home-tile" type="button" data-nav="tuner">
+              <span class="home-tile-icon"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v7a4 4 0 008 0V3M12 14v7"/></svg></span>
+              <span class="home-tile-text">
+                <span class="home-tile-title">Afinar</span>
+                <span class="home-tile-hint">Poné la guitarra a punto</span>
+              </span>
+            </button>
+            <button class="home-tile" type="button" data-nav="vs">
+              <span class="home-tile-icon"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0112 0M15 15a5 5 0 017 5"/></svg></span>
+              <span class="home-tile-text">
+                <span class="home-tile-title">Duelo</span>
+                <span class="home-tile-hint">Jugá contra otra persona</span>
+              </span>
+            </button>
+            <button class="home-tile" type="button" data-nav="editor">
+              <span class="home-tile-icon"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span>
+              <span class="home-tile-text">
+                <span class="home-tile-title">Crear</span>
+                <span class="home-tile-hint">Escribí una canción</span>
+              </span>
+            </button>
+            <div class="home-hero">
+              <h1 class="home-title">¿Qué tocamos hoy?</h1>
+              <span class="strings home-hero-strings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b>0</b><b>2</b><b>3</b><b>0</b><b>2</b><b>3</b></span>
+              <div class="home-hero-foot">
+                <span class="home-hero-title" aria-hidden="true">Tocar</span>
+                <button class="home-hero-cta" type="button" data-nav="songs">
+                  <span class="home-hero-play"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg></span>
+                  Empezar a tocar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen-view view-hidden" id="view-songs" aria-label="Elegir canción">
         <div class="song-picker">
           <header class="song-picker-header">
             <h1 class="song-picker-title">Elegí una canción</h1>
