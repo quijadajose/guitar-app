@@ -52,6 +52,8 @@ export class GameplayEngine {
   public exitTarget: 'editor' | 'songs' = 'songs';
   /** Modo pedido para la próxima canción, por encima de la preferencia. */
   public requestedSessionMode: GameplaySessionMode | null = null;
+  /** Velocidad elegida en la ficha de la canción; solo cuenta en Práctica. */
+  public requestedSpeed: number | null = null;
   /** When set, playback is the sheet cursor instead of the fretboard loop. */
   public sheetClock: { play(): void; pause(): void } | null = null;
   /** Moves the sheet cursor from the gameplay clock. */
@@ -223,8 +225,8 @@ export class GameplayEngine {
   }
 
   /** Velocidad desde la pausa. En Interpretar no se puede puntuar a otra velocidad: pasa a Práctica. */
-  public changeSpeedFromPause(delta: number): void {
-    if (this.isVersusActive || this.isLocalHotseat) return;
+  public setSpeedFromPause(speed: number): void {
+    if (this.isVersusActive || this.isLocalHotseat || speed === this.speedMultiplier) return;
     if (this.sessionMode === 'performance') {
       this.setSessionMode('practice');
       // Solo se pidió velocidad: no dejar armado un bucle.
@@ -234,7 +236,7 @@ export class GameplayEngine {
       this.updateSessionModeUI();
       this.updateUI();
     }
-    this.adjustSpeed(delta);
+    this.setSpeed(speed);
   }
 
   public updatePauseSpeed(): void {
@@ -242,6 +244,8 @@ export class GameplayEngine {
     if (!box) return;
     const sheet = document.getElementById('view-notes')?.matches('.view-active.is-sheet');
     box.hidden = this.isVersusActive || this.isLocalHotseat || Boolean(sheet);
+    const range = document.getElementById('pause-speed-range') as HTMLInputElement | null;
+    if (range) range.value = String(Math.round(this.speedMultiplier * 100));
     const value = document.getElementById('pause-speed-value');
     if (value) value.textContent = `${Math.round(this.speedMultiplier * 100)} %`;
     const note = document.getElementById('pause-speed-note');
@@ -383,6 +387,7 @@ export class GameplayEngine {
     this.renderTimelineMarkers();
     this.updateUI();
     this.setSessionMode(this.requestedSessionMode ?? readSessionMode());
+    if (this.requestedSpeed !== null) this.setSpeed(this.requestedSpeed);
     this.requestedSessionMode = null;
     this.renderFrame();
     this.updatePlayPauseIcons();
@@ -467,6 +472,7 @@ export class GameplayEngine {
     this.renderTimelineMarkers();
     this.updateUI();
     this.setSessionMode(this.requestedSessionMode ?? readSessionMode());
+    if (this.requestedSpeed !== null) this.setSpeed(this.requestedSpeed);
     this.requestedSessionMode = null;
     this.renderFrame();
   }
