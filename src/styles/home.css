@@ -81,25 +81,43 @@
   line-height: 0.9;
 }
 
+/* El botón solo ocupa sitio; la píldora es lo que se ve y se mueve. Si se transformara
+   el botón, su ::after dejaría de cubrir todo el mosaico. */
 .home-hero-cta {
   display: flex;
   flex: 1 1 260px;
+  max-width: 360px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.home-hero-cta:focus-visible {
+  outline: none;
+}
+
+.home-hero-pill {
+  display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  max-width: 360px;
   min-height: 80px;
-  margin-left: auto;
   padding: var(--space-2) var(--space-4);
-  border: 0;
   border-radius: 999px;
   background: var(--on-accent);
   color: var(--accent);
-  font-family: inherit;
   font-size: clamp(20px, 2vw, 26px);
   font-weight: 800;
   box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
-  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+
+.home-hero-cta:is(:hover, :focus-visible) .home-hero-pill {
+  box-shadow: 0 18px 40px rgb(0 0 0 / 40%);
 }
 
 /* Todo el mosaico verde pulsa el botón */
@@ -283,6 +301,9 @@ body:has(#view-menu.view-active) .app-nav {
 
   .home-hero-cta {
     flex-basis: 0;
+  }
+
+  .home-hero-pill {
     min-height: 60px;
     font-size: var(--text-lg);
   }
@@ -351,6 +372,23 @@ body:has(#view-menu.view-active) .app-nav {
     animation: hero-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 
+  /* El botón crece, el círculo late y el triángulo empuja hacia delante */
+  .home-hero-cta:is(:hover, :focus-visible) .home-hero-pill {
+    transform: translateY(-3px) scale(1.04);
+  }
+
+  .home-hero-cta:active .home-hero-pill {
+    transform: scale(0.98);
+  }
+
+  .home-hero-cta:is(:hover, :focus-visible) .home-hero-play {
+    animation: play-pulse 1.1s ease-out infinite;
+  }
+
+  .home-hero-cta:is(:hover, :focus-visible) .home-hero-play svg {
+    animation: play-nudge 1.1s ease-in-out infinite;
+  }
+
   .fork,
   .wave,
   .duel-guitar,
@@ -407,6 +445,16 @@ body:has(#view-menu.view-active) .app-nav {
     opacity: 0;
     transform: translateY(60px);
   }
+}
+
+@keyframes play-pulse {
+  from { box-shadow: 0 0 0 0 var(--accent); }
+  to { box-shadow: 0 0 0 14px transparent; }
+}
+
+@keyframes play-nudge {
+  0%, 60%, 100% { transform: translateX(0); }
+  30% { transform: translateX(4px); }
 }
 
 @keyframes fork-vibrate {
