@@ -150,6 +150,15 @@ export function setupScrubbingListeners(eng: GameplayEngine): void {
     });
   }
 
+  document.getElementById('pause-restart-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    eng.restartPerformance();
+  });
+
+  document.getElementById('perf-btn-section')?.addEventListener('click', (e) => {
+    eng.practiceSection(Number((e.currentTarget as HTMLElement).dataset.section));
+  });
+
   const pauseExitBtn = document.getElementById('pause-exit-btn');
   if (pauseExitBtn) {
     pauseExitBtn.addEventListener('click', (e) => {

@@ -1,3 +1,4 @@
+import { chordDiagram } from './chordDiagram';
 import { guitarAudio } from '../audio/audioEngine';
 import { chordMatchesChroma } from '../audio/chords';
 import {
@@ -21,16 +22,6 @@ const CAPTURE_MS = 420;
 const MAX_CHROMA_FRAMES = 8;
 const MAX_CHORD_PROMPTS = 4;
 
-const CHORD_NUT: Record<string, Array<'O' | 'X' | ''>> = {
-  Am: ['O', '', '', '', 'O', 'X'],
-  C: ['O', '', '', '', '', 'X'],
-  Em: ['O', 'O', 'O', '', '', ''],
-  G: ['', 'O', 'O', '', '', ''],
-  D: ['O', '', '', '', 'X', 'X'],
-  Dm: ['O', '', '', '', 'X', 'X'],
-  F: ['', '', '', '', '', 'X'],
-  E: ['O', 'O', 'O', '', '', '']
-};
 
 export class SessionCalibrator {
   public isActive = false;
@@ -40,8 +31,7 @@ export class SessionCalibrator {
   private hintEl: HTMLElement | null = null;
   private counterEl: HTMLElement | null = null;
   private nameEl: HTMLElement | null = null;
-  private svgEl: SVGElement | null = null;
-  private nutEl: HTMLElement | null = null;
+  private shapeEl: HTMLElement | null = null;
   private cardEl: HTMLElement | null = null;
   private dots: HTMLElement[] = [];
 
@@ -63,8 +53,7 @@ export class SessionCalibrator {
     this.hintEl = document.getElementById('calib-hint');
     this.counterEl = document.getElementById('calib-counter');
     this.nameEl = document.getElementById('calib-chord-name');
-    this.svgEl = document.querySelector('#calib-chord-svg');
-    this.nutEl = document.getElementById('calib-nut');
+    this.shapeEl = document.getElementById('calib-chord-shape');
     this.cardEl = document.getElementById('calib-chord-card');
     this.dots = Array.from(document.querySelectorAll('#calib-mic-dots .calib-mic-dot'));
 
@@ -205,8 +194,7 @@ export class SessionCalibrator {
     if (this.hintEl) this.hintEl.textContent = 'Así medimos el ruido de la habitación antes de tu guitarra.';
     if (this.counterEl) this.counterEl.textContent = '';
     if (this.nameEl) this.nameEl.textContent = '…';
-    this.paintNut([]);
-    this.clearDots();
+    this.paintShape(null);
   }
 
   private renderPrompt(): void {
@@ -219,46 +207,17 @@ export class SessionCalibrator {
       if (this.titleEl) this.titleEl.textContent = 'Tocá los acordes antes de comenzar la canción';
       if (this.hintEl) this.hintEl.textContent = 'Un rasgueo claro. Así escuchamos cómo suena tu guitarra hoy.';
       if (this.nameEl) this.nameEl.textContent = prompt.name;
-      this.paintNut(CHORD_NUT[prompt.name] ?? []);
-      this.paintDots(prompt.name);
+      this.paintShape(prompt.name);
     } else {
       if (this.titleEl) this.titleEl.textContent = 'Tocá una nota para ajustar el micrófono';
       if (this.hintEl) this.hintEl.textContent = 'Cualquier cuerda sirve. Medimos qué tan fuerte llega tu guitarra.';
       if (this.nameEl) this.nameEl.textContent = prompt.name;
-      this.paintNut([]);
-      this.clearDots();
+      this.paintShape(null);
     }
   }
 
-  private paintNut(marks: Array<'O' | 'X' | ''>): void {
-    if (!this.nutEl) return;
-    this.nutEl.replaceChildren();
-    for (let i = 0; i < 6; i++) {
-      const span = document.createElement('span');
-      span.className = 'calib-nut-mark';
-      span.textContent = marks[i] ?? '';
-      this.nutEl.appendChild(span);
-    }
-  }
-
-  private paintDots(chordName: string): void {
-    if (!this.svgEl) return;
-    this.svgEl.querySelectorAll('.calib-finger-dot').forEach(dot => dot.remove());
-    const diagram = gameplayEngine.chordDiagrams[chordName];
-    if (!diagram) return;
-    for (const d of diagram.dots) {
-      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      circle.setAttribute('class', 'calib-finger-dot');
-      circle.setAttribute('cx', String(d.cx));
-      circle.setAttribute('cy', String(d.cy));
-      circle.setAttribute('r', '7');
-      circle.style.fill = d.color;
-      this.svgEl.appendChild(circle);
-    }
-  }
-
-  private clearDots(): void {
-    this.svgEl?.querySelectorAll('.calib-finger-dot').forEach(dot => dot.remove());
+  private paintShape(chordName: string | null): void {
+    this.shapeEl?.replaceChildren(...(chordName ? [chordDiagram(chordName)] : []));
   }
 
   private noiseFloor(): number {

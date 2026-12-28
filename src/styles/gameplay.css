@@ -30,19 +30,21 @@
   gap: 14px;
 }
 
-.gameplay-view.is-playing .hud-left-group,
+.gameplay-view.is-playing .hud-exit-btn,
 .gameplay-view.is-playing .hud-mode-pill,
 .gameplay-view.is-playing .hud-speed-controller-pill {
   display: none;
 }
 
 .gameplay-view.is-playing .gameplay-hud-top {
-  justify-content: flex-end;
   pointer-events: none;
 }
 
-.gameplay-view.is-playing .hud-right-group,
-.gameplay-view.is-playing .hud-chord-card {
+.gameplay-view.is-playing .hud-left-group {
+  pointer-events: auto;
+}
+
+.gameplay-view.is-playing .hud-right-group {
   pointer-events: none;
 }
 
@@ -321,45 +323,6 @@
   0% { transform: scale(1); }
   50% { transform: scale(1.3); filter: drop-shadow(0 0 16px var(--accent)); }
   100% { transform: scale(1); }
-}
-
-/* Mini HUD Chord Diagram Card (Screen 4) */
-.hud-chord-card {
-  width: 140px;
-  height: 96px;
-  background: rgba(18, 30, 48, 0.75);
-  backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(var(--ink), 0.25);
-  border-radius: 12px;
-  padding: 6px 8px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.hud-chord-card.pulse {
-  transform: scale(1.08);
-  border-color: var(--accent);
-  box-shadow: 0 0 25px rgba(53, 217, 166, 0.6);
-}
-
-.hud-chord-card-title {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 2px;
-}
-
-.hud-chord-mini-fretboard {
-  position: relative;
-  flex: 1;
-  width: 100%;
-}
-
-.hud-chord-mini-svg {
-  width: 100%;
-  height: 100%;
 }
 
 /* Score Counter (Top Right) */
@@ -769,44 +732,19 @@
   transform: translateY(-8px);
 }
 
-/* Coral Red Am Block */
-.chord-block-coral {
-  background: linear-gradient(180deg, #f06460 0%, #db4a46 75%, #b93734 100%) !important;
+/* Color por acorde (--chord lo pone el motor) */
+.game-chord-block {
+  background: linear-gradient(180deg, var(--chord) 0%, color-mix(in srgb, var(--chord) 80%, #000) 100%);
   border-top: 2px solid rgba(255, 255, 255, 0.5);
-  border-bottom: 7px solid #8e2523;
-}
-.chord-block-coral .chord-block-front {
-  background: linear-gradient(180deg, #d33f3b 0%, #a82e2b 100%);
+  border-bottom: 7px solid color-mix(in srgb, var(--chord) 55%, #000);
 }
 
-/* Violet Purple Am Block */
-.chord-block-purple {
-  background: linear-gradient(180deg, #aa22e6 0%, #8c16c2 75%, #6e0c9c 100%) !important;
-  border-top: 2px solid rgba(255, 255, 255, 0.5);
-  border-bottom: 7px solid #4a066b;
-}
-.chord-block-purple .chord-block-front {
-  background: linear-gradient(180deg, #8113b3 0%, #5e0b85 100%);
+.game-chord-block .chord-block-front {
+  background: color-mix(in srgb, var(--chord) 68%, #000);
 }
 
-/* Emerald Green C Block */
-.chord-block-green {
-  background: linear-gradient(180deg, #2ecc71 0%, #27ae60 75%, #1e8449 100%) !important;
-  border-top: 2px solid rgba(255, 255, 255, 0.5);
-  border-bottom: 7px solid #145a32;
-}
-.chord-block-green .chord-block-front {
-  background: linear-gradient(180deg, #229954 0%, #196f3d 100%);
-}
-
-/* Orange Em Block */
-.chord-block-orange {
-  background: linear-gradient(180deg, #f39c12 0%, #e67e22 75%, #d35400 100%) !important;
-  border-top: 2px solid rgba(255, 255, 255, 0.5);
-  border-bottom: 7px solid #935116;
-}
-.chord-block-orange .chord-block-front {
-  background: linear-gradient(180deg, #d68910 0%, #ba4a00 100%);
+.chord-section-badge:empty {
+  display: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -1761,10 +1699,6 @@
 /* --------------------------------------------------------------------------
    Tema claro: lo que en oscuro brillaba sobre negro
    -------------------------------------------------------------------------- */
-:root[data-theme="light"] .hud-chord-card {
-  background: var(--surface);
-}
-
 :root[data-theme="light"] .track-string.steel {
   background: linear-gradient(180deg, #b9bfcc 0%, #7f8494 60%, #5d6272 100%);
 }
@@ -1820,4 +1754,250 @@
 
 body:has(.gameplay-view.view-active) .turn-chip:not([hidden]) {
   display: block;
+}
+
+/* --------------------------------------------------------------------------
+   HUD: canción, nota que sigue, acordes, partes
+   -------------------------------------------------------------------------- */
+.hud-song {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.hud-song-title,
+.hud-song-meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hud-song-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hud-song-meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Con los controles a la vista el título necesita su propia fila */
+@media (max-width: 1280px) {
+  .gameplay-view:not(.is-playing) .gameplay-hud-top {
+    flex-wrap: wrap;
+  }
+
+  .gameplay-view:not(.is-playing) .hud-song {
+    order: 5;
+    flex-basis: 100%;
+  }
+}
+
+/* En Interpretar no hay velocidad ni bucle que mostrar */
+.hud-speed-controller-pill.performance-locked {
+  display: none;
+}
+
+.hud-now {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 1.5em;
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text);
+}
+
+#hud-heard {
+  color: var(--accent);
+}
+
+.gameplay-view.is-sheet .hud-now {
+  display: none;
+}
+
+.chord-guide {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--space-6, 24px);
+  min-height: 0;
+  margin-top: var(--space-3);
+  pointer-events: none;
+}
+
+.chord-guide figure {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.chord-guide figure[hidden] {
+  display: none;
+}
+
+.chord-guide figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.chord-guide figcaption span,
+.chord-guide figcaption small {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.chord-guide figcaption strong {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.chord-guide-now .chord-diagram {
+  width: 300px;
+}
+
+.chord-guide-next {
+  opacity: 0.75;
+}
+
+.chord-guide-next .chord-diagram {
+  width: 200px;
+}
+
+.chord-diagram {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.cd-string,
+.cd-fret {
+  stroke: var(--line-control);
+  stroke-width: 1;
+}
+
+.cd-nut {
+  stroke: var(--text);
+  stroke-width: 4;
+}
+
+.cd-number,
+.cd-mark {
+  fill: var(--text-muted);
+  font: 600 11px var(--font-mono);
+  text-anchor: middle;
+}
+
+.cd-mark {
+  fill: var(--text);
+  font-size: 14px;
+}
+
+.cd-finger {
+  font: 700 10px var(--font-mono);
+  text-anchor: middle;
+}
+
+.calib-chord-shape {
+  width: min(320px, 70vw);
+}
+
+.timeline-section {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding-left: 3px;
+  border-left: 2px solid var(--text);
+  font: 700 10px/1 var(--font-mono);
+  color: var(--text);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Pausa */
+.gameplay-pause-overlay {
+  align-items: center;
+  padding-top: 0;
+  background: rgba(var(--overlay), 0.5);
+}
+
+.gameplay-pause-card {
+  max-width: min(420px, calc(100% - 32px));
+}
+
+.gameplay-pause-actions {
+  flex-wrap: wrap;
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  /* El título comparte la franja con la pausa y el puntaje */
+  .gameplay-view .gameplay-hud-top {
+    flex-wrap: nowrap;
+  }
+
+  .gameplay-view:not(.is-playing) .gameplay-hud-top {
+    flex-wrap: wrap;
+  }
+
+  .gameplay-view .hud-song-title {
+    font-size: var(--text-md);
+  }
+
+  .hud-now {
+    display: none;
+  }
+
+  .chord-guide {
+    justify-content: flex-start;
+    gap: var(--space-3);
+    margin-top: 0;
+  }
+
+  .chord-guide figure {
+    padding: 4px 8px;
+  }
+
+  .chord-guide figcaption {
+    margin: 0;
+  }
+
+  .chord-guide figcaption strong {
+    font-size: var(--text-lg);
+  }
+
+  .chord-guide figcaption small {
+    display: none;
+  }
+
+  .chord-guide-now .chord-diagram {
+    width: 170px;
+  }
+
+  .chord-guide-next .chord-diagram {
+    width: 110px;
+  }
+}
+
+.gameplay-calib-overlay .calib-chord-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.gameplay-calib-overlay .calib-chord-name {
+  color: var(--text);
+}
+
+/* La partitura trae su propio título y controles */
+.gameplay-view.is-sheet .hud-song {
+  display: none;
 }

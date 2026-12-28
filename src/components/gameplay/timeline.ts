@@ -1,5 +1,4 @@
-import { fingerColor } from '../../design/colors';
-import { sanitizeCssColor } from '../../songSafety';
+import { chordColor, fingerColor } from '../../design/colors';
 import type { GameplayEngine } from '../gameplay';
 
 export function renderTimelineMarkers(eng: GameplayEngine): void {
@@ -7,7 +6,16 @@ export function renderTimelineMarkers(eng: GameplayEngine): void {
   const trackArea = document.querySelector(`${activeViewId} .timeline-track-area`);
   if (!trackArea) return;
 
-  trackArea.querySelectorAll('.timeline-mini-marker').forEach(m => m.remove());
+  trackArea.querySelectorAll('.timeline-mini-marker, .timeline-section').forEach(m => m.remove());
+
+  eng.sections.forEach((section, i) => {
+    const mark = document.createElement('span');
+    mark.className = 'timeline-section';
+    mark.style.left = `${(section.start / eng.songDuration) * 100}%`;
+    mark.textContent = String(i + 1);
+    mark.setAttribute('aria-hidden', 'true');
+    trackArea.appendChild(mark);
+  });
 
   if (eng.mode === 'notes') {
     eng.notesTrack.forEach(n => {
@@ -33,7 +41,7 @@ export function renderTimelineMarkers(eng: GameplayEngine): void {
         marker.dataset.tlId = `c-${c.id}`;
         marker.style.left = `${leftPercent}%`;
         marker.style.width = `${widthPercent}%`;
-        marker.style.background = sanitizeCssColor(c.color);
+        marker.style.background = chordColor(c.chord);
         if (c.hit) marker.classList.add('is-hit');
         if (c.missed) marker.classList.add('is-miss');
         trackArea.appendChild(marker);

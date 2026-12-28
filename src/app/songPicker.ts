@@ -1,3 +1,4 @@
+import { bestAccuracy, songKey } from '../game/history';
 import { songEditor } from '../components/editor';
 import { clearLibrary, listNotePickerItems, removeWithUndo } from '../songLibrary';
 import { formatDuration, openSongDetail, renderContinueCard, searchKey } from './songDetail';
@@ -221,7 +222,8 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
       const meta = document.createElement('span');
       meta.className = 'song-picker-item-meta';
       const count = item.song.mode === 'chords' ? `${item.song.chords.length} acordes` : `${item.song.notes.length} notas`;
-      meta.textContent = `${item.song.section} · ${count} · ${formatDuration(item.song)}`;
+      const best = bestAccuracy(songKey(item.song.mode, item.song.title));
+      meta.textContent = `${item.song.section} · ${count} · ${formatDuration(item.song)}${best === null ? '' : ` · Mejor ${best} %`}`;
       textWrap.append(title, meta);
       const bpm = document.createElement('span');
       bpm.className = 'song-picker-item-bpm';
