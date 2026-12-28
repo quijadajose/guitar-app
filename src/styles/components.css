@@ -541,10 +541,6 @@ dialog.performance-modal-overlay .performance-modal-card {
 .settings-row:has(input[value="system"]:checked) [data-value="system"],
 .settings-row:has(input[value="dark"]:checked) [data-value="dark"],
 .settings-row:has(input[value="light"]:checked) [data-value="light"],
-.settings-row:has(input[value="fretboard"]:checked) [data-value="fretboard"],
-.settings-row:has(input[value="sheet"]:checked) [data-value="sheet"],
-.settings-row:has(input[value="practice"]:checked) [data-value="practice"],
-.settings-row:has(input[value="performance"]:checked) [data-value="performance"],
 .settings-row:has(input[value="solfege"]:checked) [data-value="solfege"],
 .settings-row:has(input[value="letters"]:checked) [data-value="letters"] {
   display: inline;
@@ -568,6 +564,16 @@ dialog.performance-modal-overlay .performance-modal-card {
   border-color: transparent;
   background: var(--accent-tint);
   color: var(--accent);
+}
+
+/* Donde el icono no alcanza para entenderse, el switch lleva la palabra */
+.settings-row-words .segmented {
+  grid-auto-columns: auto;
+}
+
+.settings-row-words .segmented span {
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
 }
 
 @media (orientation: landscape) and (max-height: 560px) {
