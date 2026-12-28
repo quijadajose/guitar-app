@@ -67,6 +67,13 @@ export function setupEventListeners(eng: SongEditor): void {
   });
 
   setupGridKeyboard(eng);
+  document.getElementById('editor-new-btn')?.addEventListener('click', () => {
+    eng.stopSequencerPlayback();
+    // La canción anterior queda guardada en «Mías».
+    eng.saveToStorage();
+    eng.loadPreset('empty_notes');
+    eng.saveToStorage();
+  });
   document.querySelectorAll<HTMLButtonElement>('.editor-mode-btn').forEach(button => {
     button.addEventListener('click', () => {
       const mode = button.dataset.mode === 'chords' ? 'chords' : 'notes';

@@ -25,15 +25,12 @@ import { checkHash, joinRoomWhenReady, refreshBackends } from './app/routing';
 
 export class GuitarApp {
   public screens: Record<string, HTMLElement | null> = {};
-  public navBtns: NodeListOf<HTMLElement>;
   public skipBtns: NodeListOf<HTMLElement>;
-  public menuCards: NodeListOf<HTMLElement>;
-  public backBtns: NodeListOf<HTMLElement>;
 
-  public currentScreenId: string = 'menu';
+  public currentScreenId: string = '';
   public multiplayerOnline = false;
   public supabaseOnline = false;
-  public readonly flowOrder: string[] = ['tuner', 'songs', 'chords', 'menu'];
+  public readonly flowOrder: string[] = ['tuner', 'songs'];
 
   // Tuner state
   public activePeg: number = 2;
@@ -94,7 +91,6 @@ export class GuitarApp {
 
   constructor() {
     this.screens = {
-      menu: document.getElementById('view-menu'),
       songs: document.getElementById('view-songs'),
       tuner: document.getElementById('view-tuner'),
       notes: document.getElementById('view-notes'),
@@ -103,10 +99,7 @@ export class GuitarApp {
       vs: document.getElementById('view-vs')
     };
 
-    this.navBtns = document.querySelectorAll<HTMLElement>('.view-tab-btn');
     this.skipBtns = document.querySelectorAll<HTMLElement>('.btn-skip');
-    this.menuCards = document.querySelectorAll<HTMLElement>('[data-nav]');
-    this.backBtns = document.querySelectorAll<HTMLElement>('.btn-back-menu');
   }
 
   public init(): void {
@@ -134,13 +127,9 @@ export class GuitarApp {
   }
 
   public switchScreen(targetId: string): void {
-    const hashRaw = window.location.hash.replace(/^#/, '');
-    const roomLink = hashRaw.startsWith('vs') && /(?:^|[?&])code=/i.test(hashRaw);
-    if (targetId === 'vs' && !this.multiplayerOnline && !roomLink) {
-      targetId = 'menu';
-    } else if (targetId === 'vs') {
-      void this.ensureVersus();
-    }
+    // La biblioteca es el inicio; «#menu» sigue valiendo para enlaces viejos.
+    if (targetId === 'menu') targetId = 'songs';
+    if (targetId === 'vs') void this.ensureVersus();
 
     // Solo ids propios: evita que un hash raro (#__proto__, #constructor) llegue a this.screens[...].
     if (!Object.prototype.hasOwnProperty.call(this.screens, targetId) || !this.screens[targetId]) {
@@ -165,9 +154,9 @@ export class GuitarApp {
       window.location.hash = targetId;
     }
 
-    this.navBtns.forEach(btn => {
-      const isTarget = btn.getAttribute('data-target') === targetId;
-      btn.classList.toggle('active', isTarget);
+    document.querySelectorAll('.app-nav-item').forEach(item => {
+      if (item.getAttribute('data-target') === targetId) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
     });
 
     Object.keys(this.screens).forEach(id => {
@@ -193,7 +182,7 @@ export class GuitarApp {
 
     if (targetId === 'notes' || targetId === 'chords') {
       if (fromId !== 'notes' && fromId !== 'chords') {
-        gameplayEngine.exitTarget = fromId === 'editor' ? 'editor' : fromId === 'songs' ? 'songs' : 'menu';
+        gameplayEngine.exitTarget = fromId === 'editor' ? 'editor' : 'songs';
       }
       if (queued) {
         gameplayEngine.loadCustomSong(queued);

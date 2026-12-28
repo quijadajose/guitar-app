@@ -16,8 +16,6 @@ export async function refreshBackends(eng: GuitarApp): Promise<void> {
   document.querySelectorAll<HTMLElement>('[data-supabase]').forEach(el => {
     el.hidden = !supabaseUp;
   });
-  const roomLink = /(?:^|[?&])code=/i.test(window.location.hash);
-  if (!multiplayer && eng.currentScreenId === 'vs' && !roomLink) eng.switchScreen('menu');
   if (!supabaseUp && eng.activeSongTab === 'community') {
     document.querySelector<HTMLButtonElement>('.song-tab-btn[data-tab="lessons"]')?.click();
   }
@@ -42,7 +40,7 @@ export function joinRoomWhenReady(eng: GuitarApp): void {
 
 export function checkHash(eng: GuitarApp): void {
   const raw = window.location.hash.replace(/^#/, '');
-  const hash = raw.split('?')[0] || 'menu';
+  const hash = raw.split('?')[0] || 'songs';
   const roomCode = new URLSearchParams(raw.split('?')[1] || '').get('code');
   const known = Object.prototype.hasOwnProperty.call(eng.screens, hash);
   if (known && hash === eng.currentScreenId && eng.screens[hash]?.classList.contains('view-active') && !roomCode) {
@@ -54,6 +52,6 @@ export function checkHash(eng: GuitarApp): void {
       eng.joinRoomWhenReady();
     }
   } else {
-    eng.switchScreen('menu');
+    eng.switchScreen('songs');
   }
 }

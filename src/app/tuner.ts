@@ -1,9 +1,16 @@
+import { queueGameplaySong } from '../screens';
+import { soundProbeSong } from '../songs/soundProbe';
 import { guitarAudio } from '../audio/audioEngine';
 import { tunerMotion } from '../components/tunerMotion';
 import { cloneTemplate, slot } from '../dom';
 import type { GuitarApp } from '../app';
 
 export function setupTuner(eng: GuitarApp): void {
+  document.getElementById('tuner-probe-btn')?.addEventListener('click', () => {
+    queueGameplaySong(soundProbeSong);
+    eng.switchScreen('notes');
+  });
+
   const pegButtons = document.querySelectorAll<HTMLElement>('.tuner-peg-badge');
   const tunerContinueBtn = document.getElementById('tuner-continue-btn');
   const btnEnableMic = document.getElementById('tuner-btn-enable-mic');

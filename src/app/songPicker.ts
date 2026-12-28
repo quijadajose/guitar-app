@@ -1,7 +1,6 @@
 import { songEditor } from '../components/editor';
-import { queueGameplaySong } from '../screens';
 import { clearLibrary, listNotePickerItems, removeWithUndo } from '../songLibrary';
-import { soundProbeSong } from '../songs/soundProbe';
+import { formatDuration, openSongDetail, renderContinueCard, searchKey } from './songDetail';
 import { communityRecordToSongProject, fetchCommunitySongs, fetchMyLikes, recordSongPlay, setSongLike, type CommunitySongRecord, type DifficultyLevel } from '../services/supabase';
 import { DIFFICULTY_LEVELS } from './helpers';
 import type { GuitarApp } from '../app';
@@ -89,6 +88,8 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
   const generation = ++eng.songPickerGeneration;
   list.replaceChildren();
 
+  renderContinueCard(eng);
+
   if (eng.activeSongTab === 'community') {
     const loading = document.createElement('p');
     loading.className = 'empty';
@@ -113,6 +114,8 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
     const pageInfo = document.getElementById('comm-page-info');
     const prevBtn = document.getElementById('comm-prev-page') as HTMLButtonElement | null;
     const nextBtn = document.getElementById('comm-next-page') as HTMLButtonElement | null;
+    const pagination = document.getElementById('community-pagination');
+    if (pagination) pagination.hidden = res.totalCount === 0;
     if (pageInfo) pageInfo.textContent = `Página ${res.currentPage} de ${res.totalPages} (${res.totalCount} canciones)`;
     if (prevBtn) prevBtn.disabled = res.currentPage <= 1;
     if (nextBtn) nextBtn.disabled = res.currentPage >= res.totalPages;
@@ -120,7 +123,9 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
     if (!res.songs.length) {
       const empty = document.createElement('p');
       empty.className = 'empty';
-      empty.textContent = 'No se encontraron canciones en la comunidad con esos filtros. ¡Sé el primero en publicar una desde el editor!';
+      empty.textContent = eng.communitySearch || eng.communityDifficulty !== 'all'
+        ? 'Nada coincide con esa búsqueda o dificultad.'
+        : 'Todavía no hay canciones en la comunidad. Publicá la primera desde Crear.';
       list.appendChild(empty);
       return;
     }
@@ -154,10 +159,7 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
 
       btn.append(textWrap, bpm);
       btn.addEventListener('click', () => {
-        const songProject = communityRecordToSongProject(item);
-        void recordSongPlay(item.id);
-        queueGameplaySong(songProject);
-        eng.switchScreen(songProject.mode === 'chords' ? 'chords' : 'notes');
+        openSongDetail(eng, communityRecordToSongProject(item), () => void recordSongPlay(item.id));
       });
 
       row.appendChild(btn);
@@ -167,10 +169,10 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
     return;
   }
 
-  const items = listNotePickerItems(songEditor.presets, eng.playKind);
-  const lessons = eng.playKind === 'notes'
-    ? [{ id: 'builtin:sound_probe', source: 'leccion' as const, song: soundProbeSong }, ...items.filter(item => item.source === 'leccion')]
-    : items.filter(item => item.source === 'leccion');
+  const query = searchKey(eng.communitySearch);
+  const items = listNotePickerItems(songEditor.presets, eng.playKind)
+    .filter(item => !query || searchKey(item.song.title).includes(query));
+  const lessons = items.filter(item => item.source === 'leccion');
   const yours = items.filter(item => item.source === 'tuya');
 
   const addGroup = (label: string, rows: typeof items, emptyText?: string, yoursGroup = false): void => {
@@ -219,15 +221,14 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
       const meta = document.createElement('span');
       meta.className = 'song-picker-item-meta';
       const count = item.song.mode === 'chords' ? `${item.song.chords.length} acordes` : `${item.song.notes.length} notas`;
-      meta.textContent = `${item.song.section} · ${count}`;
+      meta.textContent = `${item.song.section} · ${count} · ${formatDuration(item.song)}`;
       textWrap.append(title, meta);
       const bpm = document.createElement('span');
       bpm.className = 'song-picker-item-bpm';
       bpm.textContent = `${item.song.bpm} BPM`;
       btn.append(textWrap, bpm);
       btn.addEventListener('click', () => {
-        queueGameplaySong(item.song);
-        eng.switchScreen(item.song.mode === 'chords' ? 'chords' : 'notes');
+        openSongDetail(eng, item.song);
       });
       row.appendChild(btn);
 
@@ -257,10 +258,11 @@ export async function renderSongPicker(eng: GuitarApp): Promise<void> {
     });
   };
 
+  const noMatch = 'Ninguna canción coincide con la búsqueda.';
   if (eng.activeSongTab === 'lessons') {
-    addGroup('Lecciones', lessons, 'Todavía no hay lecciones de acordes.');
+    addGroup('Lecciones', lessons, query ? noMatch : 'Todavía no hay lecciones.');
   } else if (eng.activeSongTab === 'yours') {
-    addGroup('Tus canciones', yours, 'Todavía no hay nada del editor. Guardá una melodía ahí y aparece acá.', true);
+    addGroup('Tus canciones', yours, query ? noMatch : 'Todavía no hay nada tuyo. Creá una canción en «Crear» y aparece acá.', true);
   }
 }
 

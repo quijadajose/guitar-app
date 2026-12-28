@@ -90,7 +90,10 @@ class PitchLab {
     if (new URLSearchParams(window.location.search).has('debug')) {
       document.getElementById('btn-pitch-lab')?.removeAttribute('hidden');
     }
-    document.getElementById('btn-pitch-lab')?.addEventListener('click', () => void this.open());
+    document.getElementById('btn-pitch-lab')?.addEventListener('click', () => {
+      (document.getElementById('settings-dialog') as HTMLDialogElement | null)?.close();
+      void this.open();
+    });
   }
 
   private async open(): Promise<void> {

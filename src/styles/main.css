@@ -290,7 +290,6 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 /* --------------------------------------------------------------------------
    Screen 0: Main menu
    -------------------------------------------------------------------------- */
-#view-menu,
 #view-songs {
   background: var(--bg);
   display: flex;
@@ -299,56 +298,6 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   padding: 16px var(--gutter) 40px;
   overflow-y: auto;
   position: relative;
-}
-
-#view-menu .wordmark {
-  position: relative;
-  z-index: 1;
-  align-self: flex-start;
-  margin-bottom: 32px;
-}
-
-.note-shapes {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.note-field {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.float-note {
-  position: absolute;
-  width: auto;
-  height: 3.6rem;
-  max-width: none;
-  max-height: none;
-  overflow: visible;
-  color: var(--line);
-  fill: currentColor;
-  stroke: none;
-  animation: note-drift 28s linear infinite;
-}
-
-.float-note.n1 { left: 8%; top: 70%; animation-duration: 32s; }
-.float-note.n2 { left: 22%; top: 88%; animation-duration: 26s; animation-delay: -8s; }
-.float-note.n3 { left: 78%; top: 80%; animation-duration: 36s; animation-delay: -14s; }
-.float-note.n4 { left: 88%; top: 60%; height: 3.2rem; animation-duration: 30s; animation-delay: -4s; }
-.float-note.n5 { left: 62%; top: 92%; animation-duration: 34s; animation-delay: -18s; }
-.float-note.n6 { left: 40%; top: 96%; animation-duration: 40s; animation-delay: -22s; }
-.float-note.n7 { left: 6%; top: 40%; height: 3rem; animation-duration: 38s; animation-delay: -11s; }
-.float-note.n8 { left: 70%; top: 30%; animation-duration: 42s; animation-delay: -27s; }
-
-.float-note.is-click {
-  color: var(--line-strong);
-  animation: note-click 16s linear forwards;
 }
 
 @keyframes note-drift {
@@ -361,32 +310,6 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   to { transform: translate3d(1rem, -70vh, 0) rotate(8deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .float-note { animation: none; }
-}
-
-.menu-panel {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 1328px;
-  margin-inline: auto;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.menu-panel[hidden] {
-  display: none;
-}
-
-.menu-panel.is-sub {
-  max-width: 720px;
-  flex: none;
-  gap: 24px;
-}
-
 .menu-title {
   font-family: var(--font-display);
   font-size: clamp(36px, 5vw, 64px);
@@ -395,22 +318,10 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   letter-spacing: -0.03em;
 }
 
-.menu-grid {
-  flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 16px;
-}
-
-.menu-side,
 .menu-list {
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-.menu-side .menu-card {
-  flex: 1;
 }
 
 .menu-card {
@@ -466,14 +377,6 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   gap: 4px;
 }
 
-.menu-card-num {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
-
 .menu-card-title {
   font-family: var(--font-display);
   font-size: clamp(24px, 2.4vw, 32px);
@@ -491,100 +394,6 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 .menu-card-arrow {
   flex: none;
   color: var(--text-muted);
-}
-
-.menu-card.is-primary {
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: clamp(300px, 52vh, 520px);
-  padding: 32px;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-  overflow: hidden;
-}
-
-.menu-card.is-primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-}
-
-.menu-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.menu-card.is-primary .strings {
-  margin: 0 -32px;
-  --pill-bg: var(--on-accent);
-  --pill-fg: var(--accent);
-}
-
-.menu-card-bottom {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.menu-card-bottom > span:first-child {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.menu-card.is-primary .menu-card-title {
-  font-size: clamp(56px, 8vw, 104px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-}
-
-.menu-card.is-primary .menu-card-desc {
-  font-size: var(--text-lg);
-  font-weight: 500;
-  color: var(--on-accent);
-}
-
-.menu-card-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 52px;
-  padding: 0 22px;
-  border-radius: 26px;
-  background: var(--on-accent);
-  color: var(--accent);
-  font-size: var(--text-md);
-  font-weight: 600;
-}
-
-.menu-back {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 16px 0 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-  font: 600 var(--text-sm)/1 var(--font-family);
-  cursor: pointer;
-}
-
-.menu-back:hover {
-  background: var(--surface-2);
-  border-color: var(--line-strong);
 }
 
 /* --------------------------------------------------------------------------
@@ -2105,30 +1914,6 @@ body:has(#view-editor.view-active) #editor-tour-btn {
 }
 
 @media (max-width: 820px) {
-  .menu-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .menu-card.is-primary {
-    min-height: 300px;
-    padding: 20px;
-  }
-
-  .menu-card.is-primary .strings {
-    margin: 0 -20px;
-  }
-
-  .menu-card.is-primary .menu-card-desc {
-    font-size: 0.9375rem;
-  }
-
-  .menu-card-go {
-    width: 52px;
-    padding: 0;
-    justify-content: center;
-    font-size: 0;
-    gap: 0;
-  }
 
   .menu-card {
     min-height: 84px;
@@ -2197,48 +1982,17 @@ body:has(#view-editor.view-active) #editor-tour-btn {
   .btn-back-menu {
     left: 16px;
   }
-
-  .menu-card.is-primary {
-    min-height: 260px;
-  }
 }
 
 /* Short landscape screens (a phone turned sideways) */
 @media (max-height: 520px) {
-  #view-menu .wordmark {
-    margin-bottom: 12px;
-  }
-
-  .menu-panel {
-    gap: 14px;
-  }
 
   .menu-title {
     font-size: var(--text-2xl);
   }
 
-  .menu-grid {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .menu-side,
   .menu-list {
     gap: 10px;
-  }
-
-  .menu-card.is-primary {
-    min-height: 0;
-    padding: 16px;
-    gap: 8px;
-  }
-
-  .menu-card.is-primary .strings {
-    display: none;
-  }
-
-  .menu-card.is-primary .menu-card-title {
-    font-size: 3rem;
   }
 
   .menu-card {

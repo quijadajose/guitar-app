@@ -51,7 +51,9 @@ export class GameplayEngine {
   loopHandleDrag: 'start' | 'end' | null = null;
   public isCustomSongLoaded: boolean = false;
   /** Screen the player came from, so "Salir" returns there instead of guessing. */
-  public exitTarget: 'editor' | 'songs' | 'menu' = 'menu';
+  public exitTarget: 'editor' | 'songs' = 'songs';
+  /** Modo pedido para la próxima canción, por encima de la preferencia. */
+  public requestedSessionMode: GameplaySessionMode | null = null;
   /** When set, playback is the sheet cursor instead of the fretboard loop. */
   public sheetClock: { play(): void; pause(): void } | null = null;
   /** Moves the sheet cursor from the gameplay clock. */
@@ -407,7 +409,8 @@ export class GameplayEngine {
 
     this.renderTimelineMarkers();
     this.updateUI();
-    this.setSessionMode(readSessionMode());
+    this.setSessionMode(this.requestedSessionMode ?? readSessionMode());
+    this.requestedSessionMode = null;
     this.renderFrame();
     this.updatePlayPauseIcons();
   }
@@ -486,7 +489,8 @@ export class GameplayEngine {
 
     this.renderTimelineMarkers();
     this.updateUI();
-    this.setSessionMode(readSessionMode());
+    this.setSessionMode(this.requestedSessionMode ?? readSessionMode());
+    this.requestedSessionMode = null;
     this.renderFrame();
   }
 
