@@ -660,7 +660,10 @@ export class GameplayEngine {
       const show = onGameplay && !this.isPlaying && this.wasPlayingThisSession && !this.isCountingDown;
       const appearing = show && pauseOverlay.hidden;
       pauseOverlay.hidden = !show;
-      if (show) this.updatePauseSpeed();
+      if (show) {
+        this.updatePauseSpeed();
+        window.dispatchEvent(new CustomEvent('pause-open'));
+      }
       if (appearing && !document.querySelector('dialog[open]')) document.getElementById('pause-resume-btn')?.focus();
     }
 

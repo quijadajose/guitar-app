@@ -17,4 +17,5 @@ export function applyGuide(guide: GameGuide = readGuide()): void {
 export function writeGuide(guide: GameGuide): void {
   safeSet(KEY, guide);
   applyGuide(guide);
+  window.dispatchEvent(new CustomEvent('guide-change'));
 }

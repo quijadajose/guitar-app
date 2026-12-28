@@ -69,7 +69,7 @@ function runShortcut(eng: GuitarApp, key: string, onGameplay: boolean, target: H
   // En pleno intento con puntaje no: una tecla sin querer lo anularía.
   if (!step || (game.isPlaying && game.sessionMode === 'performance')) return false;
   // Con el foco en un slider, las flechas ya lo mueven.
-  if (target?.matches('input[type="range"], [role="slider"]')) return false;
+  if (target?.matches('input[type="range"], input[type="radio"], [role="slider"]')) return false;
   if (document.getElementById('view-notes')?.matches('.view-active.is-sheet')) return false;
   const percent = Math.round(game.speedMultiplier * 100) + step * 100;
   game.setSpeedFromPause(Math.max(25, Math.min(150, percent)) / 100);
@@ -79,7 +79,7 @@ function runShortcut(eng: GuitarApp, key: string, onGameplay: boolean, target: H
 export function setupHotkeys(eng: GuitarApp): void {
   window.addEventListener('keydown', (e) => {
     // El slider de velocidad no es «escribir»: después de moverlo los atajos siguen.
-    const typing = (e.target as HTMLElement | null)?.closest?.('input:not([type="range"]), textarea, select, [contenteditable="true"]');
+    const typing = (e.target as HTMLElement | null)?.closest?.('input:not([type="range"]):not([type="radio"]), textarea, select, [contenteditable="true"]');
     if (typing || e.defaultPrevented) return;
     // Espacio y Enter sobre un control enfocado son de ese control, no de la canción.
     const onControl = (e.target as HTMLElement | null)?.closest?.('button, a, summary, [role="button"], [role="slider"]');

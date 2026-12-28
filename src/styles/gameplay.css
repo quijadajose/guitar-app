@@ -2158,3 +2158,83 @@ body:has(.gameplay-view.view-active) .turn-chip:not([hidden]) {
 :root:is([data-guide="line"], [data-guide="none"]) :is(.bouncing-ball, .trajectory-canvas) {
   display: none;
 }
+
+/* Ajustes rápidos dentro de la pausa */
+.pause-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.pause-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pause-option[hidden] {
+  display: none;
+}
+
+.pause-option-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pause-option .segmented {
+  grid-auto-columns: auto;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+}
+
+.pause-option .segmented span {
+  min-height: 32px;
+  min-width: 44px;
+  padding: 0 var(--space-3);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.pause-option .segmented input:checked + span {
+  border-color: transparent;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+/* En apaisado la pausa se reparte en dos columnas para no salirse de la pantalla */
+@media (orientation: landscape) and (max-height: 560px) {
+  .gameplay-pause-overlay .gameplay-pause-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: var(--space-4);
+    width: min(640px, calc(100% - 32px));
+    max-width: none;
+    padding-block: 10px;
+  }
+
+  .gameplay-pause-card > * {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+
+  .gameplay-pause-card > .pause-speed {
+    grid-column: 1;
+  }
+
+  .gameplay-pause-card > .pause-options {
+    grid-column: 2;
+    gap: 4px;
+  }
+
+  .gameplay-pause-card > .pause-keys {
+    display: none;
+  }
+}

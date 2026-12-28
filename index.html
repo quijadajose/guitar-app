@@ -1610,6 +1610,30 @@
         </label>
           <p class="pause-speed-note" id="pause-speed-note" aria-live="polite"></p>
         </div>
+        <div class="pause-options" id="pause-options">
+          <div class="pause-option" id="pause-view" role="radiogroup" aria-label="Vista">
+            <span class="pause-option-label">Vista</span>
+            <div class="segmented">
+              <label><input type="radio" name="pause-view" value="fretboard"><span>Mástil</span></label>
+              <label><input type="radio" name="pause-view" value="sheet"><span>Partitura</span></label>
+            </div>
+          </div>
+          <div class="pause-option" id="pause-guide" role="radiogroup" aria-label="Guía">
+            <span class="pause-option-label">Guía</span>
+            <div class="segmented">
+              <label><input type="radio" name="pause-guide" value="karaoke"><span>Karaoke</span></label>
+              <label><input type="radio" name="pause-guide" value="line"><span>Línea</span></label>
+              <label><input type="radio" name="pause-guide" value="none"><span>Nada</span></label>
+            </div>
+          </div>
+          <div class="pause-option" id="pause-naming" role="radiogroup" aria-label="Notas">
+            <span class="pause-option-label">Notas</span>
+            <div class="segmented">
+              <label><input type="radio" name="pause-naming" value="solfege"><span>Do</span></label>
+              <label><input type="radio" name="pause-naming" value="letters"><span>C</span></label>
+            </div>
+          </div>
+        </div>
         <div class="gameplay-pause-actions">
           <button type="button" class="btn btn-primary" id="pause-resume-btn">Seguir</button>
           <button type="button" class="btn btn-secondary" id="pause-restart-btn">Reiniciar</button>
